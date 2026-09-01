@@ -8,12 +8,14 @@ import {PageNotFoundComponent} from './shared/page-not-found/page-not-found.comp
 import {LoginSuccessComponent} from './auth/login-success/login-success.component';
 import {LinkAccountComponent} from './welcome/link-account/link-account.component';
 import {SsoFirstLoginComponent} from './welcome/sso-first-login/sso-first-login.component';
+import {ChatComponent} from './ai/chat-component/chat-component';
 
 const appRoutes: Routes = [
     ...WelcomeRoutes,
     ...AppMarketRoutes,
     ...ServiceUnavailableRoutes,
     { path: 'notfound', component: PageNotFoundComponent },
+    { path: 'ai', component: ChatComponent },
     { path: 'login-success', component: LoginSuccessComponent },
     { path: 'login-linking', component: LinkAccountComponent},
     { path: 'sso-first-login', component: SsoFirstLoginComponent},

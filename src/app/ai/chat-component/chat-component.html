@@ -1,0 +1,12 @@
+<div class="chat-messages" #scrollContainer>
+    <div class="message-row" [class.user]="m.fromUser" *ngFor="let m of messages">
+        <div class="bubble" [class.error]="m.isError">
+            <markdown *ngIf="!m.fromUser" [data]="m.text"></markdown>
+            <span *ngIf="m.fromUser">{{ m.text }}</span>
+        </div>
+    </div>
+</div>
+<div class="chat-input">
+    <input [(ngModel)]="input" (keyup.enter)="send()" placeholder="Napisz wiadomość..." />
+    <button (click)="send()">Wyślij</button>
+</div>
