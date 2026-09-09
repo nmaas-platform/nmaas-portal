@@ -4,6 +4,17 @@ import {Observable} from 'rxjs';
 import {AppConfigService} from './appconfig.service';
 
 
+export interface ChatResponse {
+  reply: string;
+  dailyTotal: number;
+  dailyLimit: number;
+}
+
+export interface UsageResponse {
+  dailyTotal: number;
+  dailyLimit: number;
+}
+
 @Injectable({ providedIn: 'root' })
 export class ChatService {
 
@@ -14,7 +25,11 @@ export class ChatService {
     return this.appConfig.getApiUrl() + '/chat';
   }
 
-  sendMessage(message: string): Observable<{ reply: string }> {
-    return this.http.post<{ reply: string }>(this.getUrl(), { message });
+  sendMessage(message: string): Observable<ChatResponse> {
+    return this.http.post<ChatResponse>(this.getUrl(), { message });
+  }
+
+  getUsage(): Observable<UsageResponse> {
+    return this.http.get<UsageResponse>(this.getUrl() + '/usage');
   }
 }
