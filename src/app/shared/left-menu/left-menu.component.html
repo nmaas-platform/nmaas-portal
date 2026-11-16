@@ -52,6 +52,17 @@
                         }
                     </a>
                 </li>
+                <li [routerLinkActiveOptions]="{exact:true}" [routerLinkActive]="['active']"
+                    [ngClass]="{'collapsed': isCollapsed}">
+                    <a href="#" style="display: flex; align-items: center;" [routerLink]="['/chat']">
+                        <i class="pi pi-microchip-ai" style="margin-right:10px; font-size: 18px" title=" Chat"></i>
+                        @if (!isCollapsed) {
+                            <span>
+                Chat
+              </span>
+                        }
+                    </a>
+                </li>
             </ul>
         }
         @if (toggleAdmin) {

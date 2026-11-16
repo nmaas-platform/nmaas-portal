@@ -41,7 +41,6 @@ import Nora from '@primeuix/themes/nora';
 import { MyPreset } from '../style';
 import {Button, ButtonModule} from 'primeng/button';
 import {ChatComponent} from './ai/chat-component/chat-component';
-import { MarkdownModule } from 'ngx-markdown';
 // import {ChipsModule} from 'primeng/chips';
 
 
@@ -110,7 +109,6 @@ export const jwtOptionsFactory = (appConfig: AppConfigService) => ({
         }),
         NgTerminalModule,
         FormioModule,
-        MarkdownModule.forRoot(),
         ToastModule,
         SplitButtonModule,
         MenuModule,

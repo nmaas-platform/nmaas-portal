@@ -40,7 +40,7 @@
     "marked": "^18.0.11",
     "marked-katex-extension": "^5.1.12",
     "ng-event-source": "^1.0.14",
-    "ngx-markdown": "^22.0.0",
+    "ngx-markdown": "^21.3.0",
     "ngx-pagination": "^6.0.3",
     "ngx-webstorage-service": "^5.0.0",
     "primeflex": "^4.0.0",

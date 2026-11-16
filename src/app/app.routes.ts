@@ -15,7 +15,7 @@ const appRoutes: Routes = [
     ...AppMarketRoutes,
     ...ServiceUnavailableRoutes,
     { path: 'notfound', component: PageNotFoundComponent },
-    { path: 'ai', component: ChatComponent },
+    { path: 'chat', component: ChatComponent },
     { path: 'login-success', component: LoginSuccessComponent },
     { path: 'login-linking', component: LinkAccountComponent},
     { path: 'sso-first-login', component: SsoFirstLoginComponent},
