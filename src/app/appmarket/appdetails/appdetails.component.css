@@ -1,3 +1,100 @@
+.p-tablist-tab-list{
+    justify-content: center;
+    border: none !important;
+    gap: 20px;
+}
+
+.circle-bundle{
+    display: flex;
+    border-radius: 67%;
+    width: 50px;
+    height: 50px;
+    align-items: center;
+    justify-content: center;
+    background: #D9D9D9 !important;
+}
+.p-tab-active {
+    background: var(--p-primary-100) !important;
+}
+
+.image-container {
+    max-width: 130px;
+    max-height: 100px;
+}
+.description-container {
+    width: 100%;
+}
+
+.image-container-outer {
+    border-radius:8px;
+    width: 150px;
+    height: 150px;
+    background: var(--p-background-50);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.app-card-bundles{
+    color: var(--p-text-0);
+    min-height:200px;
+    background: var(--p-background-100);
+    border-radius: 10px;
+    margin:10px 0;
+    padding:15px;
+}
+
+.app-card{
+    color: var(--p-text-0);
+    height:330px;
+    background: var(--p-background-100);
+    border-radius: 10px;
+    margin:10px 0;
+    padding:20px 15px;
+}
+.app-name {
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+.text-two-lines {
+    width: 100%;
+    line-height: 1.5em;
+    height: 3em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    /*this ia a dirty hack to force ellipsis*/
+    /*https://css-tricks.com/line-clampin/#article-header-id-0*/
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    /* autoprefixer: ignore next */
+    -webkit-box-orient: vertical;
+}
+@media (min-width:1550px){
+    .col-xl-3{
+        width: 25%
+    }
+}
+.element-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    justify-content: space-between;
+}
+.clickable-tail {
+    cursor: pointer;
+    transition: all 300ms ease-out;
+}
+
+.clickable-tail:hover {
+    box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+    /*transform: scale(1);*/
+    /*-webkit-transform: scale(1);*/
+}
 .tag-button{
     background-color: var(--p-background-400);
     color: var(--p-text-300);
@@ -45,3 +142,33 @@
     color: gray;
 }
 
+.p-tablist-tab-list{
+    justify-content: center;
+    border: none !important;
+    gap: 20px;
+}
+
+.circle-bundle{
+    display: flex;
+    border-radius: 67%;
+    width: 50px;
+    height: 50px;
+    align-items: center;
+    justify-content: center;
+    background: #D9D9D9 !important;
+}
+.p-tab-active {
+    background: var(--p-primary-100) !important;
+}
+.element-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    justify-content: space-between;
+}
+.p-dialog{
+    height: 70vh;
+}

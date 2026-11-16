@@ -88,6 +88,10 @@ import {RegistrationService} from '../auth/registration.service';
 import { CarouselModule } from 'primeng/carousel';
 import {Password} from 'primeng/password';
 import {GroupAdminDashboardComponent} from './group-admin-dashboard/group-admin-dashboard.component';
+import {MultiSelect} from 'primeng/multiselect';
+import {Tab, TabList, TabPanel, TabPanels, Tabs} from "primeng/tabs";
+import {LoadingComponent} from "./loading/loading.component";
+import {MarkdownModule} from 'ngx-markdown';
 
 
 @NgModule({
@@ -126,7 +130,14 @@ import {GroupAdminDashboardComponent} from './group-admin-dashboard/group-admin-
             MenuModule,
             Popover,
             CarouselModule,
-            Password
+            Password,
+            MultiSelect,
+            Tabs,
+            TabList,
+            TabPanels,
+            Tab,
+            TabPanel,
+            MarkdownModule.forChild()
         ],
     declarations: [
         RateComponent,
@@ -179,7 +190,8 @@ import {GroupAdminDashboardComponent} from './group-admin-dashboard/group-admin-
         UserDomainListComponent,
         LoginComponent,
         RegistrationComponent,
-        GroupAdminDashboardComponent
+        GroupAdminDashboardComponent,
+        LoadingComponent
     ],
     providers: [
         PasswordValidator,
@@ -228,7 +240,8 @@ import {GroupAdminDashboardComponent} from './group-admin-dashboard/group-admin-
         SortableHeaderDirective,
         DomainNamespaceAnnotationsComponent,
         AccessTokensComponent,
-        GroupAdminDashboardComponent
+        GroupAdminDashboardComponent,
+        LoadingComponent
     ],
     schemas: [NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA]
 

@@ -41,6 +41,8 @@ import {TabsModule} from 'primeng/tabs';
 import {Select} from 'primeng/select';
 import {AutoComplete} from 'primeng/autocomplete';
 import { CarouselModule } from 'primeng/carousel';
+import {Button} from "primeng/button";
+import {MarkdownModule} from 'ngx-markdown';
 
 
 export function getJsonTemplates(config: ConfigTemplateService) {
@@ -97,7 +99,9 @@ export function formioAppConfigFactory(appConfig: AppConfigService) {
         MenuModule,
         Select,
         AutoComplete,
-        CarouselModule
+        CarouselModule,
+        Button,
+        MarkdownModule.forChild(),
         // Chips
     ],
     exports: [],

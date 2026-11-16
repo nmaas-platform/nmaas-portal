@@ -74,6 +74,8 @@ export class AppInstanceListComponent implements OnInit {
     private lastSortDirection = 'desc';
     private lastPageSize = 10;
 
+    public loading = true;
+
     constructor(private readonly appInstanceService: AppInstanceService,
                 protected readonly domainService: DomainService,
                 private readonly userDataService: UserDataService,
@@ -99,21 +101,14 @@ export class AppInstanceListComponent implements OnInit {
                 domainId == null) {
                 this.selectedListRange = AppInstanceListSelection.ALL;
             }
-            this.appInstanceService.getSortedAppInstances(
-                this.domainId,
-                new CustomerSearchCriteria('id', 'desc', 'deployed')).pipe(
-                map(instances =>
-                    instances.map(ins => ({
-                        ...ins,
-                        remoteClusterName: this.clusterMap.get(ins.remoteClusterId) || 'Central'
-                    }))
-                )
-            ).subscribe(ins => {
-                this.allAppDeployedInstances = ins;
-            });
             this.domainId = domainId
-            this.reloadDeployedInstances()
-            this.reloadUndeployedInstances()
+            if(domainId != 0){
+                this.reloadDeployedInstances()
+            }
+            if(domainId !=0 && this.isUndeployedVisible){
+                this.reloadUndeployedInstances()
+            }
+
         });
 
         this.sessionService.registerCulture(this.translateService.currentLang);
@@ -183,7 +178,6 @@ export class AppInstanceListComponent implements OnInit {
 
     public onUndeployVisibleChange() {
         if (this.isUndeployedVisible) {
-            this.reloadUndeployedInstances()
         }
 
     }
@@ -275,12 +269,14 @@ export class AppInstanceListComponent implements OnInit {
     }
 
     private reloadDeployedInstances() {
+        this.loading = true;
         if (this.selectedViewType === 'cards') {
             const request = this.isOnlyMyVisible ?
                 this.getSortedMyInstances('deployed')
                 : this.getSortedInstances('deployed');
             request.subscribe(ins =>{
                 this.allAppDeployedInstances = ins;
+                this.loading = false;
             })
         } else if (this.selectedViewType === 'list') {
             this.loadInstancesLazy({
@@ -312,7 +308,9 @@ export class AppInstanceListComponent implements OnInit {
     private getSortedMyInstances(status: string) {
         return this.appInstanceService.getSortedMyAppInstances(
             this.domainId,
-            new CustomerSearchCriteria('id', 'desc', status)).pipe(
+            new CustomerSearchCriteria('id', 'desc', status),
+            this.selectedCluster
+        ).pipe(
             map(instances =>
                 instances.map(ins => ({
                     ...ins,
@@ -325,7 +323,9 @@ export class AppInstanceListComponent implements OnInit {
     private getSortedInstances(status: string) {
         return this.appInstanceService.getSortedAppInstances(
             this.domainId,
-            new CustomerSearchCriteria('id', 'desc', status)).pipe(
+            new CustomerSearchCriteria('id', 'desc', status),
+            this.selectedCluster
+        ).pipe(
             map(instances =>
                 instances.map(ins => ({
                     ...ins,

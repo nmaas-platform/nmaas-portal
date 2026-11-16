@@ -128,7 +128,8 @@ export const MyPreset = definePreset(Nora, {
         inputtext: {
             root: {
                 background: '{surface.300}',
-                disabledColor: '{text.0}'
+                disabledColor: '{text.0}',
+                disabledBackground:'transparent'
             }
         },
         textarea: {
@@ -138,7 +139,8 @@ export const MyPreset = definePreset(Nora, {
                 borderColor: '{accent.600}',
                 focusRing: {
                     color: 'transparent'
-                }
+                },
+                disabledBackground: 'transparent'
             },
 
         },
@@ -201,6 +203,14 @@ export const MyPreset = definePreset(Nora, {
                 borderRadius: '4px',
                 borderColor: '{accent.600}',
                 background: '{surface.300}'
+            },
+            option:{
+                selectedBackground:'{primary.50}',
+                selectedColor: '{text.0}',
+                focusBackground: '{primary.50}',
+                focusColor:'{text.0}',
+                selectedFocusBackground:'{primary.50}',
+                selectedFocusColor:'{text.0}'
             }
         },
         fileupload: {

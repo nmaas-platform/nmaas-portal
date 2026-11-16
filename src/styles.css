@@ -200,7 +200,7 @@ th {
 .alert {
     text-shadow: 0 1px 0 rgba(255, 255, 255, .2);
     box-shadow: inset 0 1px #ffffff40, 0 1px 2px #0000000d;
-    padding: 15px;
+    padding: 5px;
     margin-bottom: 20px;
     border: 1px solid transparent;
     border-radius: 4px;
@@ -668,7 +668,7 @@ body .p-menu-item-content a {
 
 body .p-dialog {
     transform: none !important;
-    background: var(--p-surface-100);
+    /*background: var(--p-surface-100);*/
 }
 
 .form-control[disabled], .form-control[readonly], fieldset[disabled] .form-control {
@@ -1102,7 +1102,7 @@ ol, ul {
     border-color: #bce8f1;
 }
 .alert {
-    padding: 15px;
+    padding: 5px;
     margin-bottom: 20px;
     border: 1px solid transparent;
     border-radius: 4px;
@@ -1137,4 +1137,50 @@ body .p-button-secondary:not(:disabled):hover {
 }
 body .p-carousel-item {
     flex: 0 !important;
+}
+.app-card-bundles{
+    color: var(--p-text-0);
+    min-height:200px;
+    background: var(--p-background-100);
+    border-radius: 10px;
+    margin:10px 0;
+    padding:15px;
+}
+.bundle-tabs .p-tablist-tab-list {
+    justify-content: center;
+    border: none !important;
+    gap: 20px;
+}
+
+.markdown-content p {
+    margin-bottom: 10px;
+}
+
+.markdown-content ul, .markdown-content ol {
+    margin-bottom: 10px;
+    padding-left: 25px;
+}
+
+.markdown-content code {
+    background: var(--p-background-200);
+    border-radius: 4px;
+    padding: 2px 4px;
+}
+
+.markdown-content pre {
+    background: var(--p-background-200);
+    border-radius: 4px;
+    padding: 10px;
+    overflow-x: auto;
+}
+
+.markdown-content pre code {
+    background: none;
+    padding: 0;
+}
+
+.markdown-content blockquote {
+    border-left: 4px solid var(--p-primary-100);
+    padding-left: 10px;
+    margin: 10px 0;
 }

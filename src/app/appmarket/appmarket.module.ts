@@ -1,18 +1,18 @@
-import { CUSTOM_ELEMENTS_SCHEMA, NgModule, NO_ERRORS_SCHEMA } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import {CUSTOM_ELEMENTS_SCHEMA, NgModule, NO_ERRORS_SCHEMA} from '@angular/core';
+import {RouterModule} from '@angular/router';
+import {CommonModule} from '@angular/common';
+import {FormsModule} from '@angular/forms';
 
-import { AuthModule } from '../auth/auth.module';
+import {AuthModule} from '../auth/auth.module';
 
-import { AppMarketComponent } from './appmarket.component';
-import { AppListModule } from './applist/applist.module';
-import { AppDetailsComponent } from './appdetails';
-import { AppInstanceModule } from './appinstance/appinstance.module';
+import {AppMarketComponent} from './appmarket.component';
+import {AppListModule} from './applist/applist.module';
+import {AppDetailsComponent} from './appdetails';
+import {AppInstanceModule} from './appinstance/appinstance.module';
 
-import { SharedModule } from '../shared';
+import {SharedModule} from '../shared';
 
-import { AppsService, DomainService, TagService, UserService } from '../service';
+import {AppsService, DomainService, TagService, UserService} from '../service';
 
 import { PipesModule } from '../pipe/pipes.module';
 import { DomainsModule } from './domains/domains.module';
@@ -28,6 +28,7 @@ import { SortService } from '../service/sort.service';
 import { AppManagementModule } from './appmanagement/app-management.module';
 import { SessionService } from '../service/session.service';
 import { LanguageManagementModule } from './admin/languagemanagement/languagemanagement.module';
+import { VariablesModule } from './admin/variables/variables.module';
 import { ModalGuestUserComponent } from './modals/modal-guest-user/modal-guest-user.component';
 import { TooltipModule } from 'primeng/tooltip';
 import { AppnavigatorComponent } from './bulkDeployment/appDeployment/appnavigator/appnavigator.component';
@@ -50,26 +51,26 @@ import { CheckboxModule } from 'primeng/checkbox';
 // import { InputSwitchModule } from 'primeng/inputswitch';
 // import { OverlayPanelModule } from 'primeng/overlaypanel';
 // import { SidebarModule } from 'primeng/sidebar';
-import { ProgressBarModule } from 'primeng/progressbar';
-import { WebhookDetailsComponent } from './admin/webhook/webhook-details/webhook-details.component';
-import { WebhookListComponent } from './admin/webhook/webhook-list/webhook-list.component';
-import { WebhookService } from '../service/webhook.service';
-import {IconField} from 'primeng/iconfield';
-import {InputIcon} from 'primeng/inputicon';
-import {Button, ButtonModule} from 'primeng/button';
-import {Drawer} from 'primeng/drawer';
-import {Menu, MenuModule} from 'primeng/menu';
+import {ProgressBarModule} from 'primeng/progressbar';
+import {WebhookDetailsComponent} from './admin/webhook/webhook-details/webhook-details.component';
+import {WebhookListComponent} from './admin/webhook/webhook-list/webhook-list.component';
+import {WebhookService} from '../service/webhook.service';
+import {IconFieldModule} from 'primeng/iconfield';
+import {InputIconModule} from 'primeng/inputicon';
+import {ButtonModule} from 'primeng/button';
+import {DrawerModule} from 'primeng/drawer';
+import {MenuModule} from 'primeng/menu';
 import {WebhookHistoryComponent} from './admin/webhook/webhook-history/webhook-history.component';
 import {WebhookHistoryDetailsComponent} from './admin/webhook/webhook-history-details/webhook-history-details.component';
 // import {DropdownModule} from 'primeng/dropdown';
-import { DatePickerModule } from 'primeng/datepicker';
-import {TranslateLoaderImpl} from '../i18n/translate-loader-impl.service';
-import { ToggleSwitchModule } from 'primeng/toggleswitch';
-import { DrawerModule } from 'primeng/drawer';
-import { IconFieldModule } from 'primeng/iconfield';
-import { InputIconModule } from 'primeng/inputicon';
-import { SelectModule } from 'primeng/select';
-
+import {DatePickerModule} from 'primeng/datepicker';
+import {ToggleSwitchModule} from 'primeng/toggleswitch';
+import {SelectModule} from 'primeng/select';
+import {BundleListComponent} from './bundle/bundle-list/bundle-list.component';
+import {BundleDetailsComponent, DescriptionPipe} from './bundle/bundle-details/bundle-details.component';
+import {Tab, TabList, TabPanel, TabPanels, Tabs} from 'primeng/tabs';
+import {MultiSelect} from 'primeng/multiselect';
+import {MarkdownModule} from 'ngx-markdown';
 
 
 @NgModule({
@@ -89,7 +90,9 @@ import { SelectModule } from 'primeng/select';
         WebhookDetailsComponent,
         WebhookListComponent,
         WebhookHistoryComponent,
-        WebhookHistoryDetailsComponent
+        WebhookHistoryDetailsComponent,
+        BundleDetailsComponent,
+        BundleListComponent
     ],
     exports: [
         AppMarketComponent,
@@ -116,6 +119,7 @@ import { SelectModule } from 'primeng/select';
         ClustersModule,
         MonitorModule,
         ConfigurationModule,
+        VariablesModule,
         BrowserModule,
         TranslateModule,
         TooltipModule,
@@ -136,7 +140,15 @@ import { SelectModule } from 'primeng/select';
         ButtonModule,
         MenuModule,
         DatePickerModule,
-        SelectModule
+        SelectModule,
+        Tabs,
+        TabList,
+        Tab,
+        TabPanels,
+        TabPanel,
+        DescriptionPipe,
+        MultiSelect,
+        MarkdownModule.forChild()
     ],
     providers: [
         AppsService,

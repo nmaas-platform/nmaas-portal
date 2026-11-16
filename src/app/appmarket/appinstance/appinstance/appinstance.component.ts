@@ -25,6 +25,7 @@ import {AuthService} from '../../../auth/auth.service';
 import {SelectPodModalComponent} from '../modals/select-pod-modal/select-pod-modal.component';
 import {ApplicationVersion} from '../../../model/application-version';
 import * as semver from 'semver';
+import {FormioComponent} from '@formio/angular';
 import {ConfirmationService, MenuItem} from 'primeng/api';
 import {Menu} from 'primeng/menu';
 
@@ -55,6 +56,9 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
 
     @ViewChild('updateConfig')
     public updateConfigModal: ModalComponent;
+
+    @ViewChild('updateConfigForm')
+    public updateConfigFormModal: ModalComponent;
 
     @ViewChild('redeployConfirm')
     public redeployConfirmModal: ModalComponent;
@@ -130,6 +134,9 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
 
     @ViewChild('rowMenu') rowMenu!: Menu;
     rowMenuItems: MenuItem[] = [];
+
+    @ViewChild('updateConfigFormio')
+    public updateConfigFormio: FormioComponent;
 
     private readonly deployParametersSubject = new BehaviorSubject<Map<string, string>>(new Map<string, string>());
     public deployParameters$ = this.deployParametersSubject.asObservable();
@@ -429,7 +436,7 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
         this.appInstanceService.updateConfiguration(this.appInstanceId, this.appConfiguration).subscribe({
                 next: () => {
                     console.log('Configuration updated');
-                    this.updateConfigModal.hide();
+                    this.closeConfigurationFormModal();
                 },
                 error: (err) => {
                     console.error(err);
@@ -442,6 +449,8 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
     public changeConfigUpdate(input: any): void {
         console.log('config update', input)
         if (input != null) {
+            this.changeMandatoryParameters(input['mandatoryParameters']);
+            this.changeAdditionalParameters(input['additionalParameters']);
             this.changeConfiguration(input['configuration']);
             this.changeAccessCredentials(input['accessCredentials']);
 
@@ -489,12 +498,109 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
         }
     }
 
-    public getConfigurationModal() {
+    public getConfigurationGitModal() {
         this.updateConfigModal.show();
     }
 
-    public closeConfigurationModal() {
+    public closeConfigurationGitModal() {
         this.updateConfigModal.hide();
+    }
+
+    public getConfigurationFormModal() {
+        this.prefillConfigurationUpdateForm();
+        this.updateConfigFormModal.show();
+    }
+
+    public closeConfigurationFormModal() {
+        this.updateConfigFormModal.hide();
+    }
+
+
+    private prefillConfigurationUpdateForm(): void {
+
+            this.appInstanceService.getDeploymentParameters(this.appInstanceId, true).subscribe(deployParams => {
+                const escapedParams = this.escapeParameterKeys(deployParams);
+                this.submission.data.additionalParameters =
+                    this.filterParametersForContainer(escapedParams, this.configurationUpdateTemplate, 'additionalParameters');
+                this.submission.data.mandatoryParameters =
+                    this.filterParametersForContainer(escapedParams, this.configurationUpdateTemplate, 'mandatoryParameters');
+
+                this.refreshUpdateForm.emit({
+                    property: 'submission',
+                    value: this.submission
+                });
+            });
+
+    }
+
+    private static readonly PARAM_KEY_DOT_TAG = '_dot_';
+    private static readonly PARAM_KEY_BRACKET_TAG = '_bracket_';
+
+    private escapeParameterKeys(parameters: any): Record<string, string> {
+        if (parameters == null) {
+            return {};
+        }
+        const escaped: Record<string, string> = {};
+        Object.keys(parameters).forEach(key => {
+            escaped[key
+                .replace(/\./g, AppInstanceComponent.PARAM_KEY_DOT_TAG)
+                .replace(/[[\]]/g, AppInstanceComponent.PARAM_KEY_BRACKET_TAG)] = parameters[key];
+        });
+        return escaped;
+    }
+
+    private filterParametersForContainer(parameters: Record<string, string>, template: any, containerKey: string): Record<string, string> {
+        const fieldKeys = this.collectContainerFieldKeys(template?.components, containerKey);
+        if (fieldKeys == null || fieldKeys.size === 0) {
+            return undefined;
+        }
+        return Object.keys(parameters || {}).reduce((filtered: Record<string, string>, key: string) => {
+            if (fieldKeys.has(key)) {
+                filtered[key] = parameters[key];
+            }
+            return filtered;
+        }, {});
+    }
+
+    private collectContainerFieldKeys(components: any[], containerKey: string): Set<string> {
+        for (const component of components || []) {
+            if (component?.type === 'container' && component.key === containerKey) {
+                const fieldKeys = new Set<string>();
+                this.collectInputFieldKeys(component.components, fieldKeys);
+                return fieldKeys;
+            }
+            const nestedKeys = this.collectContainerFieldKeys(component?.components, containerKey);
+            if (nestedKeys != null) {
+                return nestedKeys;
+            }
+            for (const column of component?.columns || []) {
+                const columnKeys = this.collectContainerFieldKeys(column?.components, containerKey);
+                if (columnKeys != null) {
+                    return columnKeys;
+                }
+            }
+        }
+        return null;
+    }
+
+    private collectInputFieldKeys(components: any[], fieldKeys: Set<string>): void {
+        (components || []).forEach(component => {
+            if (component?.input === true && component.key) {
+                fieldKeys.add(component.key);
+            }
+            this.collectInputFieldKeys(component?.components, fieldKeys);
+            (component?.columns || []).forEach(column => this.collectInputFieldKeys(column?.components, fieldKeys));
+        });
+    }
+
+    /**
+     * triggers validation and submission of the config update wizard form
+     * displayed in the #updateConfigForm modal
+     */
+    public submitConfigurationUpdateForm(): void {
+        this.updateConfigFormio?.formio?.submit()?.catch(() => {
+            // validation errors are rendered by the form itself
+        });
     }
 
     /**
@@ -623,8 +729,12 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
         console.warn('Sumbission', this.submission)
         this.appInstanceService.getConfiguration(this.appInstanceId).subscribe(config => {
             this.submission['data']['configuration'] = config;
-            this.deployParameters$.subscribe(additionalParams => {
-                this.submission['data']['additionalParameters'] = additionalParams
+            this.appInstanceService.getDeploymentParameters(this.appInstanceId).subscribe(deployParams => {
+                const escapedParams = this.escapeParameterKeys(deployParams);
+                this.submission['data']['additionalParameters'] =
+                    this.filterParametersForContainer(escapedParams, this.configurationTemplate, 'additionalParameters');
+                this.submission['data']['mandatoryParameters'] =
+                    this.filterParametersForContainer(escapedParams, this.configurationTemplate, 'mandatoryParameters');
                 this.refreshUpdateForm.emit({
                     property: 'submission',
                     value: this.submission
@@ -701,142 +811,201 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
     openRowMenu(event: Event, appInstance: AppInstanceExtended) {
         const state = this.getStateAsEnum(this.appInstanceStatus?.state);
 
+        this.rowMenuItems = this.buildRowMenuItems(appInstance, state);
+        this.rowMenu.toggle(event);
+    }
+
+    private buildRowMenuItems(appInstance: AppInstanceExtended, state: AppInstanceState): MenuItem[] {
+        switch (state) {
+            case AppInstanceState.RUNNING:
+                return this.getRunningStateMenuItems(appInstance);
+            case AppInstanceState.PAUSED:
+                return this.getPausedStateMenuItems();
+            case AppInstanceState.VALIDATION_FAILED:
+                return this.getValidationFailedStateMenuItems();
+            case AppInstanceState.FAILURE:
+                return this.getFailureStateMenuItems(appInstance);
+            default:
+                return [];
+        }
+    }
+
+    private getRunningStateMenuItems(appInstance: AppInstanceExtended): MenuItem[] {
         const items: MenuItem[] = [];
 
-        if (state === AppInstanceState.RUNNING) {
-            items.push({
-                label: this.translate.instant('APP_INSTANCE.APP_ACCESS_METHODS'),
-                command: () => this.openAccessMethodsModal()
-            });
+        items.push({
+            label: this.translate.instant('APP_INSTANCE.APP_ACCESS_METHODS'),
+            command: () => this.openAccessMethodsModal()
+        });
 
-            if (appInstance.configUpdateEnabled && (this.hasAdminRole() || this.hasDomainAdminRole())) {
-                items.push({
-                    label: this.translate.instant('APP_INSTANCE.UPDATE_CONFIG_BUTTON'),
-                    command: () => this.getConfigurationModal()
-                });
-            }
-
-            if (this.canDisplayAddMembersModal()) {
-                items.push({
-                    label: this.translate.instant('APP_INSTANCE.ADD_MEMBERS_BUTTON'),
-                    command: () => this.addMembersModal.show()
-                });
-            }
-
-            if (!appInstance.autoUpgradesEnabled && (this.hasAdminRole() || this.hasDomainAdminRole())) {
-                items.push({
-                    label: this.translate.instant('APP_INSTANCE.ENABLE_AUTO_UPGRADES_BUTTON'),
-                    command: () => this.enableAutoUpgradesModal.show()
-                });
-            }
-
-            if (appInstance.autoUpgradesEnabled && (this.hasAdminRole() || this.hasDomainAdminRole())) {
-                items.push({
-                    label: this.translate.instant('APP_INSTANCE.DISABLE_AUTO_UPGRADES_BUTTON'),
-                    command: () => this.disableAutoUpgradesModal.show()
-                });
-            }
-
-            if (appInstance.upgradePossible && (this.hasAdminRole() || this.hasDomainAdminRole())) {
-                items.push({
-                    label: this.translate.instant('APP_INSTANCE.UPGRADE_BUTTON'),
-                    command: () => this.appUpgradeModal.show()
-                });
-            }
-
-            if (this.hasAdminRole()) {
-                items.push({
-                    label: this.translate.instant('APP_INSTANCES.MANUAL_UPDATE.HEADER'),
-                    command: () => this.openVersionUpdateModal()
-                });
-            }
-            if (appInstance.allowSshAccess) {
-                items.push({
-                    label: this.translate.instant('APP_INSTANCE.SHELL'),
-                    command: () => this.onOpenShell()
-                });
-            }
-
-            if (appInstance.allowLogAccess) {
-                items.push({
-                    label: this.translate.instant('APP_INSTANCE.VIEW_LOGS'),
-                    command: () => this.router.navigate([this.router.url + '/logs'])
-                });
-            }
-
-            items.push({
-                label: this.translate.instant('APP_INSTANCES.PAUSE'),
-                command: () => this.scaleDownModal.show()
-            });
-
-
-            if (this.hasAdminRole() || this.hasDomainAdminRole()) {
-                items.push({
-                    label: this.translate.instant('APP_INSTANCE.UNDEPLOY_BUTTON'),
-                    command: () => this.undeployModal.show()
-                });
-            }
+        if (appInstance.configUpdateEnabled && this.isAdminOrDomainAdmin()) {
+            items.push(...this.getConfigUpdateMenuItems(appInstance));
         }
 
-        if (state === AppInstanceState.PAUSED) {
+        if (this.canDisplayAddMembersModal()) {
             items.push({
-                label: this.translate.instant('APP_INSTANCES.RESUME'),
-                command: () => this.scaleUp()
+                label: this.translate.instant('APP_INSTANCE.ADD_MEMBERS_BUTTON'),
+                command: () => this.addMembersModal.show()
             });
-
-            if (this.hasAdminRole() || this.hasDomainAdminRole()) {
-                items.push({
-                    label: this.translate.instant('APP_INSTANCE.UNDEPLOY_BUTTON'),
-                    command: () => this.undeployModal.show()
-                });
-            }
         }
 
-        if (state === AppInstanceState.VALIDATION_FAILED) {
-            if (this.hasAdminRole() || this.hasDomainAdminRole()) {
-                items.push(
-                    {
-                        label: this.translate.instant('APP_INSTANCE.REDEPLOY_BUTTON'),
-                        command: () => this.redeployConfirmModal.show()
-                    },
-                    {
-                        label: this.translate.instant('APP_INSTANCE.REMOVE_BUTTON'),
-                        command: () => this.removeConfirmModal.show()
-                    }
-                );
-            }
-        }
-
-        if (state === AppInstanceState.FAILURE) {
-            if (this.hasAdminRole() || this.hasDomainAdminRole()) {
-                items.push({
-                    label: this.translate.instant('APP_INSTANCE.REDEPLOY_BUTTON'),
-                    command: () => this.redeployConfirmModal.show()
-                });
-            }
-
+        if (!appInstance.autoUpgradesEnabled && this.isAdminOrDomainAdmin()) {
             items.push({
-                label: this.translate.instant('APP_INSTANCE.CHECK_STATUS_BUTTON'),
-                command: () => this.checkStatus()
+                label: this.translate.instant('APP_INSTANCE.ENABLE_AUTO_UPGRADES_BUTTON'),
+                command: () => this.enableAutoUpgradesModal.show()
             });
-
-            if (appInstance.allowLogAccess) {
-                items.push({
-                    label: this.translate.instant('APP_INSTANCE.VIEW_LOGS'),
-                    command: () => this.router.navigate([this.router.url + '/logs'])
-                });
-            }
-
-            if (this.hasAdminRole() || this.hasDomainAdminRole()) {
-                items.push({
-                    label: this.translate.instant('APP_INSTANCE.REMOVE_BUTTON'),
-                    command: () => this.removeConfirmModal.show()
-                });
-            }
         }
 
-        this.rowMenuItems = items;
-        this.rowMenu.toggle(event);
+        if (appInstance.autoUpgradesEnabled && this.isAdminOrDomainAdmin()) {
+            items.push({
+                label: this.translate.instant('APP_INSTANCE.DISABLE_AUTO_UPGRADES_BUTTON'),
+                command: () => this.disableAutoUpgradesModal.show()
+            });
+        }
+
+        if (appInstance.upgradePossible && this.isAdminOrDomainAdmin()) {
+            items.push({
+                label: this.translate.instant('APP_INSTANCE.UPGRADE_BUTTON'),
+                command: () => this.appUpgradeModal.show()
+            });
+        }
+
+        if (this.hasAdminRole()) {
+            items.push({
+                label: this.translate.instant('APP_INSTANCES.MANUAL_UPDATE.HEADER'),
+                command: () => this.openVersionUpdateModal()
+            });
+        }
+
+        if (appInstance.allowSshAccess) {
+            items.push({
+                label: this.translate.instant('APP_INSTANCE.SHELL'),
+                command: () => this.onOpenShell()
+            });
+        }
+
+        if (appInstance.allowLogAccess) {
+            items.push(this.viewLogsMenuItem());
+        }
+
+        items.push({
+            label: this.translate.instant('APP_INSTANCES.PAUSE'),
+            command: () => this.scaleDownModal.show()
+        });
+
+        if (this.isAdminOrDomainAdmin()) {
+            items.push(this.undeployMenuItem());
+        }
+
+        return items;
+    }
+
+    private getConfigUpdateMenuItems(appInstance: AppInstanceExtended): MenuItem[] {
+        const items: MenuItem[] = [];
+
+        if (appInstance.configFileRepositoryRequired) {
+            items.push({
+                label: this.translate.instant('APP_INSTANCE.UPDATE_CONFIG_GIT_BUTTON'),
+                command: () => this.getConfigurationGitModal()
+            });
+        }
+
+        if (appInstance.configUpdateWizardTemplate != null
+            && appInstance.configUpdateWizardTemplate.template != null
+            && appInstance.configUpdateWizardTemplate.template.components?.length > 0) {
+            items.push({
+                label: this.translate.instant('APP_INSTANCE.UPDATE_CONFIG_FORM_BUTTON'),
+                command: () => this.getConfigurationFormModal()
+            });
+        }
+
+        return items;
+    }
+
+    private getPausedStateMenuItems(): MenuItem[] {
+        const items: MenuItem[] = [];
+
+        items.push({
+            label: this.translate.instant('APP_INSTANCES.RESUME'),
+            command: () => this.scaleUp()
+        });
+
+        if (this.isAdminOrDomainAdmin()) {
+            items.push(this.undeployMenuItem());
+        }
+
+        return items;
+    }
+
+    private getValidationFailedStateMenuItems(): MenuItem[] {
+        const items: MenuItem[] = [];
+
+        if (this.isAdminOrDomainAdmin()) {
+            items.push(
+                this.redeployMenuItem(),
+                this.removeMenuItem()
+            );
+        }
+
+        return items;
+    }
+
+    private getFailureStateMenuItems(appInstance: AppInstanceExtended): MenuItem[] {
+        const items: MenuItem[] = [];
+        items.push({
+            label: this.translate.instant('APP_INSTANCE.UPDATE_CONFIG_FORM_BUTTON'),
+            command: () => this.getConfigurationFormModal()
+        });
+        if (this.isAdminOrDomainAdmin()) {
+            items.push(this.redeployMenuItem());
+        }
+
+        items.push({
+            label: this.translate.instant('APP_INSTANCE.CHECK_STATUS_BUTTON'),
+            command: () => this.checkStatus()
+        });
+
+        if (appInstance.allowLogAccess) {
+            items.push(this.viewLogsMenuItem());
+        }
+
+        if (this.isAdminOrDomainAdmin()) {
+            items.push(this.removeMenuItem());
+        }
+
+        return items;
+    }
+
+    private isAdminOrDomainAdmin(): boolean {
+        return this.hasAdminRole() || this.hasDomainAdminRole();
+    }
+
+    private viewLogsMenuItem(): MenuItem {
+        return {
+            label: this.translate.instant('APP_INSTANCE.VIEW_LOGS'),
+            command: () => this.router.navigate([this.router.url + '/logs'])
+        };
+    }
+
+    private undeployMenuItem(): MenuItem {
+        return {
+            label: this.translate.instant('APP_INSTANCE.UNDEPLOY_BUTTON'),
+            command: () => this.undeployModal.show()
+        };
+    }
+
+    private redeployMenuItem(): MenuItem {
+        return {
+            label: this.translate.instant('APP_INSTANCE.REDEPLOY_BUTTON'),
+            command: () => this.redeployConfirmModal.show()
+        };
+    }
+
+    private removeMenuItem(): MenuItem {
+        return {
+            label: this.translate.instant('APP_INSTANCE.REMOVE_BUTTON'),
+            command: () => this.removeConfirmModal.show()
+        };
     }
 
     hasDomainAdminRole(): boolean {

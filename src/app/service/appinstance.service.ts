@@ -34,9 +34,13 @@ export class AppInstanceService extends GenericDataService {
         super(http, appConfig);
     }
 
-    public getSortedAppInstances(domainId: number, criteria: CustomerSearchCriteria): Observable<AppInstance[]> {
-        const options = {params: new HttpParams().set('status', criteria.status)}
-        return this.http.get<AppInstance[]>(this.getUrl() + 'domain/' + domainId, options).pipe(
+    public getSortedAppInstances(domainId: number, criteria: CustomerSearchCriteria, clusterId?: number): Observable<AppInstance[]> {
+        let params = new HttpParams().set('status', criteria.status)
+
+        if (clusterId !== null && clusterId !== undefined) {
+            params = params.set('remoteClusterId', clusterId);
+        }
+        return this.http.get<AppInstance[]>(this.getUrl() + 'domain/' + domainId, {params}).pipe(
             map(
                 (data) => appInstanceSort(
                     data,
@@ -47,13 +51,15 @@ export class AppInstanceService extends GenericDataService {
         )
     }
 
-    public getSortedMyAppInstances(domainId: number, criteria?: CustomerSearchCriteria): Observable<AppInstance[]> {
-        const options = {
-            params: new HttpParams()
+    public getSortedMyAppInstances(domainId: number, criteria?: CustomerSearchCriteria, clusterId?: number): Observable<AppInstance[]> {
+        let params= new HttpParams()
                 .set('sort', criteria.sortColumn + ',' + criteria.sortDirection)
                 .set('status', criteria.status)
+
+        if(clusterId !== null && clusterId !== undefined) {
+            params = params.set('remoteClusterId', clusterId);
         }
-        return this.http.get<AppInstance[]>(this.getUrl() + 'domain/' + domainId + '/my', options).pipe(
+        return this.http.get<AppInstance[]>(this.getUrl() + 'domain/' + domainId + '/my', {params}).pipe(
             map(
                 (data) => appInstanceSort(
                     data,
@@ -203,9 +209,12 @@ export class AppInstanceService extends GenericDataService {
         return this.http.post<void>(this.getUrl() + `${appInstanceId}/version/${version}`, appInstanceId)
     }
 
-    public getDeploymentParameters(appInstanceId: number): Observable<Map<string, string>> {
-        return this.http.get<Map<string, string>>(this.getUrl() + `${appInstanceId}/parameters`);
-
+    public getDeploymentParameters(appInstanceId: number, restoreKeys?: boolean): Observable<Map<string, string>> {
+        let params = new HttpParams();
+        if (restoreKeys !== undefined && restoreKeys !== null) {
+            params = params.set('restoreKeys', restoreKeys);
+        }
+        return this.http.get<Map<string, string>>(this.getUrl() + `${appInstanceId}/parameters`, { params });
     }
 
     public scaleDown(appInstanceId: number): Observable<any> {
