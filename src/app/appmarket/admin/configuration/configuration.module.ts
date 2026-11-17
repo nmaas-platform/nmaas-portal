@@ -13,6 +13,7 @@ import {ClustersModule} from '../clusters/clusters.module';
 import {InputTextModule} from 'primeng/inputtext';
 import {TabsModule} from 'primeng/tabs';
 import {TextareaModule} from 'primeng/textarea';
+import {ToggleSwitchModule} from 'primeng/toggleswitch';
 
 @NgModule({
     declarations: [
@@ -29,7 +30,8 @@ import {TextareaModule} from 'primeng/textarea';
         ClustersModule,
         InputTextModule,
         TabsModule,
-        TextareaModule
+        TextareaModule,
+        ToggleSwitchModule
     ],
   providers: [
       ConfigurationService,
