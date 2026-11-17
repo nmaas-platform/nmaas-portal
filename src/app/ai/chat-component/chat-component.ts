@@ -1,5 +1,6 @@
 import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
 import {ChatService} from '../../service/chat-service';
+import {LlmConfigService, UserLlmConfigStatus} from '../../service/llm-config-service';
 
 @Component({
     selector: 'app-chat',
@@ -12,13 +13,47 @@ export class ChatComponent implements OnInit {
     input = '';
     dailyTotal = 0;
     dailyLimit = 0;
+    status: UserLlmConfigStatus | null = null;
 
     @ViewChild('scrollContainer') private scrollContainer!: ElementRef<HTMLDivElement>;
 
-    constructor(private chatService: ChatService) {
+    constructor(private chatService: ChatService,
+                private llmConfigService: LlmConfigService) {
     }
 
     ngOnInit(): void {
+        this.loadUsage();
+        this.loadStatus();
+    }
+
+    get usesCustomModel(): boolean {
+        return this.status?.configured === true && this.status.config?.enabled === true;
+    }
+
+    get activeModelName(): string {
+        if (this.usesCustomModel && this.status?.config) {
+            return this.status.config.model;
+        }
+        return this.status?.platformModel?.model ?? '';
+    }
+
+    public onConfigChanged(): void {
+        this.loadStatus();
+        this.loadUsage();
+    }
+
+    private loadStatus(): void {
+        this.llmConfigService.getStatus().subscribe({
+            next: res => {
+                this.status = res;
+            },
+            error: () => {
+                this.status = null;
+            }
+        });
+    }
+
+    private loadUsage(): void {
         this.chatService.getUsage().subscribe({
             next: res => {
                 this.dailyTotal = res.dailyTotal;

@@ -40,7 +40,7 @@ import { CommonModule } from '@angular/common';
 import Nora from '@primeuix/themes/nora';
 import { MyPreset } from '../style';
 import {Button, ButtonModule} from 'primeng/button';
-import {ChatComponent} from './ai/chat-component/chat-component';
+import {AiModule} from './ai/ai.module';
 // import {ChipsModule} from 'primeng/chips';
 
 
@@ -71,8 +71,7 @@ export const jwtOptionsFactory = (appConfig: AppConfigService) => ({
         AppComponent,
         LeftMenuComponent,
         ToastContainerComponent,
-        AdminLeftMenuComponent,
-        ChatComponent
+        AdminLeftMenuComponent
     ],
     exports: [
         TranslateModule
@@ -109,6 +108,7 @@ export const jwtOptionsFactory = (appConfig: AppConfigService) => ({
         }),
         NgTerminalModule,
         FormioModule,
+        AiModule,
         ToastModule,
         SplitButtonModule,
         MenuModule,
