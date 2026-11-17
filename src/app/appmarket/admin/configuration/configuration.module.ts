@@ -12,6 +12,7 @@ import {InternationalizationService} from "../../../service/internationalization
 import {ClustersModule} from '../clusters/clusters.module';
 import {InputTextModule} from 'primeng/inputtext';
 import {TabsModule} from 'primeng/tabs';
+import {TextareaModule} from 'primeng/textarea';
 
 @NgModule({
     declarations: [
@@ -27,7 +28,8 @@ import {TabsModule} from 'primeng/tabs';
         TranslateModule,
         ClustersModule,
         InputTextModule,
-        TabsModule
+        TabsModule,
+        TextareaModule
     ],
   providers: [
       ConfigurationService,

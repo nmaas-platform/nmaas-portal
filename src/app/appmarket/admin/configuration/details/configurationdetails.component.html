@@ -4,6 +4,7 @@
             <p-tab value="0">{{ 'PORTAL_CONFIGURATION.TITLE' | translate }}</p-tab>
             <p-tab value="1">Bulk settings</p-tab>
             <p-tab value="2">{{ 'CLUSTERS.TITLE' | translate }}</p-tab>
+            <p-tab value="3">Treść strony</p-tab>
         </p-tablist>
         <p-tabpanels>
             <p-tabpanel value="0">
@@ -242,6 +243,39 @@
             </p-tabpanel>
             <p-tabpanel value="2">
                 <app-clusterdetails></app-clusterdetails>
+            </p-tabpanel>
+            <p-tabpanel value="3">
+                <div class="panel-body">
+                    @if (this.configuration) {
+                        <form (submit)="save()" class="form-horizontal" #configurationForm="ngForm">
+                            <div class="grid col-12 flex flex align-items-start" style="align-items:baseline">
+                                <label for="landingPageContent"
+                                       class="col-3 control-label">Treść strony docelowej (HTML)</label>
+                                <div class="col-9">
+                                    <textarea style="width:100%; overflow: auto; max-height: 500px;" pTextarea
+                                              [autoResize]="false" [rows]="20"
+                                              class="" id="landingPageContent" name="landingPageContent"
+                                              [(ngModel)]="this.configuration.landingPageContent"></textarea>
+                                </div>
+                            </div>
+                            <div class="grid col-12">
+                                <div class="col-9 col-offset-3">
+                                    <span class="help-block">Pozostaw puste, aby użyć domyślnej treści strony docelowej.</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-content-end">
+                                <button class="btn btn-primary"
+                                        type="submit">{{ 'PORTAL_CONFIGURATION.SUBMIT_BUTTON' | translate }}
+                                </button>
+                            </div>
+                            @if (errorMsg) {
+                                <div class="alert alert-danger" style="margin-top: 5px">
+                                    {{ errorMsg }}
+                                </div>
+                            }
+                        </form>
+                    }
+                </div>
             </p-tabpanel>
         </p-tabpanels>
     </p-tabs>
