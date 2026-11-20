@@ -16,4 +16,5 @@ export class Configuration {
     public bulkDeploymentTimeThreshold: number;
     public defaultDomainForSsoUsers: number;
     public appInstanceNameLengthLimit: number;
+    public chatEnabled: boolean;
 }
