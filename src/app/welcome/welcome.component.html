@@ -11,7 +11,18 @@
   </div>
 }
 
-@if (landingProfile === 'VNOC') {
+@if (landingPageContent) {
+  <div>
+    <div class="row">
+      <div id="welcome-container"
+        style="text-align: justify; padding: 0">
+        <div class="col-lg-12" style="padding: 0; background: var(--p-background-0)">
+          <div class="custom-landing-content" [innerHTML]="landingPageContent"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+} @else if (landingProfile === 'VNOC') {
   <div>
     <div class="row">
       <div id="welcome-container"
