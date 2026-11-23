@@ -44,6 +44,18 @@ build_and_push_latest_image:
       docker push $DOCKER_REPOSITORY_LOCAL:$IMAGE_TAG
       docker logout $DOCKER_REPOSITORY
 
+build_and_push_develop_image:
+  stage: build
+  image: docker:29.9.3
+  only:
+    - /-develop$/
+  before_script:
+    - docker login -u $DOCKER_USERNAME -p $DOCKER_PASSWORD $DOCKER_REPOSITORY
+  script:
+    - export IMAGE_TAG=$CI_COMMIT_BRANCH
+    - docker build -t $DOCKER_REPOSITORY_LOCAL:$IMAGE_TAG .
+    - docker push $DOCKER_REPOSITORY_LOCAL:$IMAGE_TAG
+
 build_and_push_alfa_image:
   stage: build
   image: korvoj/docker-git:29.9.3
