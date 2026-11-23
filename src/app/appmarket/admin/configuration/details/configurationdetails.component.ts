@@ -40,7 +40,14 @@ export class ConfigurationDetailsComponent extends BaseComponent implements OnIn
     }
 
     public update(): void {
-        this.configurationService.getConfiguration().subscribe(value => this.configuration = value, err => this.errorMsg = err.message);
+        this.configurationService.getConfiguration().subscribe(
+            value => {
+                this.configuration = value;
+                if (this.configuration.showChangelog === undefined) {
+                    this.configuration.showChangelog = true;
+                }
+            },
+            err => this.errorMsg = err.message);
     }
 
     public save(): void {

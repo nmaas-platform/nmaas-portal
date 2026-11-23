@@ -4,6 +4,7 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {ServiceUnavailableService} from '../service-unavailable/service-unavailable.service';
 import { RecaptchaVisibilityService } from '../service/recaptcha-visibility.service';
 import { AuthService } from '../auth/auth.service';
+import { ConfigurationService } from '../service/configuration.service';
 
 @Component({
     selector: 'app-welcome',
@@ -19,6 +20,8 @@ export class WelcomeComponent implements OnInit, AfterViewChecked, AfterContentC
 
     public landingProfile = '';
 
+    public landingPageContent: string;
+
     darkMode;
 
     constructor(private appConfig: AppConfigService,
@@ -26,7 +29,8 @@ export class WelcomeComponent implements OnInit, AfterViewChecked, AfterContentC
                 private serviceHealth: ServiceUnavailableService,
                 private readonly route: ActivatedRoute,
                 private readonly recaptcha: RecaptchaVisibilityService,
-                private authService: AuthService,) {
+                private authService: AuthService,
+                private configurationService: ConfigurationService,) {
         this.route.queryParams.subscribe(params => {
             console.log(params)
             if (params.logout !== undefined) {
@@ -56,7 +60,15 @@ export class WelcomeComponent implements OnInit, AfterViewChecked, AfterContentC
 
         this.landingProfile = this.appConfig.getLandingProfile();
         console.log("Landing profile = ", this.landingProfile)
+        this.loadLandingPageContent();
         this.recaptcha.showBadge();
+    }
+
+    public loadLandingPageContent(): void {
+        this.configurationService.getConfiguration().subscribe(
+            (configuration) => this.landingPageContent = configuration?.landingPageContent,
+            () => this.landingPageContent = null
+        );
     }
 
     ngAfterContentChecked() {

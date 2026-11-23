@@ -5,6 +5,7 @@ import {RouterTestingModule} from '@angular/router/testing';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {AppConfigService} from '../service';
 import {ServiceUnavailableService} from '../service-unavailable/service-unavailable.service';
+import {ConfigurationService} from '../service/configuration.service';
 import {of} from 'rxjs';
 
 class TranslateFakeLoader implements TranslateLoader {
@@ -46,6 +47,11 @@ describe('WelcomeComponent', () => {
                 {
                     provide: ServiceUnavailableService, useValue: {
                         isServiceAvailable: true
+                    }
+                },
+                {
+                    provide: ConfigurationService, useValue: {
+                        getConfiguration: () => of({})
                     }
                 },
                 // {provide: document, useValue: documentSpy}
