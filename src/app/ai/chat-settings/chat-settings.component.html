@@ -1,0 +1,182 @@
+<p-button icon="pi pi-cog"
+          [label]="'CHAT.SETTINGS.BUTTON' | translate"
+          severity="secondary"
+          [text]="true"
+          (onClick)="open()">
+</p-button>
+
+<p-dialog [(visible)]="visible"
+          [header]="'CHAT.SETTINGS.TITLE' | translate"
+          [modal]="true"
+          [style]="{width: '600px', maxWidth: '95vw'}"
+          [dismissableMask]="true"
+          [closeOnEscape]="true"
+          appendTo="body">
+    <div class="settings-body">
+        @if (status) {
+            <div class="current-model">
+                @if (configured && status.config) {
+                    @if (status.config.enabled) {
+                        <i class="pi pi-check-circle"></i>
+                        <span>{{ 'CHAT.SETTINGS.CURRENT_CUSTOM' | translate: {model: status.config.model} }}</span>
+                    } @else {
+                        <i class="pi pi-exclamation-triangle"></i>
+                        <span>{{ 'CHAT.SETTINGS.CURRENT_CUSTOM_DISABLED' | translate: {model: status.config.model} }}</span>
+                    }
+                } @else {
+                    <i class="pi pi-info-circle"></i>
+                    <span>{{ 'CHAT.SETTINGS.CURRENT_PLATFORM' | translate: {model: status.platformModel?.model ?? ''} }}</span>
+                }
+            </div>
+        }
+
+        <div class="field">
+            <label for="llm-provider" class="field-label">{{ 'CHAT.SETTINGS.PROVIDER' | translate }}</label>
+            <p-select inputId="llm-provider"
+                      [options]="providers"
+                      optionLabel="label"
+                      optionValue="provider"
+                      [(ngModel)]="selectedProvider"
+                      (onChange)="onProviderChange()"
+                      [placeholder]="'CHAT.SETTINGS.PROVIDER_PLACEHOLDER' | translate"
+                      styleClass="w-full">
+            </p-select>
+        </div>
+
+        @if (descriptor) {
+            @for (field of descriptor.fields; track field.name) {
+                @switch (field.name) {
+                    @case ('baseUrl') {
+                        <div class="field">
+                            <label for="llm-base-url" class="field-label">
+                                {{ field.label }} @if (field.required) {<span class="required-mark">*</span>}
+                            </label>
+                            <input pInputText
+                                   id="llm-base-url"
+                                   type="text"
+                                   class="w-full"
+                                   [placeholder]="field.placeholder ?? ''"
+                                   [(ngModel)]="baseUrl"
+                                   (ngModelChange)="clearError()"
+                                   (blur)="onBaseUrlBlur()">
+                            @if (descriptor.defaultBaseUrl) {
+                                <small class="hint">{{ 'CHAT.SETTINGS.BASE_URL_DEFAULT_HINT' | translate: {url: descriptor.defaultBaseUrl} }}</small>
+                            }
+                        </div>
+                    }
+                    @case ('model') {
+                        <div class="field">
+                            <label for="llm-model" class="field-label">
+                                {{ field.label }} @if (field.required) {<span class="required-mark">*</span>}
+                            </label>
+                            <p-select inputId="llm-model"
+                                      [options]="models"
+                                      [(ngModel)]="model"
+                                      [editable]="true"
+                                      [loading]="modelsLoading"
+                                      [placeholder]="field.placeholder ?? ('CHAT.SETTINGS.MODEL_PLACEHOLDER' | translate)"
+                                      (ngModelChange)="clearError()"
+                                      styleClass="w-full">
+                            </p-select>
+                            @if (modelsLoading) {
+                                <small class="hint">{{ 'CHAT.SETTINGS.MODELS_LOADING' | translate }}</small>
+                            } @else if (modelsError) {
+                                <small class="warning">{{ modelsError }}</small>
+                            } @else {
+                                <small class="hint">{{ 'CHAT.SETTINGS.MODEL_HINT' | translate }}</small>
+                            }
+                        </div>
+                    }
+                    @case ('apiKey') {
+                        <div class="field">
+                            <label for="llm-api-key" class="field-label">{{ field.label }}</label>
+                            <input pInputText
+                                   id="llm-api-key"
+                                   type="password"
+                                   class="w-full"
+                                   autocomplete="new-password"
+                                   [placeholder]="hasSavedApiKey && savedConfig?.apiKeyMasked ? savedConfig.apiKeyMasked : ('CHAT.SETTINGS.API_KEY_PLACEHOLDER' | translate)"
+                                   [(ngModel)]="apiKey"
+                                   (ngModelChange)="clearError()">
+                            @if (hasSavedApiKey) {
+                                <small class="hint">{{ 'CHAT.SETTINGS.API_KEY_KEEP_HINT' | translate }}</small>
+                            }
+                        </div>
+                    }
+                    @case ('skipTlsVerification') {
+                        <div class="field checkbox-field">
+                            <div class="checkbox-row">
+                                <p-checkbox inputId="llm-skip-tls"
+                                            [binary]="true"
+                                            [(ngModel)]="skipTlsVerification">
+                                </p-checkbox>
+                                <label for="llm-skip-tls" class="checkbox-label">{{ field.label }}</label>
+                            </div>
+                            <small class="warning">{{ 'CHAT.SETTINGS.SKIP_TLS_WARNING' | translate }}</small>
+                        </div>
+                    }
+                }
+            }
+        }
+
+        <div class="field checkbox-field">
+            <div class="checkbox-row">
+                <p-checkbox inputId="llm-enabled"
+                            [binary]="true"
+                            [(ngModel)]="enabled">
+                </p-checkbox>
+                <label for="llm-enabled" class="checkbox-label">{{ 'CHAT.SETTINGS.ENABLED' | translate }}</label>
+            </div>
+        </div>
+
+        @if (testResult) {
+            <div class="test-result" [class.success]="testResult.success" [class.error]="!testResult.success">
+                @if (testResult.success) {
+                    <i class="pi pi-check-circle"></i>
+                } @else {
+                    <i class="pi pi-times-circle"></i>
+                }
+                <span>{{ testResult.message }}</span>
+            </div>
+        }
+
+        @if (errorMessage) {
+            <div class="test-result error">
+                <i class="pi pi-times-circle"></i>
+                <span>{{ errorMessage }}</span>
+            </div>
+        }
+    </div>
+
+    <ng-template pTemplate="footer">
+        <div class="dialog-footer">
+            @if (configured) {
+                <p-button icon="pi pi-trash"
+                          [label]="'CHAT.SETTINGS.DELETE' | translate"
+                          severity="danger"
+                          [text]="true"
+                          [loading]="deleting"
+                          [disabled]="saving || testing"
+                          (onClick)="confirmDelete()">
+                </p-button>
+            }
+            <span class="spacer"></span>
+            <p-button icon="pi pi-bolt"
+                      [label]="'CHAT.SETTINGS.TEST' | translate"
+                      severity="secondary"
+                      [outlined]="true"
+                      [loading]="testing"
+                      [disabled]="saving || deleting"
+                      (onClick)="testConnection()">
+            </p-button>
+            <p-button icon="pi pi-check"
+                      [label]="'CHAT.SETTINGS.SAVE' | translate"
+                      [loading]="saving"
+                      [disabled]="testing || deleting"
+                      (onClick)="save()">
+            </p-button>
+        </div>
+    </ng-template>
+</p-dialog>
+
+<p-confirmDialog></p-confirmDialog>

@@ -5,6 +5,7 @@ import { MenuItem } from 'primeng/api';
 import { ModalNotificationSendComponent } from '../modal/modal-notification-send/modal-notification-send.component';
 import { AuthService } from '../../auth/auth.service';
 import { ProfileService } from '../../service/profile.service';
+import { ConfigurationService } from '../../service/configuration.service';
 
 @Component({
     selector: 'app-left-menu',
@@ -22,12 +23,14 @@ export class LeftMenuComponent implements OnInit {
   isCollapsed = false;
   userName;
   darkMode;
+  chatEnabled = false;
 
   constructor(private toast: ToastContainerComponent,
     public router: Router,
     private readonly activeRoute: ActivatedRoute,
     public authService: AuthService,
-    protected profileService: ProfileService) {
+    protected profileService: ProfileService,
+    private readonly configurationService: ConfigurationService) {
     this.items = [
       {
         label: 'Profile',
@@ -60,6 +63,11 @@ export class LeftMenuComponent implements OnInit {
       } else {
         this.userName = this.authService.getPreferredUsername()
       }
+    });
+
+    this.configurationService.getConfiguration().subscribe({
+      next: config => this.chatEnabled = config.chatEnabled === true,
+      error: () => this.chatEnabled = false
     });
 
     this.router.events.subscribe(event => {
