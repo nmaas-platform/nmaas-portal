@@ -174,10 +174,4 @@
 :host ::ng-deep p-accordiontab button div{
     display: flex;
 }
-:host ::ng-deep .p-accordion chevrondownicon {
-    transform: rotate(180deg);
-}
-:host ::ng-deep chevronupicon {
-    transform: rotate(180deg);
-}
 

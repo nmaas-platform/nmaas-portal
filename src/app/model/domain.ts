@@ -1,7 +1,7 @@
 import {DomainDcnDetails} from './domaindcndetails';
 import {DomainTechDetails} from './domaintechdetails';
 import {DomainApplicationStatePerDomain} from './domainapplicationstateperdomain';
-import {DomainGroup} from './domaingroup';
+import type {DomainGroup} from './domaingroup';
 import {KeyValue} from './key-value';
 import { DomainAnnotation } from './domain-annotation';
 import { ClusterManager } from './cluster-manager';

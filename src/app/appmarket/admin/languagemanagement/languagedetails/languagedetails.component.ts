@@ -41,42 +41,58 @@ export class LanguageDetailsComponent implements OnInit {
         this.handleLabel();
         this.route.params.subscribe(param => {
             if (param['id'] != null) {
-                this.languageService.getLanguage(param['id']).subscribe(
-                    lang => {
-                        this.language = lang;
-                        try {
-                            this.languageContent = JSON.parse(lang.content);
-                            this.language.content = JSON.stringify(this.languageContent, null, 2);
-                        } catch (e) {
-                            this.language.content = lang.content;
-                        }
-                        this.keys = this.getKeys(this.languageContent);
-                        this.keys.forEach(key => {
-                            this.hide.push(true);
-                            this.newKeys.push('');
-                            this.newValues.push('');
-                            this.newNestedKeys.push([]);
-                            this.newNestedValues.push([]);
-                            this.getKeys(key).forEach(value => {
-                                if (this.isObject(value)) {
-                                    this.newNestedKeys[this.newNestedKeys.length - 1].push('');
-                                    this.newNestedValues[this.newNestedValues.length - 1].push('');
-                                }
-                            })
-                        });
-                        this.mailTemplateService.getTemplates().subscribe(templates => {
-                            this.mailTemplates = templates;
-                            templates.forEach(() => this.hideMails.push(true));
-                        });
-                    },
-                    err => {
-                        console.error(err);
-                        if (err.statusCode &&
-                            (err.statusCode === 404 || err.statusCode === 401 || err.statusCode === 403 || err.statusCode === 500)) {
-                            this.router.navigateByUrl('/notfound');
-                        }
-                    });
+                this.loadLanguage(param['id']);
             }
+        });
+    }
+
+    public loadLanguage(id: any) {
+        this.languageService.getLanguage(id).subscribe(
+            lang => this.initLanguage(lang),
+            err => this.handleLanguageError(err));
+    }
+
+    public handleLanguageError(err: any) {
+        console.error(err);
+        if (err.statusCode &&
+            (err.statusCode === 404 || err.statusCode === 401 || err.statusCode === 403 || err.statusCode === 500)) {
+            this.router.navigateByUrl('/notfound');
+        }
+    }
+
+    public initLanguage(lang: Language) {
+        this.language = lang;
+        try {
+            this.languageContent = JSON.parse(lang.content);
+            this.language.content = JSON.stringify(this.languageContent, null, 2);
+        } catch (e) {
+            this.language.content = lang.content;
+        }
+        this.keys = this.getKeys(this.languageContent);
+        this.initNewElements();
+        this.loadMailTemplates();
+    }
+
+    public initNewElements() {
+        this.keys.forEach(key => {
+            this.hide.push(true);
+            this.newKeys.push('');
+            this.newValues.push('');
+            this.newNestedKeys.push([]);
+            this.newNestedValues.push([]);
+            this.getKeys(key).forEach(value => {
+                if (this.isObject(value)) {
+                    this.newNestedKeys[this.newNestedKeys.length - 1].push('');
+                    this.newNestedValues[this.newNestedValues.length - 1].push('');
+                }
+            });
+        });
+    }
+
+    public loadMailTemplates() {
+        this.mailTemplateService.getTemplates().subscribe(templates => {
+            this.mailTemplates = templates;
+            templates.forEach(() => this.hideMails.push(true));
         });
     }
 

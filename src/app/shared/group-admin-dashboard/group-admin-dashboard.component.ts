@@ -2,7 +2,7 @@ import {Component, OnDestroy, OnInit} from '@angular/core';
 import {TranslateService} from '@ngx-translate/core';
 import {AppImagesService, DomainService} from '../../service';
 import {DashboardService} from '../../service/dashboard.service';
-import {DomainGroupDashboardDto, GroupAppInstanceDto} from './model/domain-group-dashboard-dto';
+import {ApplicationDeployedDto, DomainGroupDashboardDto, GroupAppInstanceDto} from './model/domain-group-dashboard-dto';
 
 @Component({
     selector: 'app-group-admin-dashboard',
@@ -46,36 +46,46 @@ export class GroupAdminDashboardComponent implements OnInit {
         this.dashboardService.getGroupAdmin(this.selectedGroup.id).subscribe(
             (response) => {
                 this.domainAdminData = response;
-                this.domainAdminData?.domains.forEach(domain => {
-                    console.log('domain', domain);
-                    domain.applicationDeployed.forEach(application => {
-                        console.log('userLogins', this.domainAdminData.userLogins);
-                        const user = this.domainAdminData?.userLogins.find(
-                            userDto => {
-                                console.log('user.userName', userDto.userName);
-                                console.log('application.userName', application.userName);
-                                return userDto.userName === application.userName
-                            }
-                        );
-                        if (user) {
-                            user.deploymentCount ??= 0;
-                            user.deploymentCount += application.count;
-                        }
-                    });
-                });
-                this.groupAdminData = []
-                this.domainAdminData?.domains.forEach(domain => {
-                    domain.applicationUpgradeStatus.forEach(application => {
-                        let newInstance: GroupAppInstanceDto = application
-                        newInstance.domainName = domain.name
-                        this.groupAdminData.push(
-                            newInstance
-                        )
-                    })
-                })
-
+                this.aggregateDeploymentCounts();
+                this.groupAdminData = this.buildGroupAdminData();
             }
         )
+    }
+
+    private aggregateDeploymentCounts(): void {
+        this.domainAdminData?.domains.forEach(domain => {
+            console.log('domain', domain);
+            domain.applicationDeployed.forEach(application => {
+                console.log('userLogins', this.domainAdminData.userLogins);
+                const user = this.findUserForApplication(application);
+                if (user) {
+                    user.deploymentCount ??= 0;
+                    user.deploymentCount += application.count;
+                }
+            });
+        });
+    }
+
+    private findUserForApplication(application: ApplicationDeployedDto) {
+        return this.domainAdminData?.userLogins.find(
+            userDto => {
+                console.log('user.userName', userDto.userName);
+                console.log('application.userName', application.userName);
+                return userDto.userName === application.userName
+            }
+        );
+    }
+
+    private buildGroupAdminData(): GroupAppInstanceDto[] {
+        const instances: GroupAppInstanceDto[] = [];
+        this.domainAdminData?.domains.forEach(domain => {
+            domain.applicationUpgradeStatus.forEach(application => {
+                const newInstance: GroupAppInstanceDto = application;
+                newInstance.domainName = domain.name;
+                instances.push(newInstance);
+            })
+        });
+        return instances;
     }
 
     public changeGroup(event: any) {

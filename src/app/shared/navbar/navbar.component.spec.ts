@@ -37,11 +37,11 @@ class MockNotificationSendModalComponent {
 
 @Directive({
     selector: '[roles]',
-    inputs: ['roles'],
     standalone: false
 })
 class MockRolesDirective {
-   @Input() set roles(allowedRoles: Array<string>) {}
+    @Input()
+    public roles: string[] = []
 }
 
 describe('NavbarComponent_Shared', () => {

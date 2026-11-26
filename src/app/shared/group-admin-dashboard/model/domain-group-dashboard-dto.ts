@@ -16,7 +16,7 @@ class DomainDto {
     applicationUpgradeStatus: DomainAppInstanceDto[];
 }
 
-class ApplicationDeployedDto {
+export class ApplicationDeployedDto {
     userName: string;
     count: number;
 }

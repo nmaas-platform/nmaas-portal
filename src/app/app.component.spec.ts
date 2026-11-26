@@ -50,9 +50,6 @@ class MockAppConfigService {
   
     constructor() { }
   
-    public load() {
-    }
-  
     public getApiUrl(): string {
       return '';
     }

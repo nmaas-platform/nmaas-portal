@@ -20,12 +20,7 @@ class TranslateFakeLoader implements TranslateLoader {
     standalone: false
 })
 class ModalMock {
-  setModalType(arg: string) {
 
-  }
-  setStatusOfIcons(arg: boolean) {
-
-  }
 }
 
 describe('ModalGuestUserComponent', () => {

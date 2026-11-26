@@ -32,16 +32,9 @@ export class MockAuthService {
   constructor() {
   }
 
-  private storeToken(token: string): void {
-
-  }
 
   private getToken(): string {
     return String('');
-  }
-
-  private removeToken(): void {
-
   }
 
   public getUsername(): string {
@@ -65,7 +58,6 @@ export class MockAuthService {
   }
 
   public logout(): void {
-    this.removeToken();
   }
 
   public isLogged(): boolean {
@@ -147,8 +139,6 @@ class MockAppConfigService {
 
   constructor() { }
 
-  public load() {
-  }
 
   public getApiUrl(): string {
     return '';

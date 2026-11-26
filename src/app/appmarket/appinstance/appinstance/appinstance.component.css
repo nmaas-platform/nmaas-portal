@@ -34,7 +34,7 @@
     color: var(--p-accent-200);
     background-image: none;
     width:100%;
-    background: transparent;
+    /*background: transparent;*/
 }
 
 .alert-danger{

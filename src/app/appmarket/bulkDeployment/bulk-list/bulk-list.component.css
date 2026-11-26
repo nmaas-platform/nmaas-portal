@@ -29,7 +29,6 @@
     user-select: none;
     color: var(--p-primary-300);
     background: transparent;
-    font-width: normal;
 }
 :host ::ng-deep .p-button-secondary:not(:disabled):hover{
     border: 1px solid transparent;

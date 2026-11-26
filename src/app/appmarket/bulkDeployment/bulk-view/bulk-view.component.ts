@@ -1,8 +1,8 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {BulkDeployment, BulkDeploymentState} from '../../../model/bulk-deployment';
+import {BulkDeployment} from '../../../model/bulk-deployment';
 import {AppdeploymentService} from '../appdeployment.service';
 import {ActivatedRoute, Router} from '@angular/router';
-import {BulkResponse, BulkType} from '../../../model/bulk-response';
+import {BulkDeploymentState, BulkResponse, BulkType} from '../../../model/bulk-response';
 import {timer} from 'rxjs';
 import {map} from 'rxjs/operators';
 import {AppImagesService, ConfigurationService} from '../../../service';

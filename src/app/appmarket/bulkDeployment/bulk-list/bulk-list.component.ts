@@ -217,9 +217,6 @@ export class BulkListComponent implements OnDestroy, OnInit {
         }
     }
 
-    public open() {
-
-    }
     openRowMenu(event: Event, bulk: BulkDeployment) {
 
         this.rowMenuItems = [
