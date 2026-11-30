@@ -1,9 +1,7 @@
 export enum ServiceType{
     GITLAB = "GitLab",
     HELM = "Helm",
-    SHIBBOLETH = "Shibboleth",
     DATABASE = "Database",
-    JANITOR = "Janitor",
     MCP = "MCP",
     OLLAMA = "Ollama",
     OPENAI = "OpenAI"
