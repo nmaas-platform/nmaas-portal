@@ -24,11 +24,11 @@ export class AppInstanceShellViewComponent implements OnInit {
     podNames: PodInfo[] = [];
     showSelectPodModal = false;
 
-    constructor(private route: ActivatedRoute,
+    constructor(private readonly route: ActivatedRoute,
                 public router: Router,
-                private appInstanceService: AppInstanceService,
-                private shellClientService: ShellClientService,
-                private translateService: TranslateService) {
+                private readonly appInstanceService: AppInstanceService,
+                private readonly shellClientService: ShellClientService,
+                private readonly translateService: TranslateService) {
     }
 
     ngOnInit() {
@@ -65,7 +65,6 @@ export class AppInstanceShellViewComponent implements OnInit {
                 if (pods.length > 1) {
                     this.podNames = pods;
                     this.showSelectPodModal = true;
-                    return;
                 }
             },
             error: err => {

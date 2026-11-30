@@ -21,10 +21,6 @@
     visibility: visible;
 }
 
-.alert-danger{
-    color: var(--p-accent-400);
-}
-
 .other-states{
     padding:5px;
     margin:20px 0;
@@ -34,10 +30,10 @@
     color: var(--p-accent-200);
     background-image: none;
     width:100%;
-    /*background: transparent;*/
 }
 
 .alert-danger{
+    color: var(--p-accent-400);
     padding:5px;
     margin:20px 0;
     text-align: center;
@@ -46,7 +42,6 @@
     border-radius: 0;
     background-image: none;
     width:100%;
-    background: transparent;
 }
 
 .h-100 {

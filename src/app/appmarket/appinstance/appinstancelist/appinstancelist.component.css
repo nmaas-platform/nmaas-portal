@@ -110,7 +110,6 @@ p-selectbutton{
     color: var(--p-text-0);
     background: var(--p-background-100);
     margin: 10px 0;
-    /*min-height: 250px;*/
     display: flex;
     flex-direction: column;
     justify-content: space-between;

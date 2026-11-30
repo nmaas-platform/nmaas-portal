@@ -4,8 +4,8 @@ import {AppInstanceShellViewComponent} from './appinstance-shell-view.component'
 import {SshShellComponent} from '../ssh-shell/ssh-shell.component';
 import {NgTerminalModule} from 'ng-terminal';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import {RouterTestingModule} from '@angular/router/testing';
-import { TranslateLoader, TranslateModule, TranslateService} from '@ngx-translate/core';
+import {provideRouter, RouterLink} from '@angular/router';
+import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {Component} from '@angular/core';
 import {ModalComponent} from '../../../shared/modal';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
@@ -43,7 +43,7 @@ describe('AppInstanceShellViewComponent', () => {
         SelectPodModalComponent
     ],
     imports: [NgTerminalModule,
-        RouterTestingModule,
+        RouterLink,
         TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
@@ -52,6 +52,7 @@ describe('AppInstanceShellViewComponent', () => {
         })],
     providers: [
         {provide: ShellClientService, useValue: mockShellClientService},
+        provideRouter([]),
         provideHttpClient(withInterceptorsFromDi()),
         provideHttpClientTesting()
     ]

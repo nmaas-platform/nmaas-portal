@@ -75,8 +75,7 @@
               <div class=" pull-right"
                 >
                 @if (getStateAsEnum(appInstanceStatus?.state) == AppInstanceState.CONFIGURATION_AWAITING) {
-                  <button
-                    role="button" class="btn btn-primary m-1" (click)="applyConfig.show()">
+                  <button class="btn btn-primary m-1" (click)="applyConfig.show()">
                     {{ 'APP_INSTANCE.CONFIGURE' | translate }}
                   </button>
                 }
@@ -150,9 +149,9 @@
       </div>
       <!-- Show additional information checkbox -->
       <div style="margin-top: 40px">
-        <label >
+        <label for="app-instance-history-checkbox">
           {{ 'APP_INSTANCE.ADDITIONAL_INFO' | translate }}
-          <input type="checkbox" [(ngModel)]="showAppInstanceHistory" (change)="showHistory()">
+          <input id="app-instance-history-checkbox" type="checkbox" [(ngModel)]="showAppInstanceHistory" (change)="showHistory()">
         </label>
       </div>
       <!-- App Instance State History table -->
@@ -277,8 +276,8 @@
         </div>
         <div class="nmaas-modal-body" style="min-width: 30vw;">
           <p>{{ 'UPDATE_CONFIG_MODAL.CLONE_LABEL' | translate }}</p>
-          <label style="min-width: 100%;">
-            <input type="text" style="min-width: 100%;" disabled
+          <label for="git-clone-command" style="min-width: 100%;">
+            <input id="git-clone-command" type="text" style="min-width: 100%;" disabled
               value="git clone {{appInstance.appConfigRepositoryAccessDetails?.cloneUrl}}"/>
           </label>
         </div>

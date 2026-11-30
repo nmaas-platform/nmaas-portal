@@ -95,7 +95,7 @@ describe('AppAddJsonAppComponent', () => {
 
   it('should handle error during JSON submission', () => {
     component.jsonText = JSON.stringify({ key: 'value' });
-    mockAppsService.createApplicationDTO.and.returnValue(throwError({ message: 'Error occurred' }));
+    mockAppsService.createApplicationDTO.and.returnValue(throwError(() => ({ message: 'Error occurred' })));
 
     component.sendJsonText();
 

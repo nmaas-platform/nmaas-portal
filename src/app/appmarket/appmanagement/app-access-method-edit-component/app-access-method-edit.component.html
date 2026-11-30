@@ -53,7 +53,7 @@
             <input pInputText class="form-control" type="text" id="{{id}}-{{i}}-param" name="keyValue" ngDefaultControl (change)="setKeyValueToDeployParam()" [(ngModel)]="keyValue[i].value">
           </div>
           <div class="col-sm-1">
-            <button class="btn btn-danger" role="button" (click)="removeDeployParam(k,keyValue[i])">{{'APP_ACCESS_METHOD_EDIT.REMOVE_PARAM' | translate}}</button>
+            <button class="btn btn-danger" (click)="removeDeployParam(k,keyValue[i])">{{'APP_ACCESS_METHOD_EDIT.REMOVE_PARAM' | translate}}</button>
           </div>
         </li>
       }
@@ -73,7 +73,7 @@
           </div>
         </div>
         <div class="col-sm-1">
-          <button class="btn btn-secondary" role="button" (click)="addNewDeployParam()" [disabled]="!isNewDeployParamValid()">{{'APP_ACCESS_METHOD_EDIT.ADD_PARAM' | translate}}</button>
+          <button class="btn btn-secondary" (click)="addNewDeployParam()" [disabled]="!isNewDeployParamValid()">{{'APP_ACCESS_METHOD_EDIT.ADD_PARAM' | translate}}</button>
         </div>
       </li>
     </ul>

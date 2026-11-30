@@ -22,7 +22,7 @@ export class AppInstanceProgressComponent {
     @Input()
     previousState: AppInstanceState = AppInstanceState.UNKNOWN;
 
-    constructor(private translate: TranslateService) {
+    constructor(private readonly translate: TranslateService) {
     }
 
     getTranslateTag(stateProgress): string {

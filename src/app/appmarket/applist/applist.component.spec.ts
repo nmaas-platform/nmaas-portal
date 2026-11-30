@@ -1,11 +1,11 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { AppListComponent } from './applist.component';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter} from '@angular/router';
 import {UserDataService} from '../../service/userdata.service';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
-import {Observable, of} from 'rxjs';
+import { of} from 'rxjs';
 import {Component, Input} from '@angular/core';
 import {AuthService} from '../../auth/auth.service';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
@@ -41,14 +41,14 @@ describe('ApplistComponent', () => {
         AppListComponent,
         AppViewMock
     ],
-    imports: [RouterTestingModule,
-        TranslateModule.forRoot({
+    imports: [TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
         })],
     providers: [
+        provideRouter([]),
         UserDataService,
         { provide: AuthService, useValue: mockAuthService },
         provideHttpClient(withInterceptorsFromDi()),

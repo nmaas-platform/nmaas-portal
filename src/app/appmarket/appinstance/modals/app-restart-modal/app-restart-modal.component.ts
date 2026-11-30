@@ -20,7 +20,7 @@ export class AppRestartModalComponent {
     @Input()
     domainId: number;
 
-    constructor(private appInstanceService: AppInstanceService) {
+    constructor(private readonly appInstanceService: AppInstanceService) {
     }
 
     public show() {

@@ -18,9 +18,9 @@ export class AppAbortModalComponent {
     appInstanceId: number;
 
     @Input()
-    private domainId: number;
+    private readonly domainId: number;
 
-    constructor(private appInstanceService: AppInstanceService) {
+    constructor(private readonly appInstanceService: AppInstanceService) {
     }
 
     public show() {

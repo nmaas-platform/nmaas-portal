@@ -5,16 +5,10 @@ import {AppInstanceService, UserService} from '../../../../service';
 import {  TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {SharedModule} from '../../../../shared';
 import {MultiSelectModule} from '@openng/optimus-ui/multiselect';
-import {Role} from '../../../../model/userrole';
-import {AppInstance, AppInstanceState, ConfigWizardTemplate, User} from '../../../../model';
-import {ServiceAccessMethodType} from '../../../../model/service-access-method';
-import createSpyObj = jasmine.createSpyObj;
 import {of} from 'rxjs';
 import {FormsModule} from '@angular/forms';
-import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {AppInstanceExtended} from '../../../../model/app-instance-extended';
-import {Tag} from '../../../../model/tag';
-import {DomainApplicationStatePerDomain} from '../../../../model/domainapplicationstateperdomain';
+import createSpyObj = jasmine.createSpyObj;
 
 
 class TranslateFakeLoader implements TranslateLoader {
@@ -41,7 +35,6 @@ describe('AddMembersModalComponent', () => {
                 SharedModule,
                 MultiSelectModule,
                 FormsModule,
-                BrowserAnimationsModule,
                 TranslateModule.forRoot({
                     loader: {
                         provide: TranslateLoader,
