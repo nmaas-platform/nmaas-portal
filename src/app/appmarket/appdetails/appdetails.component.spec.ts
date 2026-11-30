@@ -2,7 +2,7 @@
 
 import { TestBed, ComponentFixture, waitForAsync } from '@angular/core/testing';
 import {AppDetailsComponent} from './appdetails.component';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter} from '@angular/router';
 import {AppConfigService, AppImagesService, AppsService, DomainService} from '../../service';
 import {Component, Input, NO_ERRORS_SCHEMA, Pipe, PipeTransform} from '@angular/core';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
@@ -42,7 +42,7 @@ class SecurePipeMock implements PipeTransform {
 })
 class MockRateComponent {
     @Input()
-    private pathUrl: string;
+    private readonly pathUrl: string;
     @Input()
     editable = false;
     @Input()
@@ -58,7 +58,7 @@ class MockRateComponent {
 })
 class MockRateExtendedComponent {
     @Input()
-    private pathUrl: string;
+    private readonly pathUrl: string;
     @Input()
     editable = false;
     @Input()
@@ -74,7 +74,7 @@ class MockRateExtendedComponent {
 })
 class MockCommentsComponent {
     @Input()
-    pathUrl: string;
+    readonly pathUrl: string;
 }
 
 @Component({
@@ -97,7 +97,7 @@ class MockNmassModalAppInstallComponent {
 })
 class MockScreenshotsComponent {
     @Input()
-    pathUrl: string;
+    readonly pathUrl: string;
 }
 
 describe('Component: AppDetails', () => {
@@ -150,8 +150,7 @@ describe('Component: AppDetails', () => {
         MockScreenshotsComponent
     ],
     schemas: [NO_ERRORS_SCHEMA],
-    imports: [RouterTestingModule,
-        MarkdownModule.forRoot(),
+    imports: [MarkdownModule.forRoot(),
         TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
@@ -159,6 +158,7 @@ describe('Component: AppDetails', () => {
             }
         })],
     providers: [
+        provideRouter([]),
         { provide: AppConfigService, useValue: appConfigSpy },
         UserDataService,
         { provide: AppsService, useValue: appsServiceSpy },
@@ -183,7 +183,7 @@ describe('Component: AppDetails', () => {
         expect(component).toBeDefined();
         const app = fixture.debugElement.componentInstance;
         expect(app).toBeTruthy();
-        expect(app.activeVersions.length).toEqual(1);
+        expect(app.activeVersions).toHaveSize(1);
     })
 
 });

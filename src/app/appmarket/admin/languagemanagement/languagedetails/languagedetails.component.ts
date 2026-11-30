@@ -47,9 +47,10 @@ export class LanguageDetailsComponent implements OnInit {
     }
 
     public loadLanguage(id: any) {
-        this.languageService.getLanguage(id).subscribe(
-            lang => this.initLanguage(lang),
-            err => this.handleLanguageError(err));
+        this.languageService.getLanguage(id).subscribe({
+            next: lang => this.initLanguage(lang),
+            error: err => this.handleLanguageError(err)
+        });
     }
 
     public handleLanguageError(err: any) {
@@ -65,7 +66,7 @@ export class LanguageDetailsComponent implements OnInit {
         try {
             this.languageContent = JSON.parse(lang.content);
             this.language.content = JSON.stringify(this.languageContent, null, 2);
-        } catch (e) {
+        } catch {
             this.language.content = lang.content;
         }
         this.keys = this.getKeys(this.languageContent);
@@ -82,8 +83,8 @@ export class LanguageDetailsComponent implements OnInit {
             this.newNestedValues.push([]);
             this.getKeys(key).forEach(value => {
                 if (this.isObject(value)) {
-                    this.newNestedKeys[this.newNestedKeys.length - 1].push('');
-                    this.newNestedValues[this.newNestedValues.length - 1].push('');
+                    this.newNestedKeys.at(-1).push('');
+                    this.newNestedValues.at(-1).push('');
                 }
             });
         });
@@ -116,12 +117,17 @@ export class LanguageDetailsComponent implements OnInit {
         if (!this.advanced) {
             this.prepareData();
         }
-        this.languageService.saveLanguageContent(this.language).subscribe(() => {
-            this.formErrorMsg = undefined;
-            this.translate.reloadLang(this.language.language).subscribe(() => console.debug('Language reloaded'));
-            this.mailTemplateService.saveTemplates(this.mailTemplates).subscribe(() => console.debug('Mail templates saved'));
-            this.router.navigate(['/admin/languages']);
-        }, error => this.formErrorMsg = error.message);
+        this.languageService.saveLanguageContent(this.language).subscribe({
+            next: () => this.handleSaveSuccess(),
+            error: error => this.formErrorMsg = error.message
+        });
+    }
+
+    public handleSaveSuccess(): void {
+        this.formErrorMsg = undefined;
+        this.translate.reloadLang(this.language.language).subscribe(() => console.debug('Language reloaded'));
+        this.mailTemplateService.saveTemplates(this.mailTemplates).subscribe(() => console.debug('Mail templates saved'));
+        this.router.navigate(['/admin/languages']);
     }
 
     public prepareData() {
@@ -129,7 +135,7 @@ export class LanguageDetailsComponent implements OnInit {
             this.languageContent = JSON.parse(this.language.content);
             this.language.content = JSON.stringify(this.languageContent);
             this.formErrorMsg = undefined;
-        } catch (e) {
+        } catch {
             this.formErrorMsg = 'Błędny format JSON!';
         }
     }
@@ -143,24 +149,24 @@ export class LanguageDetailsComponent implements OnInit {
     }
 
     public addNewElement(element: any, index: number) {
-        if (!element.hasOwnProperty(this.newKeys[index])) {
+        if (element.hasOwnProperty(this.newKeys[index])) {
+            this.errorMsg = this.translate.instant('LANGUAGE_MANAGEMENT.KEY_EXISTS_MESSAGE');
+        } else {
             element[this.newKeys[index]] = this.newValues[index];
             this.errorMsg = undefined;
             this.newKeys[index] = '';
             this.newValues[index] = '';
-        } else {
-            this.errorMsg = this.translate.instant('LANGUAGE_MANAGEMENT.KEY_EXISTS_MESSAGE');
         }
     }
 
     public addNewNestedElement(element: any, index: number, nestedIndex: number) {
-        if (!element.hasOwnProperty(this.newNestedKeys[index][nestedIndex])) {
+        if (element.hasOwnProperty(this.newNestedKeys[index][nestedIndex])) {
+            this.errorMsg = this.translate.instant('LANGUAGE_MANAGEMENT.KEY_EXISTS_MESSAGE');
+        } else {
             element[this.newNestedKeys[index][nestedIndex]] = this.newNestedValues[index][nestedIndex];
             this.newNestedKeys[index][nestedIndex] = '';
             this.newNestedValues[index][nestedIndex] = '';
             this.errorMsg = undefined;
-        } else {
-            this.errorMsg = this.translate.instant('LANGUAGE_MANAGEMENT.KEY_EXISTS_MESSAGE');
         }
     }
 

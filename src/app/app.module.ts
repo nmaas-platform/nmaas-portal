@@ -1,5 +1,4 @@
-import { BrowserModule } from '@angular/platform-browser';
-import { APP_INITIALIZER, CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA, NgModule } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA, NgModule, inject, provideAppInitializer } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import { JWT_OPTIONS, JwtModule } from '@auth0/angular-jwt';
@@ -27,7 +26,7 @@ import { NgTerminalModule } from 'ng-terminal';
 import { FormioModule } from '@formio/angular';
 import { MarkdownModule } from 'ngx-markdown';
 import { LeftMenuComponent } from './shared/left-menu/left-menu.component';
-import { ToastContainerComponent, ToastMode } from './shared/toast-container/toast-container.component';
+import { ToastContainerComponent} from './shared/toast-container/toast-container.component';
 import { MessageService } from '@openng/optimus-ui/api';
 import { ToastModule } from '@openng/optimus-ui/toast';
 import { SplitButtonModule } from '@openng/optimus-ui/splitbutton';
@@ -39,23 +38,21 @@ import { provideOptimus } from '@openng/optimus-ui/config';
 import { CommonModule } from '@angular/common';
 import Nora from '@openng/optimus-ui-themes/nora';
 import { MyPreset } from '../style';
-import {Button, ButtonModule} from '@openng/optimus-ui/button';
-// import {ChipsModule} from '@openng/optimus-ui/chips';
+import { ButtonModule} from '@openng/optimus-ui/button';
 
 
-export function appConfigFactory(config: AppConfigService) {
-    return function create() {
-        return config.load();
-    }
+
+export function appConfigInitializer(): Promise<void> {
+    return inject(AppConfigService).load();
 }
 
-export function serviceAvailableFactory(config: AppConfigService, http: HttpClient, provider: ServiceUnavailableService) {
-    return function create() {
-        return config.load().then(() => {
-            console.log('App Config', config.config)
-            return provider.validateServicesAvailability();
-        });
-    }
+export function serviceAvailableInitializer() {
+    const config = inject(AppConfigService);
+    const provider = inject(ServiceUnavailableService);
+    return config.load().then(() => {
+        console.log('App Config', config.config)
+        return provider.validateServicesAvailability();
+    });
 }
 
 export const jwtOptionsFactory = (appConfig: AppConfigService) => ({
@@ -82,7 +79,6 @@ export const jwtOptionsFactory = (appConfig: AppConfigService) => ({
     ],
     imports: [
         FormsModule,
-        // ChipsModule,
         CommonModule,
         JwtModule.forRoot({
             jwtOptionsProvider: {
@@ -123,20 +119,10 @@ export const jwtOptionsFactory = (appConfig: AppConfigService) => ({
         AuthService,
         RecaptchaVisibilityService,
         AppConfigService,
-        {
-            provide: APP_INITIALIZER,
-            useFactory: appConfigFactory,
-            deps: [AppConfigService],
-            multi: true,
-        },
+        provideAppInitializer(appConfigInitializer),
         TranslateService,
         ServiceUnavailableService,
-        {
-            provide: APP_INITIALIZER,
-            useFactory: serviceAvailableFactory,
-            deps: [AppConfigService, HttpClient, ServiceUnavailableService],
-            multi: true,
-        },
+        provideAppInitializer(serviceAvailableInitializer),
         MessageService,
         provideOptimus({
             theme: {

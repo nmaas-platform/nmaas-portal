@@ -230,6 +230,10 @@ export class AppDetailsComponent implements OnInit {
         this.router.navigate(['/apps', appId]);
     }
 
+    public onAppLogoError(event: Event): void {
+        (event.target as HTMLImageElement).src = 'assets/images/app-logo-example.png';
+    }
+
     public getPathUrl(id: number): string {
         if (id != null && !isNaN(id)) {
             return '/apps/' + id + '/rate/my';

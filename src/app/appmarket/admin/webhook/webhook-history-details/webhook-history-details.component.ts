@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {WebhookService} from '../../../../service/webhook.service';
 import {ActivatedRoute} from '@angular/router';
 import {TranslateService} from '@ngx-translate/core';
@@ -9,14 +9,14 @@ import {TranslateService} from '@ngx-translate/core';
   styleUrl: './webhook-history-details.component.css',
   standalone: false
 })
-export class WebhookHistoryDetailsComponent {
+export class WebhookHistoryDetailsComponent implements OnInit {
   public webhookHistoryId;
   public webhookHistoryDetails;
   public requestBody;
   public eventType;
 
-  constructor(private webhookService: WebhookService,
-              private route: ActivatedRoute,
+  constructor(readonly webhookService: WebhookService,
+              readonly route: ActivatedRoute,
               public translate: TranslateService) {
   }
 
@@ -30,7 +30,7 @@ export class WebhookHistoryDetailsComponent {
       this.webhookHistoryDetails = result;
       try {
         this.requestBody = JSON.stringify(JSON.parse(result.requestBody), null, 2);
-      } catch (e) {
+      } catch {
         this.requestBody = result.requestBody;
       }
       this.eventType = this.translate.instant('WEBHOOKS.' + result.eventType.toString().toUpperCase());

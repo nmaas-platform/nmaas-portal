@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {ConfigurationDetailsComponent} from './configurationdetails.component';
 import {FormsModule} from '@angular/forms';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter} from '@angular/router';
 import {ConfigurationService, DomainService} from '../../../../service';
 import {of} from 'rxjs';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
@@ -40,7 +40,6 @@ describe('ConfigurationDetailsComponent', () => {
             declarations: [ConfigurationDetailsComponent],
             imports: [
                 FormsModule,
-                RouterTestingModule,
                 TranslateModule.forRoot({
                     loader: {
                         provide: TranslateLoader,
@@ -49,6 +48,7 @@ describe('ConfigurationDetailsComponent', () => {
                 }),
             ],
             providers: [
+                provideRouter([]),
                 {provide: ConfigurationService, useValue: configurationServiceSpy},
                 {provide: InternationalizationService, useValue: internationalizationSpy},
                 { provide: ToastContainerComponent, useValue: mockToast },

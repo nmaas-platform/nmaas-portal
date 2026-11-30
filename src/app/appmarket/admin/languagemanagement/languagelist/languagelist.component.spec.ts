@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import {LanguageListComponent} from './languagelist.component';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {FormsModule} from '@angular/forms';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter} from '@angular/router';
 import {InternationalizationService} from '../../../../service/internationalization.service';
 import {AppConfigService} from '../../../../service';
 import {of} from 'rxjs';
@@ -30,10 +30,10 @@ describe('LanguagelistComponent', () => {
                         useClass: TranslateFakeLoader
                     }
                 }),
-                FormsModule,
-                RouterTestingModule
+                FormsModule
             ],
             providers: [
+                provideRouter([]),
                 {
                     provide: InternationalizationService, useValue: {
                         getAllSupportedLanguages: function () {

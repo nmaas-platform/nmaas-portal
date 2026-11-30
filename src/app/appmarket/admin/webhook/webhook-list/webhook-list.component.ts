@@ -1,4 +1,4 @@
-﻿import {Component, OnInit, ViewChild} from '@angular/core';
+﻿import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {Webhook} from '../../../../model/webhook';
 import {ModalComponent} from '../../../../shared';
 import {WebhookService} from '../../../../service/webhook.service';
@@ -18,7 +18,7 @@ import {WebhookTemplatesService} from '../../../../service/webhook-templates.ser
     styleUrl: './webhook-list.component.css',
     standalone: false
 })
-export class WebhookListComponent implements OnInit {
+export class WebhookListComponent implements OnInit, OnDestroy {
 
     public webhooks: Webhook[] = [];
 
@@ -58,8 +58,8 @@ export class WebhookListComponent implements OnInit {
 
     public paginationSettings: PaginationSettings = new PaginationSettings(0, 15, 1, 'id', 'asc', {}, 0);
     public loading: boolean = false;
-    private lazyLoadSubject = new Subject<OptimusLazyLoadEvent>();
-    private debounceTimeMs = 300;
+    private readonly lazyLoadSubject = new Subject<OptimusLazyLoadEvent>();
+    private readonly debounceTimeMs = 300;
     public pageNumber = 1;
     public maxItemsOnPage = 15;
 
@@ -104,6 +104,16 @@ export class WebhookListComponent implements OnInit {
         this.lazyLoadSubject.next(event);
     }
 
+    private resolveSortOrder(sortOrder: number): 'asc' | 'desc' {
+        if (sortOrder === 1) {
+            return 'asc';
+        }
+        if (sortOrder === -1) {
+            return 'desc';
+        }
+        return 'asc';
+    }
+
     private lazyLoad(event?: OptimusLazyLoadEvent) {
         this.loading = true;
 
@@ -112,7 +122,7 @@ export class WebhookListComponent implements OnInit {
             this.paginationSettings.pageNumber = (event.rows > 0) ? Math.floor(event.first / event.rows) + 1 : 1;
 
             this.paginationSettings.sortField = event.sortField || 'id';
-            this.paginationSettings.sortOrder = event.sortOrder === 1 ? 'asc' : (event.sortOrder === -1 ? 'desc' : 'asc');
+            this.paginationSettings.sortOrder = this.resolveSortOrder(event.sortOrder);
 
         }
         const paginatorEventForService: OptimusLazyLoadEvent = {
@@ -123,7 +133,22 @@ export class WebhookListComponent implements OnInit {
             filters: {}
         };
 
-        if (this.selectedDomain !== this.domainGlobalId) {
+        if (this.selectedDomain === this.domainGlobalId) {
+            this.service.getAllPageable(
+                paginatorEventForService,
+                this.searchValue
+            ).subscribe({
+                next: (page) => {
+                    this.setPaginationSettings(page);
+                    this.webhooks = page.content;
+                    this.loading = false;
+                },
+                error: (error) => {
+                    console.error('Error fetching data:', error);
+                    this.loading = false;
+                }
+            });
+        } else {
             this.service.getByDomainPageable(
                 this.selectedDomain,
                 paginatorEventForService,
@@ -136,21 +161,6 @@ export class WebhookListComponent implements OnInit {
                 },
                 error: (error) => {
                     console.error('Error fetching domain data:', error);
-                    this.loading = false;
-                }
-            });
-        } else {
-            this.service.getAllPageable(
-                paginatorEventForService,
-                this.searchValue
-            ).subscribe({
-                next: (page) => {
-                    this.setPaginationSettings(page);
-                    this.webhooks = page.content;
-                    this.loading = false;
-                },
-                error: (error) => {
-                    console.error('Error fetching data:', error);
                     this.loading = false;
                 }
             });
@@ -198,10 +208,10 @@ export class WebhookListComponent implements OnInit {
 
                 this.selectedDomain = domainId;
 
-                if (domainId !== this.domainGlobalId) {
-                    this.type = this.domainType;
-                } else {
+                if (domainId === this.domainGlobalId) {
                     this.type = this.globalType;
+                } else {
+                    this.type = this.domainType;
                 }
 
                 this.paginationSettings.pageNumber = 1;
@@ -245,14 +255,7 @@ export class WebhookListComponent implements OnInit {
     }
 
     public closeModalAndSaveWebhook() {
-        if (this.selectedDomain !== this.domainGlobalId) {
-            this.addedWebhook.domain = {id: this.selectedDomain};
-            this.service.createByDomain(this.selectedDomain, this.addedWebhook).subscribe(result => {
-                this.modal.hide();
-                this.refreshList();
-                this.addedWebhook = new Webhook();
-            })
-        } else {
+        if (this.selectedDomain === this.domainGlobalId) {
             if( this.addedWebhook.eventType == `DOMAIN_ACTION` ||  this.addedWebhook.eventType == `DOMAIN_GROUP_ACTION`) {
                 this.service.create(this.addedWebhook).subscribe(result => {
                     this.toast.show('TOAST.SUCCESS.NEW_WEBHOOK', ToastMode.SUCCESS, 'TOAST.SUCCESS_HEADER')
@@ -268,6 +271,13 @@ export class WebhookListComponent implements OnInit {
                     this.addedWebhook = new Webhook();
                 })
             }
+        } else {
+            this.addedWebhook.domain = {id: this.selectedDomain};
+            this.service.createByDomain(this.selectedDomain, this.addedWebhook).subscribe(result => {
+                this.modal.hide();
+                this.refreshList();
+                this.addedWebhook = new Webhook();
+            })
         }
     }
 
@@ -280,17 +290,23 @@ export class WebhookListComponent implements OnInit {
     }
 
     public removeWebhook(id: number) {
-        if (this.selectedDomain !== this.domainGlobalId) {
-            this.service.removeByDomain(this.selectedDomain, id).subscribe(() => {
-                this.refreshList();
-            }, error => {
-                console.error('Error removing webhook:', error);
+        if (this.selectedDomain === this.domainGlobalId) {
+            this.service.remove(id).subscribe({
+                next: () => {
+                    this.refreshList();
+                },
+                error: error => {
+                    console.error('Error removing webhook:', error);
+                }
             });
         } else {
-            this.service.remove(id).subscribe(() => {
-                this.refreshList();
-            }, error => {
-                console.error('Error removing webhook:', error);
+            this.service.removeByDomain(this.selectedDomain, id).subscribe({
+                next: () => {
+                    this.refreshList();
+                },
+                error: error => {
+                    console.error('Error removing webhook:', error);
+                }
             });
         }
     }

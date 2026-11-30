@@ -134,23 +134,29 @@ export class VariableListComponent implements OnInit, OnDestroy {
         }
 
         if (this.isEditMode) {
-            this.service.update(this.addedVariable).subscribe(() => {
-                this.toast.show('TOAST.SUCCESS.NEW_VARIABLE', ToastMode.SUCCESS, 'TOAST.SUCCESS_HEADER');
-                this.modal.hide();
-                this.loadVariables();
-            }, error => {
-                console.error('Error updating variable:', error);
-                this.toast.show('TOAST.ERROR.NEW_VARIABLE', ToastMode.DANGER, 'TOAST.ERROR_HEADER');
+            this.service.update(this.addedVariable).subscribe({
+                next: () => {
+                    this.toast.show('TOAST.SUCCESS.NEW_VARIABLE', ToastMode.SUCCESS, 'TOAST.SUCCESS_HEADER');
+                    this.modal.hide();
+                    this.loadVariables();
+                },
+                error: error => {
+                    console.error('Error updating variable:', error);
+                    this.toast.show('TOAST.ERROR.NEW_VARIABLE', ToastMode.DANGER, 'TOAST.ERROR_HEADER');
+                }
             });
         } else {
-            this.service.create(this.addedVariable).subscribe(() => {
-                this.toast.show('TOAST.SUCCESS.NEW_VARIABLE', ToastMode.SUCCESS, 'TOAST.SUCCESS_HEADER');
-                this.modal.hide();
-                this.addedVariable = new Variable();
-                this.loadVariables();
-            }, error => {
-                console.error('Error creating variable:', error);
-                this.toast.show('TOAST.ERROR.NEW_VARIABLE', ToastMode.DANGER, 'TOAST.ERROR_HEADER');
+            this.service.create(this.addedVariable).subscribe({
+                next: () => {
+                    this.toast.show('TOAST.SUCCESS.NEW_VARIABLE', ToastMode.SUCCESS, 'TOAST.SUCCESS_HEADER');
+                    this.modal.hide();
+                    this.addedVariable = new Variable();
+                    this.loadVariables();
+                },
+                error: error => {
+                    console.error('Error creating variable:', error);
+                    this.toast.show('TOAST.ERROR.NEW_VARIABLE', ToastMode.DANGER, 'TOAST.ERROR_HEADER');
+                }
             });
         }
     }
@@ -166,10 +172,13 @@ export class VariableListComponent implements OnInit, OnDestroy {
     }
 
     public removeVariable(id: number) {
-        this.service.remove(id).subscribe(() => {
-            this.loadVariables();
-        }, error => {
-            console.error('Error removing variable:', error);
+        this.service.remove(id).subscribe({
+            next: () => {
+                this.loadVariables();
+            },
+            error: error => {
+                console.error('Error removing variable:', error);
+            }
         });
     }
 

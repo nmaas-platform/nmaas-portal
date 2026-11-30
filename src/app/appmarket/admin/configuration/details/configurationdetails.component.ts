@@ -23,11 +23,11 @@ export class ConfigurationDetailsComponent extends BaseComponent implements OnIn
     public languages: Language[];
     public domainForSsoUsers: Domain[];
 
-    constructor(private router: Router,
-                private configurationService: ConfigurationService,
-                private languageService: InternationalizationService,
-                private toast: ToastContainerComponent,
-                private domainService: DomainService) {
+    constructor(readonly router: Router,
+                readonly configurationService: ConfigurationService,
+                readonly languageService: InternationalizationService,
+                readonly toast: ToastContainerComponent,
+                readonly domainService: DomainService) {
         super();
     }
 
@@ -40,21 +40,24 @@ export class ConfigurationDetailsComponent extends BaseComponent implements OnIn
     }
 
     public update(): void {
-        this.configurationService.getConfiguration().subscribe(value => this.configuration = value, err => this.errorMsg = err.message);
+        this.configurationService.getConfiguration().subscribe({
+            next: value => this.configuration = value,
+            error: err => this.errorMsg = err.message
+        });
     }
 
     public save(): void {
 
-        this.configurationService.updateConfiguration(this.configuration).subscribe(
-            () => {
+        this.configurationService.updateConfiguration(this.configuration).subscribe({
+            next: () => {
                 this.update()
                 this.toast.show('TOAST.SUCCESS.SETTINGS', ToastMode.SUCCESS, 'TOAST.SUCCESS_HEADER')
             },
-            err => {
+            error: err => {
                 this.errorMsg = err.message
                 this.toast.show('TOAST.ERROR.SETTINGS', ToastMode.DANGER, 'TOAST.ERROR_HEADER')
             }
-        );
+        });
     }
 
     public addEmailEntry(): void {

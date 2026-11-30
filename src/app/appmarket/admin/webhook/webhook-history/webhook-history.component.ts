@@ -38,8 +38,8 @@ export class WebhookHistoryComponent implements OnInit {
   public paginationSettings: PaginationSettings = new PaginationSettings(0, 15, 1, 'id', 'asc', {}, 0);
   public loading: boolean = false;
 
-  constructor(private webhookService: WebhookService,
-              private route: ActivatedRoute,
+  constructor(readonly webhookService: WebhookService,
+              readonly route: ActivatedRoute,
               public domainService: DomainService,
               public userDataService: UserDataService) {
   }
@@ -115,12 +115,12 @@ export class WebhookHistoryComponent implements OnInit {
 
 
 
-    if (domainId !== this.domainGlobalId) {
-      this.webhookService.getAllHistoryByDomainPageable(
-          domainId,
+    if (domainId === this.domainGlobalId) {
+      this.webhookService.getAllHistoryPageable(
           paginatorEvent,
           this.filterEventId,
           this.filterEventType,
+          this.filterDomainCodename,
           fromDate,
           to
       ).subscribe(result => {
@@ -131,11 +131,11 @@ export class WebhookHistoryComponent implements OnInit {
       });
 
     } else {
-      this.webhookService.getAllHistoryPageable(
+      this.webhookService.getAllHistoryByDomainPageable(
+          domainId,
           paginatorEvent,
           this.filterEventId,
           this.filterEventType,
-          this.filterDomainCodename,
           fromDate,
           to
       ).subscribe(result => {
