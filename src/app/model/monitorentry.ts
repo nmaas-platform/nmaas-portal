@@ -3,7 +3,10 @@ export enum ServiceType{
     HELM = "Helm",
     SHIBBOLETH = "Shibboleth",
     DATABASE = "Database",
-    JANITOR = "Janitor"
+    JANITOR = "Janitor",
+    MCP = "MCP",
+    OLLAMA = "Ollama",
+    OPENAI = "OpenAI"
 }
 
 export enum MonitorStatus{
