@@ -55,7 +55,6 @@ input.ng-dirty.ng-invalid {
 .custom-collapse[aria-expanded="false"]:after {
     font-family: "Glyphicons Halflings", sans-serif;
     content:"\e114";
-    /*margin-left: .2px;*/
 }
 
 .custom-collapse[aria-expanded="true"] {
@@ -66,7 +65,6 @@ input.ng-dirty.ng-invalid {
 .custom-collapse[aria-expanded="true"]:after {
     font-family: "Glyphicons Halflings", sans-serif;
     content:"\e113";
-    /*margin-left: .2px;*/
 }
 
 .no-bullet {
@@ -87,24 +85,15 @@ td{
     background: transparent;
 }
 .form-control[disabled], fieldset[disabled] .form-control{
-    background: transparent;
-    border:none;
-    box-shadow: none;
-    color: var(--p-text-0);
-}
-.form-control[disabled],
-fieldset[disabled] .form-control {
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none;
     background: transparent;
     border:none;
     box-shadow: none;
+    color: var(--p-text-0);
 }
 :host ::ng-deep .p-accordionpanel {
-    border: none;
-}
-:host ::ng-deep .p-accordionheader{
     border: none;
 }
 :host ::ng-deep .p-accordioncontent-content {
@@ -113,6 +102,7 @@ fieldset[disabled] .form-control {
 }
 :host ::ng-deep .p-accordionheader{
     background: transparent;
+    border: none;
     padding: 10px 10px;
     border-radius: 4px;
 }
@@ -123,9 +113,6 @@ fieldset[disabled] .form-control {
 :host ::ng-deep .p-accordionpanel:not(.p-accordionpanel-active):not(.p-disabled) > .p-accordionheader:hover{
     background: transparent;
     border-radius: 4px;
-}
-:host ::ng-deep .p-accordionheader{
-    background: transparent;
 }
 .p-accordionpanel:not(.p-accordionpanel-active):not(.p-disabled) > .p-accordionheader:hover {
     background: transparent;

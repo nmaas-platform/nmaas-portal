@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {AppPreviewComponent} from './apppreview.component';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter} from '@angular/router';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {AppImagesService, AppsService} from '../../../service';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
@@ -23,7 +23,6 @@ describe('AppPreviewComponent', () => {
         TestBed.configureTestingModule({
             declarations: [AppPreviewComponent],
             imports: [
-                RouterTestingModule,
                 TranslateModule.forRoot({
                     loader: {
                         provide: TranslateLoader,
@@ -34,6 +33,7 @@ describe('AppPreviewComponent', () => {
                 MarkdownModule.forRoot()
             ],
             providers: [
+                provideRouter([]),
                 {provide: AppsService, useValue: {}},
                 {provide: AppImagesService, useValue: {}},
             ],

@@ -1,6 +1,5 @@
 import {ComponentFixture, TestBed, fakeAsync, tick} from '@angular/core/testing';
 import {DomainGroupViewComponent} from './domain-group-view.component';
-import {RouterTestingModule} from '@angular/router/testing';
 import {provideHttpClientTesting} from '@angular/common/http/testing';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
@@ -13,13 +12,11 @@ import {CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA} from '@angular/core';
 import {DomainGroup} from '../../../model/domaingroup';
 import {Domain} from '../../../model/domain';
 import {User} from '../../../model/user';
-import {Role} from '../../../model/userrole';
 import {ActivatedRoute, Router} from '@angular/router';
 import {DomainApplicationStatePerDomain} from '../../../model/domainapplicationstateperdomain';
 import {provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
 import {ToastContainerComponent} from '../../../shared/toast-container/toast-container.component';
 import {MessageService} from '@openng/optimus-ui/api';
-import any = jasmine.any;
 
 class TranslateFakeLoader implements TranslateLoader {
     getTranslation(lang: string) {
@@ -74,8 +71,7 @@ describe('DomainGroupViewComponent', () => {
         await TestBed.configureTestingModule({
             declarations: [DomainGroupViewComponent, ModalComponent,ToastContainerComponent],
             schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
-            imports: [RouterTestingModule,
-                FormsModule,
+            imports: [FormsModule,
                 ReactiveFormsModule,
                 TranslateModule.forRoot({
                     loader: {

@@ -5,9 +5,8 @@ import {ActivatedRoute, provideRouter} from '@angular/router';
 import {TranslateModule} from '@ngx-translate/core';
 import {FormsModule} from '@angular/forms';
 import {TabsModule} from '@openng/optimus-ui/tabs';
-import {MultiSelectModule} from '@openng/optimus-ui/multiselect';
-import {provideNoopAnimations} from '@angular/platform-browser/animations';
-import {BundleService} from '../../../service/bundle.service';
+  import {MultiSelectModule} from '@openng/optimus-ui/multiselect';
+  import {BundleService} from '../../../service/bundle.service';
 import {AppsService} from '../../../service';
 import {ToastContainerComponent} from '../../../shared/toast-container/toast-container.component';
 import {of} from 'rxjs';
@@ -46,9 +45,8 @@ describe('BundleDetailsComponent', () => {
 
             ],
             providers: [
-                provideRouter([]),
-                provideNoopAnimations(),
-                {provide: ActivatedRoute, useValue: {params: of({id: '1'}), snapshot: {data: {}}}},
+  provideRouter([]),
+  {provide: ActivatedRoute, useValue: {params: of({id: '1'}), snapshot: {data: {}}}},
                 {provide: BundleService, useValue: bundleServiceMock},
                 {provide: AppsService, useValue: appsServiceMock},
                 {provide: ToastContainerComponent, useValue: toastMock},

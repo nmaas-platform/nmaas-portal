@@ -79,7 +79,7 @@ export class AppManagementListComponent implements OnInit {
     }
 
     public getStateAsString(state: any): string {
-        return typeof state === 'string' && isNaN(Number(state.toString())) ? state : ApplicationState[state];
+        return typeof state === 'string' && Number.isNaN(Number(state.toString())) ? state : ApplicationState[state];
     }
 
     public showModal(event, app: ApplicationBase, appVersion: ApplicationVersion): void {
@@ -97,13 +97,12 @@ export class AppManagementListComponent implements OnInit {
         if (this.versionRowVisible.length === 0) {
             return false;
         }
-        return this.versionRowVisible.reduce((prev: boolean, curr: boolean, i: number, array: boolean[]) => prev && curr);
+        return this.versionRowVisible.reduce((prev: boolean, curr: boolean, i: number, array: boolean[]) => prev && curr, true);
     }
 
     public appVersionCompare(a: ApplicationVersion, b: ApplicationVersion): number {
-        const normalize = (v?: string) => {
-            v = v || '0.0.0';
-            return v.split(/[.\-]/).map(n => parseInt(n, 10) || 0);
+        const normalize = (v: string = '0.0.0') => {
+            return v.split(/[.-]/).map(n => Number.parseInt(n, 10) || 0);
         }
 
         const [a1, a2, a3, a4 = 0] = normalize(a.version);
@@ -159,7 +158,7 @@ export class AppManagementListComponent implements OnInit {
     }
 
     public openRemovalModal(app: ApplicationBase): void {
-        if (app.versions.find(version => version.state !== ApplicationState.DELETED)) {
+        if (app.versions.some(version => version.state !== ApplicationState.DELETED)) {
             this.hasRunningInstances = true;
         }
         this.appToRemove = app;
@@ -169,14 +168,14 @@ export class AppManagementListComponent implements OnInit {
     public getApplicationInfoJSONWithBase(id: number) {
         this.appsService.getApplicationBaseWithVersion(id).subscribe(appDTO => {
             let blob = new Blob([JSON.stringify(appDTO, null, 4)], {type: 'application/json'})
-            this.blobUrl = window.URL.createObjectURL(blob);
+            this.blobUrl = globalThis.URL.createObjectURL(blob);
             let a = document.createElement('a');
             document.body.appendChild(a);
             a.setAttribute('style', 'display: none');
             a.href = this.blobUrl;
             a.download = `${appDTO.applicationBase.name}.json`
             a.click();
-            window.URL.revokeObjectURL(this.blobUrl);
+            globalThis.URL.revokeObjectURL(this.blobUrl);
             a.remove();
         })
     }
@@ -187,14 +186,14 @@ export class AppManagementListComponent implements OnInit {
             delete appDTO.applicationBase;
             console.log(appDTO);
             let blob = new Blob([JSON.stringify(appDTO.application, null, 4)], {type: 'application/json'})
-            this.blobUrl = window.URL.createObjectURL(blob);
+            this.blobUrl = globalThis.URL.createObjectURL(blob);
             let a = document.createElement('a');
             document.body.appendChild(a);
             a.setAttribute('style', 'display: none');
             a.href = this.blobUrl;
             a.download = `${appDTO.application.name}-${appDTO.application.version}.json`
             a.click();
-            window.URL.revokeObjectURL(this.blobUrl);
+            globalThis.URL.revokeObjectURL(this.blobUrl);
             a.remove();
         })
     }

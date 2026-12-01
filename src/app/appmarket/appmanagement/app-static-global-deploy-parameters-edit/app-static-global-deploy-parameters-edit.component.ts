@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, Input, OnInit} from '@angular/core';
+import {Component, Input, OnInit} from '@angular/core';
 import {AppDeploymentSpec} from '../../../model/app-deployment-spec';
 import {UntypedFormControl, ValidatorFn} from '@angular/forms';
 

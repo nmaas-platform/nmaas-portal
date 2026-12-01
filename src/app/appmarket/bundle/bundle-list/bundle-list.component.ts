@@ -2,7 +2,6 @@
 import {Bundle} from '../../../model/bundle';
 import {Page, PaginationSettings, OptimusLazyLoadEvent} from '../../../service/page';
 import {Subject} from 'rxjs';
-import {Domain} from '../../../model/domain';
 import {MenuItem} from '@openng/optimus-ui/api';
 import {debounceTime, distinctUntilChanged} from 'rxjs/operators';
 import {AuthService} from '../../../auth/auth.service';
@@ -11,7 +10,6 @@ import {BundleService} from '../../../service/bundle.service';
 import {BundleBasic} from '../../../model/bundle-basic';
 import {BundleDescription} from "../../../model/bundle-description";
 import {TranslateService} from "@ngx-translate/core";
-import {MonitorEntry} from "../../../model/monitorentry";
 import {Menu} from "@openng/optimus-ui/menu";
 
 @Component({
@@ -68,13 +66,6 @@ export class BundleListComponent implements OnInit, OnDestroy {
         }
         console.debug('loadBundles', this.paginationSettings);
 
-        const paginatorEventForService: OptimusLazyLoadEvent = {
-            first: (this.paginationSettings.pageNumber - 1) * this.paginationSettings.maxItemsOnPage,
-            rows: this.paginationSettings.maxItemsOnPage,
-            sortField: this.paginationSettings.sortField,
-            sortOrder: this.paginationSettings.sortOrder === 'asc' ? 1 : -1,
-            filters: {}
-        }
         if (this.hasPrivileges()) {
             this.bundleService.getAll(
                 // this.paginationSettings.pageNumber,
@@ -116,9 +107,6 @@ export class BundleListComponent implements OnInit, OnDestroy {
         this.lazyLoadSubject.next(event);
     }
 
-    protected onSearchValueChange(event: any): void {
-    }
-
     protected applyFilter(): void {
         this.paginationSettings.pageNumber = 1;
         this.paginationSettings.totalElements = 0;
@@ -135,9 +123,8 @@ export class BundleListComponent implements OnInit, OnDestroy {
     }
 
     getDescription(bundle: BundleBasic): BundleDescription | undefined {
-        // return bundle.descriptions?.find(d => d.language === this.translate.currentLang);
-        if(this.getAvailableDescLanguages(bundle).includes(this.translate.currentLang)){
-            return bundle.descriptions?.find(d => d.language === this.translate.currentLang);
+        if(this.getAvailableDescLanguages(bundle).includes(this.translate.getCurrentLang())){
+            return bundle.descriptions?.find(d => d.language === this.translate.getCurrentLang());
         }else{
             return bundle.descriptions?.find(d => d.language === 'en');
         }

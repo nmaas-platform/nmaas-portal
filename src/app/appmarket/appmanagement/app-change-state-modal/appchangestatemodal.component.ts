@@ -63,31 +63,33 @@ export class AppChangeStateModalComponent implements OnInit, OnChanges {
   }
 
   public getStateAsString(state: string | ApplicationState): string {
-    return typeof state === 'string' && isNaN(Number(state.toString())) ? state : ApplicationState[state];
+    return typeof state === 'string' && Number.isNaN(Number(state.toString())) ? state : ApplicationState[state];
   }
 
   public submit(): void {
-    this.appsService.changeApplicationState(this.app.appVersionId, this.stateChange).subscribe(() => {
-      console.debug('Application state changed');
-      this.errorMessage = undefined;
-      this.app.state = this.stateChange.state;
-      this.stateChange.state = undefined;
-      this.stateChange.reason = undefined;
-      this.stateChange.shouldSendNotification = undefined;
-      this.filterStates();
-      this.modal.hide();
-    }, error => {
-      if(error.statusCode === 406 && error.message.includes("DELETED")) {
-        console.error(error.message)
-        this.errorMessage = "APP_CHANGE_STATE_MODAL.ERROR_DELETED"
-        console.log(this.errorMessage)
-        this.translateError = true;
-      } else {
-        this.errorMessage = error.message
-        this.translateError = false;
+    this.appsService.changeApplicationState(this.app.appVersionId, this.stateChange).subscribe({
+      next: () => {
+        console.debug('Application state changed');
+        this.errorMessage = undefined;
+        this.app.state = this.stateChange.state;
+        this.stateChange.state = undefined;
+        this.stateChange.reason = undefined;
+        this.stateChange.shouldSendNotification = undefined;
+        this.filterStates();
+        this.modal.hide();
+      },
+      error: error => {
+        if(error.statusCode === 406 && error.message.includes("DELETED")) {
+          console.error(error.message)
+          this.errorMessage = "APP_CHANGE_STATE_MODAL.ERROR_DELETED"
+          console.log(this.errorMessage)
+          this.translateError = true;
+        } else {
+          this.errorMessage = error.message
+          this.translateError = false;
+        }
       }
-    }
-    );
+    });
   }
 
   public show(): void {

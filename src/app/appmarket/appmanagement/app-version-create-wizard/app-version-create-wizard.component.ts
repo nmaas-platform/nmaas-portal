@@ -22,11 +22,10 @@ import { MenuItem, SelectItem } from '@openng/optimus-ui/api';
 import { ApplicationDTO } from '../../../model/application-dto';
 import { ApplicationVersion } from '../../../model/application-version';
 import * as semver from 'semver';
-import { Application } from '../../../model/application';
 
 export function noParameterTypeInControlValueValidator(): ValidatorFn {
 
-    const labels = Object.keys(ParameterType).map(key => ParameterType[key]).filter(value => typeof value === 'string') as string[];
+    const labels = Object.keys(ParameterType).map(key => ParameterType[key]).filter(value => typeof value === 'string');
 
     return (control: AbstractControl): { [key: string]: any } | null => {
         if (typeof control.value !== 'string') {
@@ -119,8 +118,8 @@ export class AppVersionCreateWizardComponent extends BaseComponent implements On
             const appName = params['name']
             const appId = params['id']
             if (appName != null) {
-                this.appsService.getLatestVersion(params['name']).subscribe(
-                    (result: ApplicationDTO) => {
+                this.appsService.getLatestVersion(params['name']).subscribe({
+                    next: (result: ApplicationDTO) => {
                         this.applicationDTO = result;
                         this.selectedVersion = this.applicationDTO.application.version;
                         this.applicationDTO.application.state = ApplicationState.NEW;
@@ -128,19 +127,19 @@ export class AppVersionCreateWizardComponent extends BaseComponent implements On
                         this.fillWizardWithData(result);
                         this.applicationDTO?.applicationBase?.versions.sort(this.appVersionCompare)
                     },
-                    err => this.handleError(err)
-                );
+                    error: err => this.handleError(err)
+                });
             } else if (appId != null) {
-                this.appsService.getApplicationDTO(appId).subscribe(
-                    (result: ApplicationDTO) => {
+                this.appsService.getApplicationDTO(appId).subscribe({
+                    next: (result: ApplicationDTO) => {
                         this.applicationDTO = result;
                         this.selectedVersion = this.applicationDTO.application.version;
                         this.appName = result.application.name;
                         this.fillWizardWithData(result);
                         this.applicationDTO?.applicationBase?.versions.sort(this.appVersionCompare)
                     },
-                    err => this.handleError(err)
-                );
+                    error: err => this.handleError(err)
+                });
                 this.rulesAccepted = true;
                 this.activeStepIndex = 1;
             }
@@ -218,13 +217,13 @@ export class AppVersionCreateWizardComponent extends BaseComponent implements On
         }
         const app = this.applicationDTO.application;
         app.id = null
-        this.appsService.createApplication(app).subscribe(
-            () => {
+        this.appsService.createApplication(app).subscribe({
+            next: () => {
                 this.errorMessage = undefined;
                 this.modal.show();
             },
-            error => this.errorMessage = error.message
-        );
+            error: error => this.errorMessage = error.message
+        });
     }
 
     public updateApplication(): void {
@@ -235,13 +234,13 @@ export class AppVersionCreateWizardComponent extends BaseComponent implements On
             this.applicationDTO.application.appDeploymentSpec.kubernetesTemplate.chart = undefined;
         }
         const app = this.applicationDTO.application;
-        this.appsService.updateApplication(app).subscribe(
-            () => {
+        this.appsService.updateApplication(app).subscribe({
+            next: () => {
                 this.errorMessage = undefined;
                 this.modal.show();
             },
-            error => this.errorMessage = error.message
-        );
+            error: error => this.errorMessage = error.message
+        });
     }
 
     public templateHasContent(): boolean {
@@ -265,7 +264,7 @@ export class AppVersionCreateWizardComponent extends BaseComponent implements On
             console.log(event);
             this.template = event.form;
             this.applicationDTO.application.configWizardTemplate.template = null;
-            this.applicationDTO.application.configWizardTemplate.template = Object.assign({}, this.template);
+            this.applicationDTO.application.configWizardTemplate.template = { ...this.template };
             console.log('Wizard saved', this.applicationDTO.application.configWizardTemplate.template)
         }
     }
@@ -280,7 +279,7 @@ export class AppVersionCreateWizardComponent extends BaseComponent implements On
     // deploy params selection types methods
 
     public getParametersTypes(): string[] {
-        return Object.keys(ParameterType).map(key => ParameterType[key]).filter(value => typeof value === 'string') as string[];
+        return Object.keys(ParameterType).map(key => ParameterType[key]).filter(value => typeof value === 'string');
     }
 
     public addToDeployParametersMap(key: string, event) {
@@ -293,7 +292,7 @@ export class AppVersionCreateWizardComponent extends BaseComponent implements On
 
     public removeDeployParameterFromMap(event) {
         if (!event.value.some(val => val === event.itemValue)) {
-            delete this.applicationDTO.application.appDeploymentSpec.deployParameters[event.itemValue as string];
+            delete this.applicationDTO.application.appDeploymentSpec.deployParameters[event.itemValue];
         }
     }
 
@@ -516,20 +515,29 @@ export class AppVersionCreateWizardComponent extends BaseComponent implements On
     };
 
     public getLogo(id: number): void {
-        this.appImagesService.getLogoFile(id).subscribe(file => {
-            this.logo.push(this.convertToProperImageFile(file));
-        }, err => console.error(err.message));
+        this.appImagesService.getLogoFile(id).subscribe({
+            next: file => {
+                this.logo.push(this.convertToProperImageFile(file));
+            },
+            error: err => console.error(err.message)
+        });
     }
 
 
     public getScreenshots(id: number): void {
-        this.appImagesService.getAppScreenshotsUrls(id).subscribe(fileInfo => {
-            fileInfo.forEach(val => {
-                this.appImagesService.getAppScreenshotFile(id, val.id).subscribe(img => {
-                    this.screenshots.push(this.convertToProperImageFile(img));
-                }, err => console.error(err.message));
-            });
-        }, err => console.error(err.message));
+        this.appImagesService.getAppScreenshotsUrls(id).subscribe({
+            next: fileInfo => {
+                fileInfo.forEach(val => {
+                    this.appImagesService.getAppScreenshotFile(id, val.id).subscribe({
+                        next: img => {
+                            this.screenshots.push(this.convertToProperImageFile(img));
+                        },
+                        error: err => console.error(err.message)
+                    });
+                });
+            },
+            error: err => console.error(err.message)
+        });
     }
 
     private convertToProperImageFile(file: any) {

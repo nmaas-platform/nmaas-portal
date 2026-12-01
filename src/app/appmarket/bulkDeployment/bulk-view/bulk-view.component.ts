@@ -34,11 +34,11 @@ export class BulkViewComponent implements OnInit, OnDestroy {
     public configRefresh = 60;
 
     constructor(public deployService: AppdeploymentService,
-                private route: ActivatedRoute,
-                private router: Router,
+                private readonly route: ActivatedRoute,
+                private readonly router: Router,
                 public appImagesService: AppImagesService,
-                private datePipe: DatePipe,
-                private configService: ConfigurationService
+                private readonly datePipe: DatePipe,
+                private readonly configService: ConfigurationService
     ) {
     }
 
@@ -50,8 +50,8 @@ export class BulkViewComponent implements OnInit, OnDestroy {
         this.route.params.subscribe(params => {
             if (params['id'] !== undefined) {
                 this.bulkId = +params['id'];
-                this.deployService.getBulkDeployment(this.bulkId).subscribe(
-                    (bulk) => {
+                this.deployService.getBulkDeployment(this.bulkId).subscribe({
+                    next: (bulk) => {
                         this.bulk = bulk;
                         this.sortByInstanceId();
                         this.bulkType = bulk.type;
@@ -61,14 +61,14 @@ export class BulkViewComponent implements OnInit, OnDestroy {
                             this.update();
                         }
                     },
-                    err => {
+                    error: err => {
                         console.error(err);
                         if (err.statusCode && (err.statusCode === 404 ||
                             err.statusCode === 401 || err.statusCode === 403 || err.statusCode === 500)) {
                             this.router.navigateByUrl('/notfound');
                         }
                     }
-                )
+                })
             }
         });
     }
@@ -116,10 +116,7 @@ export class BulkViewComponent implements OnInit, OnDestroy {
                 this.sortByInstanceId();
                 this.setCompletionDate(bulk);
                 if(bulk.state === 'REMOVED') this.refresh.unsubscribe();
-                if(bulk.state === 'PROCESSING' && this.queueDetails.jobInProcessId === bulk.id) {
-                    this.progressBarMode = "determinate"
-                    this.setBarValue();
-                } else if(bulk.state === 'PROCESSING') {
+                if(bulk.state === 'PROCESSING' && this.queueDetails.jobInProcessId !== bulk.id) {
                     this.setBarValue();
                     this.progressBarMode = "indeterminate"
                 } else {
@@ -141,13 +138,13 @@ export class BulkViewComponent implements OnInit, OnDestroy {
         this.deployService.getAppBulkDetails(id).subscribe( (data: Blob) => {
             console.log(data)
             const blob = new Blob([data], { type: 'text/csv' });
-            const url = window.URL.createObjectURL(blob);
+            const url = globalThis.URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
             a.download = `nmaas-bulk-applications-${id}.csv`;
             document.body.appendChild(a);
             a.click();
-            window.URL.revokeObjectURL(url);
+            globalThis.URL.revokeObjectURL(url);
         })
     }
 

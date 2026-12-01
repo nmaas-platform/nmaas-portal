@@ -5,7 +5,7 @@ export function jsonValidator(control: AbstractControl): ValidationErrors | null
 
   try {
     JSON.parse(control.value);
-  } catch (e) {
+  } catch {
     return { jsonInvalid: true };
   }
 

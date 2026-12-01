@@ -1,4 +1,4 @@
-﻿import {ChangeDetectorRef, Component, OnInit, ViewChild} from '@angular/core';
+﻿import {ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {DomainService} from '../../../service';
 import {DomainGroupList} from '../../../model/domaingroup';
 import {Menu} from '@openng/optimus-ui/menu';
@@ -6,7 +6,7 @@ import {MenuItem} from '@openng/optimus-ui/api';
 import {TranslateService} from '@ngx-translate/core';
 import {Page, PaginationSettings, OptimusLazyLoadEvent} from '../../../service/page';
 import {Subject} from 'rxjs';
-import {debounceTime, distinctUntilChanged} from 'rxjs/operators';
+import {debounceTime} from 'rxjs/operators';
 
 @Component({
     selector: 'app-domain-groups',
@@ -14,7 +14,7 @@ import {debounceTime, distinctUntilChanged} from 'rxjs/operators';
     styleUrls: ['./domain-groups.component.css'],
     standalone: false
 })
-export class DomainGroupsComponent implements OnInit {
+export class DomainGroupsComponent implements OnInit, OnDestroy {
 
 
     public groups: DomainGroupList[] = [];
@@ -27,12 +27,12 @@ export class DomainGroupsComponent implements OnInit {
     rowMenuItems: MenuItem[] = [];
     selectedGroup: DomainGroupList | null = null;
 
-    private lazyLoadSubject = new Subject<OptimusLazyLoadEvent>();
-    private debounceTimeMs = 300;
+    private readonly lazyLoadSubject = new Subject<OptimusLazyLoadEvent>();
+    private readonly debounceTimeMs = 300;
 
-    constructor(private domainService: DomainService,
+    constructor(private readonly domainService: DomainService,
                 public translate: TranslateService,
-                private cdr: ChangeDetectorRef) {
+                private readonly cdr: ChangeDetectorRef) {
     }
 
     ngOnInit(): void {
@@ -118,6 +118,14 @@ export class DomainGroupsComponent implements OnInit {
         ];
 
         this.rowMenu.toggle(event);
+    }
+
+    onRowMenuKeydown(event: KeyboardEvent, domainGroup: DomainGroupList): void {
+        if (event.key === 'Enter') {
+            // suppress the click the browser synthesizes for Enter, so the menu toggles only once
+            event.preventDefault();
+            this.openRowMenu(event, domainGroup);
+        }
     }
 
 }

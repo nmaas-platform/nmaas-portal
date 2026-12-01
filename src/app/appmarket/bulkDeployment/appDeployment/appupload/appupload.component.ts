@@ -21,7 +21,7 @@ export class AppuploadComponent implements OnInit {
     public changeDetector = false;
 
     constructor(public readonly deployService: AppdeploymentService,
-                private router: Router,
+                private readonly router: Router,
                 public appImagesService: AppImagesService,
     ) {
     }
@@ -43,14 +43,16 @@ export class AppuploadComponent implements OnInit {
 
     private uploader(file: File) {
         this.showProgressBar = true;
-        this.deployService.uploadApplicationFile(file, this.deployService.getSelectedApp()).subscribe(val => {
+        this.deployService.uploadApplicationFile(file, this.deployService.getSelectedApp()).subscribe({
+            next: val => {
                 console.warn('done')
                 this.router.navigate(['admin/apps/bulks/', val.id])
             },
-            error => {
+            error: error => {
                 console.error(error);
                 this.showProgressBar = false;
                 this.errorMessage = error.error.message || 'Error with uploading csv file';
-            });
+            }
+        });
     }
 }

@@ -31,33 +31,37 @@ export class AppPreviewComponent implements OnInit {
                 public translate: TranslateService,
                 public appImagesService: AppImagesService,
                 public dom: DomSanitizer,
-                private router: Router) {
+                private readonly router: Router) {
     }
 
     ngOnInit() {
         if (!this.app) {
             this.route.params.subscribe(params => {
                 if (params['id'] != null) {
-                    this.appService.getApplicationDTO(params['id']).subscribe(
-                        result => {
+                    this.appService.getApplicationDTO(params['id']).subscribe({
+                        next: result => {
                             this.app = result;
                             this.getLogo(result.applicationBase.id);
                         },
-                        err => {
+                        error: err => {
                             console.error(err);
                             if (err.statusCode && (err.statusCode === 404 || err.statusCode === 401 || err.statusCode === 403)) {
                                 this.router.navigateByUrl('/notfound');
                             }
-                        });
+                        }
+                    });
                 }
             });
         }
     }
 
     public getLogo(id: number): void {
-        this.appImagesService.getLogoFile(id).subscribe(file => {
-            this.logo = this.convertToProperImageFile(file);
-        }, err => console.error(err.message));
+        this.appImagesService.getLogoFile(id).subscribe({
+            next: file => {
+                this.logo = this.convertToProperImageFile(file);
+            },
+            error: err => console.error(err.message)
+        });
     }
 
     private convertToProperImageFile(file: any) {
@@ -70,11 +74,11 @@ export class AppPreviewComponent implements OnInit {
         if (this.app == null) {
             return;
         }
-        return this.app.applicationBase.descriptions.find(val => val.language === this.translate.currentLang);
+        return this.app.applicationBase.descriptions.find(val => val.language === this.translate.getCurrentLang());
     }
 
     public getPathUrl(id: number): string {
-        if ((id != null) && !isNaN(id)) {
+        if ((id != null) && !Number.isNaN(id)) {
             return '/apps/' + id + '/rate/my';
         } else {
             return '';

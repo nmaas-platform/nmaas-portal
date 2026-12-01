@@ -131,9 +131,6 @@ export class BundleDetailsComponent extends BaseComponent implements OnInit {
         };
     }
 
-    // getDescription(lang: string): BundleDescription | undefined {
-    //     return this.bundle.descriptions?.find(d => d.language === lang);
-    // }
 
     addDescription(lang: string): void {
         this.bundle.descriptions ??= [];
@@ -149,7 +146,6 @@ export class BundleDetailsComponent extends BaseComponent implements OnInit {
     }
 
     protected closeModal() {
-        // this.bundle.apps = this.apps;
         this.modal.hide();
     }
 

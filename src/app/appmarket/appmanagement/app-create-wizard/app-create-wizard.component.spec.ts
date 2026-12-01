@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {AppCreateWizardComponent} from './app-create-wizard.component';
 import {AppImagesService, AppsService, TagService} from '../../../service';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter, RouterLink} from '@angular/router';
 import {InternationalizationService} from '../../../service/internationalization.service';
 import {ConfigTemplateService} from '../../../service/configtemplate.service';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
@@ -25,9 +25,6 @@ describe('AppCreateWizardComponent', () => {
     let mockToast: jasmine.SpyObj<ToastContainerComponent>;
     let configTemplateServiceSpy: jasmine.SpyObj<ConfigTemplateService>;
 
-    let appsService: AppsService = undefined;
-    let appImagesService = undefined;
-
     beforeEach(waitForAsync(() => {
         const tagServiceSpy = createSpyObj('TagService', ['getTags'])
         tagServiceSpy.getTags.and.returnValue(of([]))
@@ -47,7 +44,7 @@ describe('AppCreateWizardComponent', () => {
             imports: [
                 StepsModule,
                 SharedModule,
-                RouterTestingModule,
+                RouterLink,
                 TranslateModule.forRoot({
                     loader: {
                         provide: TranslateLoader,
@@ -56,6 +53,7 @@ describe('AppCreateWizardComponent', () => {
                 }),
             ],
             providers: [
+                provideRouter([]),
                 {provide: TagService, useValue: tagServiceSpy},
                 {provide: AppsService, useValue: {}},
                 {provide: InternationalizationService, useValue: internationalizationSpy},
@@ -71,9 +69,6 @@ describe('AppCreateWizardComponent', () => {
         fixture = TestBed.createComponent(AppCreateWizardComponent);
         component = fixture.componentInstance;
         fixture.detectChanges();
-
-        appsService = TestBed.inject(AppsService)
-        appImagesService = TestBed.inject(AppImagesService)
     });
 
     it('should create', () => {
