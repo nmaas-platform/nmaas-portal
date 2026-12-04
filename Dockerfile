@@ -1,4 +1,4 @@
-FROM alpine:3.24 as builder
+FROM alpine:3.25 as builder
 
 COPY . /build
 WORKDIR /build
