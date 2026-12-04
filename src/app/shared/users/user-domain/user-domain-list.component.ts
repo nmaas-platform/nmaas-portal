@@ -148,7 +148,7 @@ export class UserDomainListComponent extends BaseComponent implements OnInit, On
         }
       });
     } else {
-      this.userService.getAllListDomain(paginatorEventForService, this.searchValue, this.domainId).subscribe({
+      this.userService.getAllListDomain(paginatorEventForService, this.domainId, this.searchValue).subscribe({
         next: (page) => {
           this.setPaginationSettings(page);
           this.users = page.content;

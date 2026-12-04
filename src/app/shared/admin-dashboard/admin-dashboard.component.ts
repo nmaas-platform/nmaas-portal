@@ -2,7 +2,6 @@ import {Component, OnDestroy, OnInit} from '@angular/core';
 import {DashboardService} from '../../service/dashboard.service';
 import {UserDataService} from '../../service/userdata.service';
 import {AppImagesService, AppsService} from '../../service';
-import {ActivatedRoute} from '@angular/router';
 import {AuthService} from '../../auth/auth.service';
 import {TranslateService} from '@ngx-translate/core';
 
@@ -33,11 +32,11 @@ export class AdminDashboardComponent implements OnInit, OnDestroy {
     private currentLang: string;
 
     constructor(protected dashboardService: DashboardService,
-                private userDataService: UserDataService,
+                private readonly userDataService: UserDataService,
                 public appImagesService: AppImagesService,
-                private appsService: AppsService,
+                private readonly appsService: AppsService,
                 public authService: AuthService,
-                private translate: TranslateService) {
+                private readonly translate: TranslateService) {
     }
 
 
@@ -103,8 +102,8 @@ export class AdminDashboardComponent implements OnInit, OnDestroy {
 
     chartData() {
         const entries = Object.entries(this.adminData.popularApps);
-        const sortedEntries = entries.sort((a, b) => Number(b[1]) - Number(a[1]));
-        const topEntries = sortedEntries.slice(0, 10);
+        entries.sort((a, b) => Number(b[1]) - Number(a[1]));
+        const topEntries = entries.slice(0, 10);
         const appNames = topEntries.map(e => e[0]);
         const appValues = topEntries.map(e => e[1]);
 

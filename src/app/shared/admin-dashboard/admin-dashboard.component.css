@@ -25,9 +25,6 @@ th{
     border: none;
     margin-top:10px;
 }
-:host ::ng-deep .p-datatable .p-datatable-tbody > tr{
-    background: transparent;
-}
 
 :host ::ng-deep .p-paginator .p-paginator-pages .p-paginator-page{
     transition: unset;

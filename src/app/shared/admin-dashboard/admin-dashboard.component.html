@@ -37,10 +37,10 @@
         <p-table [value]="instanceCountInPeriodDetails"   [scrollable]="true" [style]="{'width': '100%', 'max-height': '47vh', 'overflow':'auto'}">
           <ng-template pTemplate="header">
             <tr>
-              <th></th>
-              <th>{{ 'DASHBOARD.NAME' | translate }}</th>
-              <th>{{ 'DASHBOARD.VERSION' | translate }}</th>
-              <th>{{ 'DASHBOARD.DOMAIN' | translate }}</th>
+              <th scope="col"></th>
+              <th scope="col">{{ 'DASHBOARD.NAME' | translate }}</th>
+              <th scope="col">{{ 'DASHBOARD.VERSION' | translate }}</th>
+              <th scope="col">{{ 'DASHBOARD.DOMAIN' | translate }}</th>
             </tr>
           </ng-template>
           <ng-template pTemplate="body" let-instance>
@@ -48,7 +48,7 @@
               [routerLink]="userHasGuestRoleInCurrentDomain() ? [] : ['/instances',instance.instanceId]">
               <td>
                 <div class="img-container">
-                  <img style="width: 40px" [src]="(appImagesService.getAppLogoUrl(instance.appId) | secure) || '../../../assets/images/app-logo-example.png'"/>
+                  <img style="width: 40px" [alt]="instance.applicationName" [src]="(appImagesService.getAppLogoUrl(instance.appId) | secure) || '../../../assets/images/app-logo-example.png'"/>
                 </div>
               </td>
               <td>{{instance.applicationName}}</td>
@@ -79,8 +79,8 @@
                   [sortOrder]="-1">
             <ng-template pTemplate="header">
               <tr>
-                <th>{{ 'DASHBOARD.USER' | translate }}</th>
-                <th>{{ 'DASHBOARD.LOGIN' | translate }}</th>
+                <th scope="col">{{ 'DASHBOARD.USER' | translate }}</th>
+                <th scope="col">{{ 'DASHBOARD.LOGIN' | translate }}</th>
               </tr>
             </ng-template>
             <ng-template pTemplate="body" let-login>
@@ -96,8 +96,8 @@
           <p-table [value]="domainAdminData?.applicationDeployed ">
             <ng-template pTemplate="header">
               <tr>
-                <th>{{ 'DASHBOARD.USER' | translate }}</th>
-                <th>{{ 'DASHBOARD.DEPLOYMENT' | translate }}</th>
+                <th scope="col">{{ 'DASHBOARD.USER' | translate }}</th>
+                <th scope="col">{{ 'DASHBOARD.DEPLOYMENT' | translate }}</th>
               </tr>
             </ng-template>
             <ng-template pTemplate="body" let-deployment>
@@ -114,12 +114,12 @@
         <p-table [value]="applicationUpgradeStatus"  [paginator]="true" [rows]="4" [scrollable]="true" [style]="{'width': '100%'}">
           <ng-template pTemplate="header">
             <tr>
-              <th></th>
-              <th>{{ 'DASHBOARD.NAME' | translate }}</th>
-              <th>{{ 'DASHBOARD.ID' | translate }}</th>
-              <th>{{ 'DASHBOARD.INSTANCE_NAME' | translate }}</th>
-              <th>{{ 'DASHBOARD.VERSION' | translate }}</th>
-              <th>{{ 'DASHBOARD.NEED_UPGRADE' | translate }}</th>
+              <th scope="col"></th>
+              <th scope="col">{{ 'DASHBOARD.NAME' | translate }}</th>
+              <th scope="col">{{ 'DASHBOARD.ID' | translate }}</th>
+              <th scope="col">{{ 'DASHBOARD.INSTANCE_NAME' | translate }}</th>
+              <th scope="col">{{ 'DASHBOARD.VERSION' | translate }}</th>
+              <th scope="col">{{ 'DASHBOARD.NEED_UPGRADE' | translate }}</th>
             </tr>
           </ng-template>
           <ng-template pTemplate="body" let-app>
@@ -127,7 +127,7 @@
               [routerLink]="userHasGuestRoleInCurrentDomain() ? [] : ['/instances',app.appId]">
               <td>
                 <div class="img-container">
-                  <img style="width: 40px" [src]="(appImagesService.getAppLogoUrl(app.baseAppId) | secure) || '../../../assets/images/app-logo-example.png'"/>
+                  <img style="width: 40px" [alt]="app.appName" [src]="(appImagesService.getAppLogoUrl(app.baseAppId) | secure) || '../../../assets/images/app-logo-example.png'"/>
                 </div>
               </td>
               <td>{{app.appName}}</td>

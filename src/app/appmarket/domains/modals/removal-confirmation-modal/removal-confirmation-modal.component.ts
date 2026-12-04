@@ -22,7 +22,7 @@ export class RemovalConfirmationModalComponent {
     public disabledButtonWarning: string;
 
     @Output()
-    public onConfirm: EventEmitter<void> = new EventEmitter<void>();
+    public confirm: EventEmitter<void> = new EventEmitter<void>();
 
     @Input()
     public object: any;
@@ -38,7 +38,15 @@ export class RemovalConfirmationModalComponent {
     }
 
     removeDomain() {
-        this.onConfirm.emit()
+        this.confirm.emit()
         this.hide()
+    }
+
+    onConfirmKeydown(event: KeyboardEvent): void {
+        if (event.key === 'Enter') {
+            // suppress the click the browser synthesizes for Enter, so onConfirm emits only once
+            event.preventDefault();
+            this.removeDomain();
+        }
     }
 }

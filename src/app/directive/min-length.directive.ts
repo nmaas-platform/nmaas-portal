@@ -11,7 +11,7 @@ export class MinLengthDirective implements Validator{
   @Input('minNumLength')
   minLength: number = 0;
 
-  validate(control: UntypedFormControl): {[key: string]: any | null} {
+  validate(control: UntypedFormControl): {[key: string]: any} {
     return control.value < this.minLength ? {error: true} : null;
   }
 

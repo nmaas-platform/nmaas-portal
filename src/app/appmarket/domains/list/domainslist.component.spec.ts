@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {DomainsListComponent} from './domainslist.component';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter, RouterLink} from '@angular/router';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import createSpyObj = jasmine.createSpyObj;
 import {AuthService} from '../../../auth/auth.service';
@@ -33,7 +33,7 @@ describe('DomainslistComponent', () => {
         TestBed.configureTestingModule({
             declarations: [DomainsListComponent, SearchDomainPipe, PaginatePipe],
             imports: [
-                RouterTestingModule,
+                RouterLink,
                 TranslateModule.forRoot({
                     loader: {
                         provide: TranslateLoader,
@@ -42,6 +42,7 @@ describe('DomainslistComponent', () => {
                 }),
             ],
             providers: [
+                provideRouter([]),
                 {provide: AuthService, useValue: authServiceSpy},
                 {provide: DomainService, useValue: domainServiceSpy},
                 PaginationService

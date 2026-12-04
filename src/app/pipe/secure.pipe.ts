@@ -8,13 +8,13 @@ import {catchError} from 'rxjs/operators';
 
 @Injectable()
 export class AuthHttpWrapper {
-    constructor(private http: HttpClient) {
+    constructor(private readonly http: HttpClient) {
     }
 
     public get(url: string): Observable<any> {
         console.debug('Get secured url ' + url);
         if (!url) {
-            return observableThrowError('Empty url');
+            return observableThrowError(() => 'Empty url');
         }
 
         return new Observable<Blob>((observer: Subscriber<any>) => {
@@ -22,10 +22,10 @@ export class AuthHttpWrapper {
 
             this.http
                 .get(url, {responseType: 'blob'}).pipe(
-                catchError((error: Response | any) => {
+                catchError((error: any) => {
                     const errMsg: string = 'Unable to get ' + url;
                     console.debug(errMsg);
-                    return observableThrowError(errMsg);
+                    return observableThrowError(() => errMsg);
                 }))
                 .subscribe(m => {
                     objectUrl = URL.createObjectURL(m);
@@ -55,11 +55,11 @@ export class SecurePipe implements PipeTransform, OnDestroy {
     private obj: Observable<any> = null;
 
     private previousUrl: string;
-    private resultSubject: BehaviorSubject<any> = new BehaviorSubject<any>(null);
-    private result: Observable<any> = this.resultSubject.asObservable();
+    private readonly resultSubject: BehaviorSubject<any> = new BehaviorSubject<any>(null);
+    private readonly result: Observable<any> = this.resultSubject.asObservable();
     private internalSubscription: Subscription = null;
 
-    constructor(private ref: ChangeDetectorRef, private authHttp: AuthHttpWrapper, private sanitizer: DomSanitizer) {
+    constructor(private readonly ref: ChangeDetectorRef, private readonly authHttp: AuthHttpWrapper, private readonly sanitizer: DomSanitizer) {
     }
 
     ngOnDestroy(): void {
@@ -109,12 +109,11 @@ export class SecurePipe implements PipeTransform, OnDestroy {
     }
 
     private subscribe(obj: Observable<any>) {
-        const _this = this;
         this.obj = obj;
 
         this.subscription = obj.subscribe({
-            next: function (value) {
-                return _this.updateLatestValue(obj, value);
+            next: (value) => {
+                return this.updateLatestValue(obj, value);
             }, error: (e: any) => {
                 throw e;
             }

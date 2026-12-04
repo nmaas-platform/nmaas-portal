@@ -2,12 +2,11 @@ import {Injectable} from '@angular/core';
 import { ActivatedRouteSnapshot, Router, RouterStateSnapshot } from '@angular/router';
 import {AuthService} from './auth.service';
 import {ConfigurationService} from '../service';
-import { debounceTime } from 'rxjs';
 
 @Injectable()         
 export class AuthGuard  {
 
-  constructor(private auth: AuthService, private router: Router, private maintenanceService: ConfigurationService) {}
+  constructor(private readonly auth: AuthService, private readonly router: Router, private readonly maintenanceService: ConfigurationService) {}
 
 
   public canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean {

@@ -9,9 +9,9 @@ export class RolesExcludedDirective {
   private _excluded: Array<string> = [];
 
   constructor(
-    private _templateRef: TemplateRef<any>,
-    private _viewContainer: ViewContainerRef,
-    private authService: AuthService
+    private readonly _templateRef: TemplateRef<any>,
+    private readonly _viewContainer: ViewContainerRef,
+    private readonly authService: AuthService
   ) {}
 
   @Input() set rolesExcluded(excludedRoles: Array<string>) {

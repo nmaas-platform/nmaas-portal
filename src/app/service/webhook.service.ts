@@ -15,7 +15,7 @@ export class WebhookService extends GenericDataService {
 
     protected url: string;
 
-    constructor(http: HttpClient, appConfig: AppConfigService, private paggination: PaginationService) {
+    constructor(http: HttpClient, appConfig: AppConfigService, private readonly paggination: PaginationService) {
         super(http, appConfig);
         this.url = this.appConfig.getApiUrl() + '/webhooks';
     }

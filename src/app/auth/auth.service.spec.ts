@@ -1,20 +1,17 @@
 /* tslint:disable:no-unused-variable */
-import {fakeAsync, TestBed, waitForAsync} from '@angular/core/testing';
+import {TestBed, waitForAsync} from '@angular/core/testing';
 import {AuthService} from './auth.service';
 import {AppConfigService, ConfigurationService} from '../service';
 import {JwtHelperService} from '@auth0/angular-jwt';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import {Role, UserRole} from '../model/userrole';
 import {ProfileService} from '../service/profile.service';
-import {Observable, of} from 'rxjs';
+import {EMPTY, Observable, of} from 'rxjs';
 import {Configuration} from '../model/configuration';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 describe('Service: Auth', () => {
     let authService: AuthService;
-    let appConfigService: AppConfigService;
-    let jwtHelperServiceSpy: jasmine.SpyObj<JwtHelperService>;
-    let configurationService: ConfigurationService;
     let maintenanceServiceSpy: jasmine.SpyObj<ConfigurationService>;
     let httpMock: HttpTestingController;
     let store: any = {};
@@ -40,25 +37,19 @@ describe('Service: Auth', () => {
         });
 
         maintenanceServiceSpy = jasmine.createSpyObj('maintenanceService', ['getConfiguration']);
-        maintenanceServiceSpy.getConfiguration.and.returnValue(of())
+        maintenanceServiceSpy.getConfiguration.and.returnValue(EMPTY)
 
         class MockConfigurationService {
-            protected uri: string;
-
-            constructor() {
-                this.uri = 'http://localhost/api';
-            }
-
             public getApiUrl(): string {
                 return 'http://localhost/api';
             }
 
             public getConfiguration(): Observable<Configuration> {
-                return of<Configuration>();
+                return EMPTY;
             }
 
             public updateConfiguration(configuration: Configuration): Observable<any> {
-                return of<Configuration>();
+                return EMPTY;
             }
         }
 
@@ -90,10 +81,6 @@ describe('Service: Auth', () => {
         httpMock = TestBed.inject(HttpTestingController)
         authService = TestBed.inject(AuthService);
         authService.profile = [userRole, userRole2]
-        appConfigService = TestBed.inject(AppConfigService);
-        jwtHelperServiceSpy = TestBed.inject(JwtHelperService) as jasmine.SpyObj<JwtHelperService>;
-        configurationService = TestBed.inject(ConfigurationService);
-        // maintenanceServiceSpy = TestBed.get(ConfigurationService);
 
         // local store mock
         store = {token: 'valid'};
@@ -103,7 +90,8 @@ describe('Service: Auth', () => {
             return store[key] === undefined ? null : store[key];
         });
         spyOn(localStorage, 'setItem').and.callFake(function (key, value) {
-            return store[key] = value + '';
+            store[key] = value + '';
+            return store[key];
         });
         spyOn(localStorage, 'removeItem').and.callFake(function (key) {
             delete store[key];

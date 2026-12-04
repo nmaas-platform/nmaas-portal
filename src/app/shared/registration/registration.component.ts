@@ -90,16 +90,16 @@ export class RegistrationComponent implements OnInit {
           } else {
               if (this.registrationForm.valid) {
                   this.sending = true;
-                  const registration: Registration = new Registration(
-                      this.registrationForm.controls['username'].value,
-                      this.registrationForm.controls['newPassword'].value,
-                      this.registrationForm.controls['email'].value,
-                      this.registrationForm.controls['firstname'].value,
-                      this.registrationForm.controls['lastname'].value,
-                      this.registrationForm.controls['domainId'].value,
-                      true,
-                      this.registrationForm.controls['privacyPolicyAccepted'].value,
-                  );
+                  const registration: Registration = new Registration({
+                      username: this.registrationForm.controls['username'].value,
+                      password: this.registrationForm.controls['newPassword'].value,
+                      email: this.registrationForm.controls['email'].value,
+                      firstname: this.registrationForm.controls['firstname'].value,
+                      lastname: this.registrationForm.controls['lastname'].value,
+                      domainId: this.registrationForm.controls['domainId'].value,
+                      termsOfUseAccepted: true,
+                      privacyPolicyAccepted: this.registrationForm.controls['privacyPolicyAccepted'].value,
+                  });
                   this.registrationService.register(registration, captchaToken).subscribe(
                       (result) => {
                           this.registrationForm.reset();

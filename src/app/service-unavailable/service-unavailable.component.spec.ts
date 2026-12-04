@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {ServiceUnavailableComponent} from './service-unavailable.component';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter} from '@angular/router';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {MonitorService} from '../service/monitor.service';
 import {InternationalizationService} from '../service/internationalization.service';
@@ -26,7 +26,6 @@ describe('ServiceUnavailableComponent', () => {
         TestBed.configureTestingModule({
             declarations: [ServiceUnavailableComponent],
             imports: [
-                RouterTestingModule,
                 TranslateModule.forRoot({
                     loader: {
                         provide: TranslateLoader,
@@ -35,6 +34,7 @@ describe('ServiceUnavailableComponent', () => {
                 }),
             ],
             providers: [
+                provideRouter([]),
                 {provide: MonitorService, useValue: {}},
                 {provide: InternationalizationService, useValue: internationalizationServiceSpy},
                 {provide: ServiceUnavailableService, useValue: {}}

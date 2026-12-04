@@ -20,8 +20,8 @@ export class AppInstanceRequest {
 
 export class AppInstanceUpgradeInfo {
   public applicationId: number = undefined;
-  public applicationVersion: String = undefined;
-  public helmChartVersion: String = undefined;
+  public applicationVersion: string = undefined;
+  public helmChartVersion: string = undefined;
 }
 
 export class AppInstance {

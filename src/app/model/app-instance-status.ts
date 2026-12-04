@@ -25,11 +25,9 @@ export class AppInstanceStatus {
 }
 
 export function parseAppInstanceState(state: string | AppInstanceState): AppInstanceState {
-  switch (typeof state) {
-    case 'string':
-      return AppInstanceState[state]
-    default:
-      return state;
+  if (typeof state === 'string') {
+    return AppInstanceState[state];
   }
+  return state;
 }
 

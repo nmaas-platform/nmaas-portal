@@ -13,10 +13,10 @@ import {catchError} from 'rxjs/operators';
 @Injectable()
 export class TagService {
     
-  constructor(private http : HttpClient, private appConfig: AppConfigService) { }
+  constructor(private readonly http : HttpClient, private readonly appConfig: AppConfigService) { }
 
   public getTags() : Observable<string[]> {
       return this.http.get<string[]>(this.appConfig.getApiUrl()+'/tags').pipe(
-          catchError((error:any) => observableThrowError(error.json().message || 'Server error')));
+          catchError((error:any) => observableThrowError(() => error.json().message || 'Server error')));
   }
 }

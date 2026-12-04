@@ -1,21 +1,21 @@
 import { Injectable } from '@angular/core';
 import {MonitorService} from "../service/monitor.service";
+import {firstValueFrom} from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ServiceUnavailableService {
 
-  public isServiceAvailable: boolean;
+  public isServiceAvailable: boolean = false;
 
-  constructor(private monitorService: MonitorService) {
-    this.isServiceAvailable = false;
+  constructor(private readonly monitorService: MonitorService) {
   }
 
   async validateServicesAvailability() {
     this.isServiceAvailable = true;
     try {
-      let services = await Promise.resolve(this.monitorService.getAllMonitorEntries().toPromise())
+      let services = await firstValueFrom(this.monitorService.getAllMonitorEntries())
         .catch(err => {
           this.isServiceAvailable = false;
         });
@@ -30,7 +30,7 @@ export class ServiceUnavailableService {
       } else {
         this.isServiceAvailable = false;
       }
-    } catch (err) {
+    } catch {
       this.isServiceAvailable = false;
     }
   }

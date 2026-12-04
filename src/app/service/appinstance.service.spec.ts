@@ -1,6 +1,6 @@
 /* tslint:disable:no-unused-variable */
 
-import { TestBed, inject, waitForAsync } from '@angular/core/testing';
+import { TestBed, inject} from '@angular/core/testing';
 import { AppInstanceService } from './appinstance.service';
 import { HttpClient, HttpHandler } from '@angular/common/http';
 import {AppConfigService} from './appconfig.service';

@@ -3,7 +3,6 @@ import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {AboutComponent} from './about.component';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {AppConfigService, ChangelogService} from '../../service';
-import {RouterTestingModule} from '@angular/router/testing';
 import createSpyObj = jasmine.createSpyObj;
 import {of} from 'rxjs';
 import {Component} from '@angular/core';
@@ -50,7 +49,6 @@ describe('AboutComponent', () => {
                             useClass: TranslateFakeLoader
                         }
                     }),
-                    RouterTestingModule,
                 ],
                 providers: [
                     {provide: ChangelogService, useValue: changelogServiceSpy},

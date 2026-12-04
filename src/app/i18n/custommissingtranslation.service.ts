@@ -7,7 +7,7 @@ import {MissingTranslationHandler, MissingTranslationHandlerParams} from '@ngx-t
 export class CustomMissingTranslationService implements MissingTranslationHandler {
 
     handle(params: MissingTranslationHandlerParams): any {
-        return this.getMissingTranslationLabel(params.translateService.currentLang);
+        return this.getMissingTranslationLabel(params.translateService.getCurrentLang());
     }
 
     public getMissingTranslationLabel(lang: string): string {

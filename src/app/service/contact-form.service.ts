@@ -13,7 +13,7 @@ export class ContactFormService {
     private readonly formsPath = 'assets/contact/'
     private readonly default = 'default';
 
-    constructor(private http: HttpClient, private appConfig: AppConfigService) {
+    constructor(private readonly http: HttpClient, private readonly appConfig: AppConfigService) {
     }
 
     public getForm(name: string): Observable<any> {

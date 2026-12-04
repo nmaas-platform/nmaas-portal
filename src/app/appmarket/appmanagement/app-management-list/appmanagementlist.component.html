@@ -136,7 +136,7 @@
 <app-app-add-json-app #appAddJson></app-app-add-json-app>
 
 <nmaas-removal-confirmation-modal [object]="appToRemove" [disableButton]="hasRunningInstances"
-  (onConfirm)="removeApp(appToRemove.id)" [header]="'APPS_MANAGEMENT.CONFIRM_REMOVAL.HEADER'"
+  (confirm)="removeApp(appToRemove.id)" [header]="'APPS_MANAGEMENT.CONFIRM_REMOVAL.HEADER'"
   [description]="'APPS_MANAGEMENT.CONFIRM_REMOVAL.DESCRIPTION'"
   [disabledButtonWarning]="'APPS_MANAGEMENT.CONFIRM_REMOVAL.DISABLED'"
 ></nmaas-removal-confirmation-modal>

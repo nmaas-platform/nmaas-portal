@@ -454,7 +454,7 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
 
     public enableAutoUpgrades(): void {
         if (this.appInstanceId) {
-            this.appInstanceService.updateAutoUpgrades(this.appInstanceId, true).subscribe(() => {
+            this.appInstanceService.enableAutoUpgrades(this.appInstanceId).subscribe(() => {
                 console.log('Auto upgrades enabled');
                 this.updateAppInstance();
             });
@@ -463,7 +463,7 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
 
     public disableAutoUpgrades(): void {
         if (this.appInstanceId) {
-            this.appInstanceService.updateAutoUpgrades(this.appInstanceId, false).subscribe(() => {
+            this.appInstanceService.disableAutoUpgrades(this.appInstanceId).subscribe(() => {
                 console.log('Auto upgrades disabled');
                 this.updateAppInstance();
             });

@@ -13,8 +13,8 @@ export class AboutComponent implements OnInit, OnDestroy {
 
     public gitInfo: GitInfo;
 
-    constructor(private changelogService: ChangelogService,
-                private appConfigService: AppConfigService,
+    constructor(private readonly changelogService: ChangelogService,
+                private readonly appConfigService: AppConfigService,
             private readonly recaptcha: RecaptchaVisibilityService) {
     }
 

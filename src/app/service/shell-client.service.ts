@@ -13,7 +13,10 @@ export class ShellClientService {
 
     private events: EventSourcePolyfill = undefined;
 
-    constructor(private _zone: NgZone, private _sseService: SSEService, private http: HttpClient, private appConfig: AppConfigService) {
+    constructor(private readonly _zone: NgZone,
+                private readonly _sseService: SSEService,
+                private readonly http: HttpClient,
+                private readonly appConfig: AppConfigService) {
     }
 
     public initConnection(id: number, pod: string): Observable<string> {
@@ -30,9 +33,10 @@ export class ShellClientService {
      */
     public closeConnection(sessionId: string) {
         this.closeEventStream()
-        this.http.delete(this.appConfig.getApiUrl() + '/pods/shell/' + sessionId).subscribe(
-            () => console.log('session completed: ', sessionId),
-            error => console.error('error completing session', error))
+        this.http.delete(this.appConfig.getApiUrl() + '/pods/shell/' + sessionId).subscribe({
+            next: () => console.log('session completed: ', sessionId),
+            error: error => console.error('error completing session', error)
+        })
     }
 
     public closeEventStream() {

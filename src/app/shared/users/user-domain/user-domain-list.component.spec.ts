@@ -128,7 +128,7 @@ describe('UserDomainListComponent', () => {
     component.domainId = 1;
     component.loadUsers();
 
-    expect(userService.getAllListDomain).toHaveBeenCalledWith(jasmine.any(Object), '', 1);
+    expect(userService.getAllListDomain).toHaveBeenCalledWith(jasmine.any(Object), 1, '');
     expect(component.users).toEqual(mockUsers);
   });
 
