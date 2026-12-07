@@ -57,6 +57,7 @@ import {SortableHeaderDirective} from '../service/sort-domain.directive';
 import {InputTextModule} from 'primeng/inputtext';
 import {DomainNamespaceAnnotationsComponent} from './domain-namespace-annotations/domain-namespace-annotations.component';
 import {AccessTokensComponent} from './users/access-token/access-tokens.component';
+import {AiModelSettingsComponent} from './users/ai-model-settings/ai-model-settings.component';
 import {LeftMenuComponent} from './left-menu/left-menu.component';
 import {TableModule} from 'primeng/table';
 import {AdminDashboardComponent} from './admin-dashboard/admin-dashboard.component';
@@ -92,6 +93,8 @@ import {MultiSelect} from 'primeng/multiselect';
 import {Tab, TabList, TabPanel, TabPanels, Tabs} from "primeng/tabs";
 import {LoadingComponent} from "./loading/loading.component";
 import {MarkdownModule} from 'ngx-markdown';
+import {ConfirmDialogModule} from 'primeng/confirmdialog';
+import {ConfirmationService} from 'primeng/api';
 
 
 @NgModule({
@@ -113,7 +116,6 @@ import {MarkdownModule} from 'ngx-markdown';
             CheckboxModule,
             InputGroupModule,
             InputGroupAddonModule,
-            ButtonModule,
             ButtonModule,
             ChartModule,
             FileUploadModule,
@@ -137,7 +139,8 @@ import {MarkdownModule} from 'ngx-markdown';
             TabPanels,
             Tab,
             TabPanel,
-            MarkdownModule.forChild()
+            MarkdownModule.forChild(),
+            ConfirmDialogModule
         ],
     declarations: [
         RateComponent,
@@ -191,7 +194,8 @@ import {MarkdownModule} from 'ngx-markdown';
         LoginComponent,
         RegistrationComponent,
         GroupAdminDashboardComponent,
-        LoadingComponent
+        LoadingComponent,
+        AiModelSettingsComponent
     ],
     providers: [
         PasswordValidator,
@@ -200,7 +204,8 @@ import {MarkdownModule} from 'ngx-markdown';
         RecaptchaVisibilityService,
         AppConfigService,
         RegistrationService,
-        DatePipe
+        DatePipe,
+        ConfirmationService
     ],
     exports: [
         RateComponent,
@@ -241,7 +246,8 @@ import {MarkdownModule} from 'ngx-markdown';
         DomainNamespaceAnnotationsComponent,
         AccessTokensComponent,
         GroupAdminDashboardComponent,
-        LoadingComponent
+        LoadingComponent,
+        AiModelSettingsComponent
     ],
     schemas: [NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA]
 

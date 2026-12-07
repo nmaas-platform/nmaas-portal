@@ -1,6 +1,10 @@
 import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
+import {Router} from '@angular/router';
+import {TranslateService} from '@ngx-translate/core';
+import {ConfirmationService} from 'primeng/api';
 import {ChatService} from '../../service/chat-service';
 import {LlmConfigService, UserLlmConfigStatus} from '../../service/llm-config-service';
+import {AI_MODEL_SETTINGS_ANCHOR_ID} from '../../shared/users/ai-model-settings/ai-model-settings.component';
 
 @Component({
     selector: 'app-chat',
@@ -15,19 +19,40 @@ export class ChatComponent implements OnInit {
     dailyLimit = 0;
     status: UserLlmConfigStatus | null = null;
 
+    /**
+     * True while the assistant response is pending - blocks sending
+     * further messages and shows the typing indicator.
+     */
+    sending = false;
+
+    public readonly settingsAnchor = AI_MODEL_SETTINGS_ANCHOR_ID;
+
     @ViewChild('scrollContainer') private scrollContainer!: ElementRef<HTMLDivElement>;
 
     constructor(private chatService: ChatService,
-                private llmConfigService: LlmConfigService) {
+                private llmConfigService: LlmConfigService,
+                private router: Router,
+                private confirmationService: ConfirmationService,
+                private translate: TranslateService) {
     }
 
     ngOnInit(): void {
         this.loadUsage();
         this.loadStatus();
+        this.loadHistory();
     }
 
     get usesCustomModel(): boolean {
         return this.status?.configured === true && this.status.config?.enabled === true;
+    }
+
+    /**
+     * True when the backend has no built-in platform model (BYO-only mode)
+     * and the user has not configured an own model — chatting is impossible
+     * until a model is provided in the profile settings.
+     */
+    get modelRequired(): boolean {
+        return this.status !== null && !this.usesCustomModel && !this.status.platformModel;
     }
 
     get activeModelName(): string {
@@ -37,9 +62,12 @@ export class ChatComponent implements OnInit {
         return this.status?.platformModel?.model ?? '';
     }
 
-    public onConfigChanged(): void {
-        this.loadStatus();
-        this.loadUsage();
+    /**
+     * Opens the AI model settings section on the profile page. The section is
+     * scrolled into view via the URL fragment once it has rendered.
+     */
+    public openSettings(): void {
+        this.router.navigate(['/profile'], {fragment: AI_MODEL_SETTINGS_ANCHOR_ID});
     }
 
     private loadStatus(): void {
@@ -64,24 +92,70 @@ export class ChatComponent implements OnInit {
         });
     }
 
+    /**
+     * Restores the persisted conversation history so it survives
+     * a page reload (transport error messages are never persisted).
+     */
+    private loadHistory(): void {
+        this.chatService.getHistory().subscribe({
+            next: res => {
+                // do not overwrite an already started conversation
+                // (e.g. the user sent a message before history loaded)
+                if (this.messages.length > 0) {
+                    return;
+                }
+                this.messages = (res.messages ?? [])
+                    .filter(m => m.role === 'USER' || m.role === 'ASSISTANT')
+                    .map(m => ({text: m.content, fromUser: m.role === 'USER'}));
+                this.scrollToBottom();
+            },
+            error: () => {
+            }
+        });
+    }
+
+    /**
+     * Clears the persisted conversation history after an explicit confirmation.
+     */
+    public confirmClearHistory(): void {
+        this.confirmationService.confirm({
+            header: this.translate.instant('CHAT.HISTORY.CONFIRM_HEADER'),
+            message: this.translate.instant('CHAT.HISTORY.CONFIRM_MESSAGE'),
+            accept: () => this.clearHistory()
+        });
+    }
+
+    private clearHistory(): void {
+        this.chatService.clearHistory().subscribe({
+            next: () => {
+                this.messages = [];
+            },
+            error: () => {
+            }
+        });
+    }
+
     send(): void {
         const text = this.input.trim();
-        if (!text) {
+        if (!text || this.sending) {
             return;
         }
 
+        this.sending = true;
         this.messages.push({text, fromUser: true});
         this.input = '';
         this.scrollToBottom();
 
         this.chatService.sendMessage(text).subscribe({
             next: res => {
+                this.sending = false;
                 this.messages.push({text: res.reply, fromUser: false});
                 this.dailyTotal = res.dailyTotal;
                 this.dailyLimit = res.dailyLimit;
                 this.scrollToBottom();
             },
             error: err => {
+                this.sending = false;
                 this.messages.push({text: this.formatError(err), fromUser: false, isError: true});
                 this.scrollToBottom();
             }

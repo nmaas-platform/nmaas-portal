@@ -1,20 +1,21 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 
-import { ChatSettingsComponent } from './chat-settings.component';
-import { LlmConfigService, ProviderDescriptor, UserLlmConfigStatus } from '../../service/llm-config-service';
+import { AiModelSettingsComponent } from './ai-model-settings.component';
+import { LlmConfigService, ProviderDescriptor, UserLlmConfigStatus } from '../../../service/llm-config-service';
+import { ConfigurationService } from '../../../service/configuration.service';
+import { Configuration } from '../../../model/configuration';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { of, throwError } from 'rxjs';
 import createSpyObj = jasmine.createSpyObj;
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FormsModule } from '@angular/forms';
-import { DialogModule } from 'primeng/dialog';
 import { SelectModule } from 'primeng/select';
 import { CheckboxModule } from 'primeng/checkbox';
 import { InputTextModule } from 'primeng/inputtext';
-import { ButtonModule } from 'primeng/button';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
-import { ConfirmationService } from 'primeng/api';
-import { MessageService } from 'primeng/api';
+import { ConfirmationService, MessageService } from 'primeng/api';
+import { ComponentMode } from '../../common/componentmode';
 
 class TranslateFakeLoader implements TranslateLoader {
     getTranslation(lang: string) {
@@ -71,27 +72,30 @@ const configuredStatus: UserLlmConfigStatus = {
     platformModel: { provider: 'OLLAMA', model: 'qwen3.8:27b' }
 };
 
-describe('ChatSettingsComponent', () => {
-    let component: ChatSettingsComponent;
-    let fixture: ComponentFixture<ChatSettingsComponent>;
+describe('AiModelSettingsComponent', () => {
+    let component: AiModelSettingsComponent;
+    let fixture: ComponentFixture<AiModelSettingsComponent>;
     let llmConfigServiceSpy: jasmine.SpyObj<LlmConfigService>;
+    let configurationServiceSpy: jasmine.SpyObj<ConfigurationService>;
 
     beforeEach(waitForAsync(() => {
         llmConfigServiceSpy = createSpyObj('LlmConfigService', [
             'getProviders', 'getStatus', 'saveConfig', 'deleteConfig', 'testConnection'
         ]);
         llmConfigServiceSpy.getProviders.and.returnValue(of(mockProviders));
+        llmConfigServiceSpy.getStatus.and.returnValue(of(unconfiguredStatus));
+
+        configurationServiceSpy = createSpyObj('ConfigurationService', ['getConfiguration']);
+        configurationServiceSpy.getConfiguration.and.returnValue(of({ chatEnabled: true } as Configuration));
 
         TestBed.configureTestingModule({
-            declarations: [ChatSettingsComponent],
+            declarations: [AiModelSettingsComponent],
             imports: [
                 FormsModule,
                 BrowserAnimationsModule,
-                DialogModule,
                 SelectModule,
                 CheckboxModule,
                 InputTextModule,
-                ButtonModule,
                 ConfirmDialogModule,
                 TranslateModule.forRoot({
                     loader: {
@@ -102,6 +106,7 @@ describe('ChatSettingsComponent', () => {
             ],
             providers: [
                 { provide: LlmConfigService, useValue: llmConfigServiceSpy },
+                { provide: ConfigurationService, useValue: configurationServiceSpy },
                 ConfirmationService,
                 MessageService
             ]
@@ -109,27 +114,119 @@ describe('ChatSettingsComponent', () => {
     }));
 
     beforeEach(() => {
-        fixture = TestBed.createComponent(ChatSettingsComponent);
+        fixture = TestBed.createComponent(AiModelSettingsComponent);
         component = fixture.componentInstance;
-        component.status = unconfiguredStatus;
-        fixture.detectChanges();
     });
 
     it('should create', () => {
+        fixture.detectChanges();
         expect(component).toBeTruthy();
     });
 
-    it('should load provider descriptors on init', () => {
+    it('should be visible only when the chat feature is enabled', () => {
+        configurationServiceSpy.getConfiguration.and.returnValue(of({ chatEnabled: false } as Configuration));
+        fixture.detectChanges();
+
+        expect(component.chatEnabled).toBeFalse();
+    });
+
+    it('should expose the section anchor id for fragment navigation', () => {
+        fixture.detectChanges();
+
+        const section = fixture.debugElement.query(By.css('.background-section'));
+        expect(section).not.toBeNull();
+        expect(section.nativeElement.id).toBe('ai-model-settings');
+    });
+
+    it('should show only the edit button in view mode', () => {
+        fixture.detectChanges();
+
+        expect(component.isInMode(ComponentMode.VIEW)).toBeTrue();
+        expect(fixture.debugElement.query(By.css('.btn-text'))).not.toBeNull();
+        expect(fixture.debugElement.queryAll(By.css('.section-footer button')).length).toBe(0);
+    });
+
+    it('should enable editing and reveal action buttons after clicking edit', () => {
+        fixture.detectChanges();
+        component.onModeChange();
+        fixture.detectChanges();
+
+        expect(component.isInMode(ComponentMode.EDIT)).toBeTrue();
+        expect(fixture.debugElement.query(By.css('.btn-text'))).toBeNull();
+        expect(fixture.debugElement.queryAll(By.css('.section-footer button')).length).toBe(3);
+    });
+
+    it('should disable form inputs in view mode and enable them in edit mode', async () => {
+        fixture.detectChanges();
+        await fixture.whenStable();
+        fixture.detectChanges();
+
+        const baseUrlInput = fixture.debugElement.query(By.css('#llm-base-url')).nativeElement as HTMLInputElement;
+        expect(baseUrlInput.disabled).toBeTrue();
+
+        component.onModeChange();
+        fixture.detectChanges();
+        await fixture.whenStable();
+        fixture.detectChanges();
+        expect(baseUrlInput.disabled).toBeFalse();
+    });
+
+    it('should hide field hints in view mode and show them in edit mode', () => {
+        fixture.detectChanges();
+        expect(fixture.debugElement.queryAll(By.css('.hint, .warning')).length).toBe(0);
+
+        component.onModeChange();
+        fixture.detectChanges();
+        expect(fixture.debugElement.queryAll(By.css('.hint, .warning')).length).toBeGreaterThan(0);
+    });
+
+    it('should restore saved values when editing is cancelled', () => {
+        llmConfigServiceSpy.getStatus.and.returnValue(of(configuredStatus));
+        fixture.detectChanges();
+
+        component.onModeChange();
+        component.baseUrl = 'https://changed.example.com';
+        component.model = 'changed-model';
+        component.onModeChange();
+
+        expect(component.isInMode(ComponentMode.VIEW)).toBeTrue();
+        expect(component.baseUrl).toBe('https://webui.suziml.pl/ollama');
+        expect(component.model).toBe('qwen3.8:27b');
+    });
+
+    it('should use portal button styles for the footer actions', () => {
+        fixture.detectChanges();
+        component.onModeChange();
+        fixture.detectChanges();
+
+        expect(fixture.debugElement.query(By.css('.section-footer .btn.btn-secondary'))).not.toBeNull();
+        expect(fixture.debugElement.query(By.css('.section-footer .btn.btn-primary'))).not.toBeNull();
+        expect(fixture.debugElement.query(By.css('.section-footer .btn.btn-danger'))).toBeNull();
+    });
+
+    it('should use portal danger button style for the delete action when configured', () => {
+        llmConfigServiceSpy.getStatus.and.returnValue(of(configuredStatus));
+        fixture.detectChanges();
+        component.onModeChange();
+        fixture.detectChanges();
+
+        expect(fixture.debugElement.query(By.css('.section-footer .btn.btn-danger'))).not.toBeNull();
+    });
+
+    it('should load provider descriptors and status on init', () => {
+        fixture.detectChanges();
+
         expect(llmConfigServiceSpy.getProviders).toHaveBeenCalled();
+        expect(llmConfigServiceSpy.getStatus).toHaveBeenCalled();
         expect(component.providers).toEqual(mockProviders);
         expect(component.selectedProvider).toBe('OLLAMA');
     });
 
-    it('should prefill the form from saved configuration when opened', () => {
-        component.status = configuredStatus;
-        component.open();
+    it('should prefill the form from saved configuration on init', () => {
+        llmConfigServiceSpy.getStatus.and.returnValue(of(configuredStatus));
+        fixture.detectChanges();
 
-        expect(component.visible).toBeTrue();
+        expect(component.configured).toBeTrue();
         expect(component.selectedProvider).toBe('OLLAMA');
         expect(component.model).toBe('qwen3.8:27b');
         expect(component.baseUrl).toBe('https://webui.suziml.pl/ollama');
@@ -139,7 +236,7 @@ describe('ChatSettingsComponent', () => {
     });
 
     it('should not save and show error when model is missing', () => {
-        component.open();
+        fixture.detectChanges();
         component.model = '   ';
         component.save();
 
@@ -148,7 +245,7 @@ describe('ChatSettingsComponent', () => {
     });
 
     it('should not save when required base url is missing', () => {
-        component.open();
+        fixture.detectChanges();
         component.model = 'qwen3.8:27b';
         component.baseUrl = '';
         component.save();
@@ -157,8 +254,7 @@ describe('ChatSettingsComponent', () => {
     });
 
     it('should require api key for providers that need it when none is saved', () => {
-        component.status = unconfiguredStatus;
-        component.open();
+        fixture.detectChanges();
         component.selectedProvider = 'OPENAI';
         component.onProviderChange();
         component.model = 'gpt-4o-mini';
@@ -170,8 +266,8 @@ describe('ChatSettingsComponent', () => {
 
     it('should allow empty api key when a key is already saved', () => {
         llmConfigServiceSpy.saveConfig.and.returnValue(of(configuredStatus.config!));
-        component.status = configuredStatus;
-        component.open();
+        llmConfigServiceSpy.getStatus.and.returnValue(of(configuredStatus));
+        fixture.detectChanges();
         component.apiKey = '';
         component.save();
 
@@ -180,12 +276,10 @@ describe('ChatSettingsComponent', () => {
         expect(input.apiKey).toBe('');
     });
 
-    it('should save configuration, close dialog and emit configChanged', () => {
+    it('should save configuration and reload status', () => {
         llmConfigServiceSpy.saveConfig.and.returnValue(of(configuredStatus.config!));
-        const emitted = jasmine.createSpy('configChanged');
-        component.configChanged.subscribe(emitted);
+        fixture.detectChanges();
 
-        component.open();
         component.model = 'qwen3.8:27b';
         component.baseUrl = 'https://webui.suziml.pl/ollama';
         component.save();
@@ -195,20 +289,18 @@ describe('ChatSettingsComponent', () => {
             model: 'qwen3.8:27b',
             enabled: true
         }));
-        expect(component.visible).toBeFalse();
-        expect(emitted).toHaveBeenCalled();
+        expect(llmConfigServiceSpy.getStatus.calls.count()).toBe(2);
     });
 
     it('should show backend validation message on save error', () => {
         llmConfigServiceSpy.saveConfig.and.returnValue(throwError({ status: 400, error: { message: 'Invalid model' } }));
 
-        component.open();
+        fixture.detectChanges();
         component.model = 'qwen3.8:27b';
         component.baseUrl = 'https://webui.suziml.pl/ollama';
         component.save();
 
         expect(component.errorMessage).toBe('Invalid model');
-        expect(component.visible).toBeTrue();
     });
 
     it('should fill model dropdown after successful connection test', () => {
@@ -218,7 +310,7 @@ describe('ChatSettingsComponent', () => {
             models: ['qwen3.5:35b', 'qwen3.8:27b']
         }));
 
-        component.open();
+        fixture.detectChanges();
         component.model = 'qwen3.8:27b';
         component.baseUrl = 'https://webui.suziml.pl/ollama';
         component.testConnection();
@@ -235,7 +327,7 @@ describe('ChatSettingsComponent', () => {
             models: []
         }));
 
-        component.open();
+        fixture.detectChanges();
         component.model = 'qwen3.8:27b';
         component.baseUrl = 'https://webui.suziml.pl/ollama';
         component.testConnection();
@@ -252,7 +344,7 @@ describe('ChatSettingsComponent', () => {
             models: ['qwen3.5:35b', 'qwen3.8:27b']
         }));
 
-        component.open();
+        fixture.detectChanges();
         component.model = '';
         component.baseUrl = 'https://webui.suziml.pl/ollama';
         component.testConnection();
@@ -271,7 +363,8 @@ describe('ChatSettingsComponent', () => {
             models: ['qwen3.5:35b']
         }));
 
-        component.open();
+        fixture.detectChanges();
+        component.onModeChange();
         component.baseUrl = 'https://webui.suziml.pl/ollama';
         component.onBaseUrlBlur();
 
@@ -282,8 +375,17 @@ describe('ChatSettingsComponent', () => {
     });
 
     it('should not fetch models on base url blur when url is empty', () => {
-        component.open();
+        fixture.detectChanges();
+        component.onModeChange();
         component.baseUrl = '   ';
+        component.onBaseUrlBlur();
+
+        expect(llmConfigServiceSpy.testConnection).not.toHaveBeenCalled();
+    });
+
+    it('should not fetch models on base url blur in view mode', () => {
+        fixture.detectChanges();
+        component.baseUrl = 'https://webui.suziml.pl/ollama';
         component.onBaseUrlBlur();
 
         expect(llmConfigServiceSpy.testConnection).not.toHaveBeenCalled();
@@ -296,7 +398,8 @@ describe('ChatSettingsComponent', () => {
             models: []
         }));
 
-        component.open();
+        fixture.detectChanges();
+        component.onModeChange();
         component.baseUrl = 'https://webui.suziml.pl/ollama';
         component.onBaseUrlBlur();
 
@@ -304,19 +407,29 @@ describe('ChatSettingsComponent', () => {
         expect(component.models).toEqual([]);
     });
 
-    it('should delete configuration and emit configChanged', () => {
-        component.status = configuredStatus;
-        llmConfigServiceSpy.deleteConfig.and.returnValue(of(undefined));
-        const emitted = jasmine.createSpy('configChanged');
-        component.configChanged.subscribe(emitted);
+    it('should return to view mode after successful save', () => {
+        llmConfigServiceSpy.saveConfig.and.returnValue(of(configuredStatus.config!));
+        fixture.detectChanges();
 
-        component.open();
-        component.confirmDelete();
+        component.onModeChange();
+        component.model = 'qwen3.8:27b';
+        component.baseUrl = 'https://webui.suziml.pl/ollama';
+        component.save();
+
+        expect(component.isInMode(ComponentMode.VIEW)).toBeTrue();
+    });
+
+    it('should delete configuration, reload status and return to view mode', () => {
+        llmConfigServiceSpy.getStatus.and.returnValue(of(configuredStatus));
+        llmConfigServiceSpy.deleteConfig.and.returnValue(of(undefined));
+        fixture.detectChanges();
+
+        component.onModeChange();
         // confirm dialog accept is asynchronous — invoke the underlying delete directly
         component['deleteConfig']();
 
         expect(llmConfigServiceSpy.deleteConfig).toHaveBeenCalled();
-        expect(component.visible).toBeFalse();
-        expect(emitted).toHaveBeenCalled();
+        expect(llmConfigServiceSpy.getStatus.calls.count()).toBe(2);
+        expect(component.isInMode(ComponentMode.VIEW)).toBeTrue();
     });
 });

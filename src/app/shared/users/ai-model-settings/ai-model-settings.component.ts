@@ -1,29 +1,37 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {ConfirmationService} from 'primeng/api';
 import {TranslateService} from '@ngx-translate/core';
 
-import {ToastContainerComponent, ToastMode} from '../../shared/toast-container/toast-container.component';
+import {BaseComponent} from '../../common/basecomponent/base.component';
+import {ComponentMode} from '../../common/componentmode';
+import {ToastContainerComponent, ToastMode} from '../../toast-container/toast-container.component';
 import {
     ConnectionTestResult,
     LlmConfigService,
     ProviderDescriptor,
     UserLlmConfigInput,
     UserLlmConfigStatus
-} from '../../service/llm-config-service';
+} from '../../../service/llm-config-service';
+import {ConfigurationService} from '../../../service/configuration.service';
+import {Configuration} from '../../../model/configuration';
+
+/**
+ * Id of the AI model settings section anchor on the profile page.
+ * Used as the URL fragment target when navigating from the chat page.
+ */
+export const AI_MODEL_SETTINGS_ANCHOR_ID = 'ai-model-settings';
 
 @Component({
-    selector: 'app-chat-settings',
-    templateUrl: './chat-settings.component.html',
-    styleUrls: ['./chat-settings.component.css'],
+    selector: 'app-ai-model-settings',
+    templateUrl: './ai-model-settings.component.html',
+    styleUrls: ['./ai-model-settings.component.css'],
     standalone: false
 })
-export class ChatSettingsComponent implements OnInit {
+export class AiModelSettingsComponent extends BaseComponent implements OnInit {
     private static readonly MODEL_PROBE_VALUE = 'list-models';
 
-    @Input() status: UserLlmConfigStatus | null = null;
-    @Output() configChanged = new EventEmitter<void>();
-
-    visible = false;
+    chatEnabled = false;
+    status: UserLlmConfigStatus | null = null;
 
     providers: ProviderDescriptor[] = [];
     selectedProvider = '';
@@ -46,18 +54,20 @@ export class ChatSettingsComponent implements OnInit {
     errorMessage: string | null = null;
 
     constructor(private llmConfigService: LlmConfigService,
+                private configurationService: ConfigurationService,
                 private toast: ToastContainerComponent,
                 private confirmationService: ConfirmationService,
                 private translate: TranslateService) {
+        super();
     }
 
     ngOnInit(): void {
+        this.configurationService.getConfiguration().subscribe({
+            next: (config: Configuration) => this.chatEnabled = config?.chatEnabled === true,
+            error: () => this.chatEnabled = false
+        });
+        this.loadStatus();
         this.loadProviders();
-    }
-
-    public open(): void {
-        this.resetForm();
-        this.visible = true;
     }
 
     public get configured(): boolean {
@@ -93,8 +103,31 @@ export class ChatSettingsComponent implements OnInit {
         });
     }
 
+    public loadStatus(): void {
+        this.llmConfigService.getStatus().subscribe({
+            next: status => {
+                this.status = status;
+                this.syncFormWithSavedConfig();
+            },
+            error: () => {
+                this.status = null;
+                this.syncFormWithSavedConfig();
+            }
+        });
+    }
+
     public onProviderChange(): void {
         this.applyProviderDefaults();
+    }
+
+    /**
+     * Toggles between view and edit mode, mirroring the behaviour of the
+     * General information section. Switching back to view mode discards
+     * any unsaved changes by re-syncing the form with the stored config.
+     */
+    public onModeChange(): void {
+        this.mode = this.isInMode(ComponentMode.VIEW) ? ComponentMode.EDIT : ComponentMode.VIEW;
+        this.syncFormWithSavedConfig();
     }
 
     public testConnection(): void {
@@ -127,6 +160,9 @@ export class ChatSettingsComponent implements OnInit {
      * an explicit "Test connection" click.
      */
     public onBaseUrlBlur(): void {
+        if (this.isInMode(ComponentMode.VIEW)) {
+            return;
+        }
         if (!this.baseUrl.trim() || !this.descriptor || this.modelsLoading) {
             return;
         }
@@ -167,8 +203,8 @@ export class ChatSettingsComponent implements OnInit {
             next: () => {
                 this.saving = false;
                 this.toast.show(this.translate.instant('CHAT.SETTINGS.SAVED'), ToastMode.SUCCESS);
-                this.visible = false;
-                this.configChanged.emit();
+                this.mode = ComponentMode.VIEW;
+                this.loadStatus();
             },
             error: err => {
                 this.saving = false;
@@ -192,8 +228,8 @@ export class ChatSettingsComponent implements OnInit {
             next: () => {
                 this.deleting = false;
                 this.toast.show(this.translate.instant('CHAT.SETTINGS.DELETED'), ToastMode.SUCCESS);
-                this.visible = false;
-                this.configChanged.emit();
+                this.mode = ComponentMode.VIEW;
+                this.loadStatus();
             },
             error: err => {
                 this.deleting = false;
@@ -207,9 +243,9 @@ export class ChatSettingsComponent implements OnInit {
         this.testResult = null;
     }
 
-    private resetForm(): void {
+    private syncFormWithSavedConfig(): void {
         const saved = this.savedConfig;
-        this.selectedProvider = saved?.provider ?? (this.providers[0]?.provider ?? '');
+        this.selectedProvider = saved?.provider ?? (this.providers[0]?.provider ?? this.selectedProvider);
         this.baseUrl = saved?.baseUrl ?? '';
         this.model = saved?.model ?? '';
         this.apiKey = '';
@@ -262,7 +298,7 @@ export class ChatSettingsComponent implements OnInit {
     private buildTestInput(): UserLlmConfigInput {
         const input = this.buildInput();
         if (!input.model) {
-            input.model = ChatSettingsComponent.MODEL_PROBE_VALUE;
+            input.model = AiModelSettingsComponent.MODEL_PROBE_VALUE;
         }
         return input;
     }
