@@ -1,10 +1,6 @@
-
-
 <h4 class="header"> {{ 'NAVBAR.DOMAIN_USERS' | translate }}</h4>
 <div class="" style="display: flex; margin-top:20px">
 
-  <!--    <div *ngIf="isInAddToDomainMode" style="margin-right: 15px; padding-top: 5px;"> {{'USERS.SEARCH' |-->
-<!--        translate}}</div>-->
 
 <div class="flex" style="margin-right:20px">
   <p-iconfield class="p-input-icon-right" style="width: 100%">
@@ -19,7 +15,6 @@
     <button
       class="btn btn-primary" (click)="showModal()">
       {{'USERS.ADD_TO_DOMAIN_BUTTON' | translate}}
-      <!--        <span *ngIf="isInMode(ComponentMode.EDIT)">{{'USERS.GO_BACK_BUTTON' | translate}}</span>-->
     </button>
   }
 </div>
@@ -91,10 +86,10 @@
         <td>
           @if (!checkUserIfIsCurrentUser(user.username)) {
             <span>
-              <a style="display: inline-block" class="" aria-expanded="false" aria-haspopup="true"
-                role="button" (click)="onRemoveRole({id: user.id, value: user.domainRole});$event.stopPropagation()">
+              <button type="button" class="dropdown-button" aria-expanded="false" aria-haspopup="true"
+                (click)="onRemoveRole({id: user.id, value: user.domainRole});$event.stopPropagation()">
                 <em class="pi pi-trash" style="font-size: 1.4rem; color: var(--p-primary-900)"></em>
-              </a>
+              </button>
             </span>
           }
         </td>
@@ -141,7 +136,7 @@
           </td>
           <td>
             <span>
-              <a (click)="addToCurrentDomain(user);$event.stopPropagation()">
+              <a (click)="addToCurrentDomain(user);$event.stopPropagation()" (keydown)="addToCurrentDomain(user);$event.stopPropagation()">
                 {{'USERS.GRANT_USER_ROLE_IN_CURRENT_DOMAIN_BUTTON' | translate}}
               </a>
             </span>

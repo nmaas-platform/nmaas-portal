@@ -12,7 +12,7 @@ import {TranslateService} from '@ngx-translate/core';
 })
 export class TranslateStateModule {
 
-    constructor(private translate: TranslateService) {
+    constructor(private readonly translate: TranslateService) {
     }
 
     public translateState(appState): string {

@@ -8,7 +8,7 @@ import {AuthService} from '../../../auth/auth.service';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {JwtModule} from '@auth0/angular-jwt';
 import {NgxPaginationModule} from 'ngx-pagination';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter} from '@angular/router';
 import {of} from 'rxjs';
 import createSpyObj = jasmine.createSpyObj;
 import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA } from '@angular/core';
@@ -51,11 +51,11 @@ describe('UserslistComponent', () => {
                 }),
                 FormsModule,
                 NgxPaginationModule,
-                RouterTestingModule,
                 FormsModule,
                 ReactiveFormsModule
             ],
             providers: [
+                provideRouter([]),
                 {provide: DomainService, useValue: domainServiceSpy},
                 {provide: AuthService, useValue: authServiceSpy},
                 {

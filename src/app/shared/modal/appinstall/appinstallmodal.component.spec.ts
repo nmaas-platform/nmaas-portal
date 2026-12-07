@@ -1,7 +1,6 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {AppInstallModalComponent} from './appinstallmodal.component';
-import {RouterTestingModule} from '@angular/router/testing';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {AppInstanceService, ConfigurationService, DomainService} from '../../../service';
 import {UserDataService} from '../../../service/userdata.service';
@@ -64,7 +63,6 @@ describe('AppInstallmodalComponent', () => {
         TestBed.configureTestingModule({
             declarations: [AppInstallModalComponent],
             imports: [
-                RouterTestingModule,
                 SharedModule,
                 TranslateModule.forRoot({
                     loader: {

@@ -32,14 +32,14 @@ export class LoginComponent implements OnInit {
     ssoLoading = false;
     ssoError = '';
 
-    constructor(private router: Router,
-                private auth: AuthService,
-                private configService: ConfigurationService,
-                private fb: UntypedFormBuilder,
-                private userService: UserService,
-                private translate: TranslateService,
-                private appConfig: AppConfigService,
-                private themeModeService: ThemeModeService) {
+    constructor(private readonly router: Router,
+                private readonly auth: AuthService,
+                private readonly configService: ConfigurationService,
+                private readonly fb: UntypedFormBuilder,
+                private readonly userService: UserService,
+                private readonly translate: TranslateService,
+                private readonly appConfig: AppConfigService,
+                private readonly themeModeService: ThemeModeService) {
         this.resetPasswordForm = fb.group({
             email: ['', [Validators.required, Validators.email]]
         });
@@ -54,36 +54,36 @@ export class LoginComponent implements OnInit {
     public login(): void {
         this.loading = true;
         this.error = '';
-        this.auth.login(this.model.username, this.model.password).subscribe(
-            () => {
+        this.auth.login(this.model.username, this.model.password).subscribe({
+            next: () => {
                 this.loading = false;
-                this.translate.setDefaultLang(this.auth.getSelectedLanguage());
+                this.translate.setFallbackLang(this.auth.getSelectedLanguage());
                 this.translate.use(this.auth.getSelectedLanguage());
                 this.themeModeService.handleDefaultThemeMode()
                 this.router.navigate(['/']);
-            }, err => {
+            }, error: err => {
                 this.error = this.translate.instant(this.getMessage(err));
                 this.loading = false;
             }
-        );
+        });
     }
 
     // only for use in linking accounts
     public triggerOIDC() {
         if (!this.configuration.maintenance) {
-            window.location.href = this.appConfig.getOidcUrl();
+            globalThis.location.href = this.appConfig.getOidcUrl();
         }
     }
 
     public sendResetNotification() {
         if (this.resetPasswordForm.valid) {
-            this.userService.resetPasswordNotification(this.resetPasswordForm.controls['email'].value).subscribe(
-                () => {
+            this.userService.resetPasswordNotification(this.resetPasswordForm.controls['email'].value).subscribe({
+                next: () => {
                     this.modal.show();
-                }, () => {
+                }, error: () => {
                     this.modal.show();
                 }
-            );
+            });
         }
     }
 

@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
-import {RouterTestingModule} from '@angular/router/testing';
 import {RateComponent} from './rate.component';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {AppsService} from '../../service';
@@ -28,7 +27,6 @@ describe('RateComponent', () => {
                 RateComponent,
             ],
             imports: [
-                RouterTestingModule,
                 TranslateModule.forRoot({
                     loader: {
                         provide: TranslateLoader,

@@ -1,7 +1,6 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {SshKeysComponent} from './ssh-keys.component';
-import {RouterTestingModule} from '@angular/router/testing';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {SSHKeyService} from '../../../service/sshkey.service';
 import createSpyObj = jasmine.createSpyObj;
@@ -31,7 +30,6 @@ describe('SshKeysComponent', () => {
         TestBed.configureTestingModule({
             declarations: [SshKeysComponent],
             imports: [
-                RouterTestingModule,
                 TranslateModule.forRoot({
                     loader: {
                         provide: TranslateLoader,

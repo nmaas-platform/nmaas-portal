@@ -46,12 +46,10 @@ export class ModalComponent implements OnInit {
 
     public show(): void {
         this.visible = true;
-        // setTimeout(() => this.visibleAnimate = true);
     }
 
     public hide(): void {
         this.visible = false;
-        // setTimeout(() => this.visible = false, 300);
     }
 
     public resetModalStyle(): void {

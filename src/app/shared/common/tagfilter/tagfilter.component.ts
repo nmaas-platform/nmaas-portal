@@ -20,7 +20,7 @@ export class TagFilterComponent implements OnInit {
 
     public tagsValue: string[];
 
-    constructor(private tagService: TagService) {
+    constructor(private readonly tagService: TagService) {
     }
 
     ngOnInit() {

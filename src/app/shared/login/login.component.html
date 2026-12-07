@@ -1,4 +1,4 @@
-<form role="form" (ngSubmit)="loginForm.form.valid && login()" #loginForm="ngForm" novalidate>
+<form (ngSubmit)="loginForm.form.valid && login()" #loginForm="ngForm" novalidate>
     <fieldset>
         <legend>Login</legend>
         <div class="form-group form-group-sm"  [ngClass]="{ 'has-error': loginForm.submitted && !username.valid }">
@@ -65,7 +65,7 @@
     </div>
 }
 
-<nmaas-modal styleModal="info" (click)="modal.hide()">
+<nmaas-modal styleModal="info" (click)="modal.hide()" (keydown)="modal.hide()">
     <div class="nmaas-modal-header">{{ 'RESET_PASSWORD.MODAL.HEADER' | translate }}</div>
     <div class="nmaas-modal-body">
         {{ 'RESET_PASSWORD.MODAL.BODY' | translate }}

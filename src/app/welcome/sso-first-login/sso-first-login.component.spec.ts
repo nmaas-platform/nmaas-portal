@@ -1,6 +1,6 @@
 import { TestBed, ComponentFixture } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
+import { provideRouter } from '@angular/router';
 import { BehaviorSubject, of, throwError } from 'rxjs';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
@@ -25,10 +25,10 @@ describe('SsoFirstLoginComponent', () => {
 
         await TestBed.configureTestingModule({
             imports: [
-                RouterTestingModule,
                 TranslateModule.forRoot(),
             ],
             providers: [
+                provideRouter([]),
                 {
                     provide: ActivatedRoute,
                     useValue: { queryParams: queryParams$.asObservable() },

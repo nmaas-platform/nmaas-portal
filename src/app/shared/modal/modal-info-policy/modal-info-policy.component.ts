@@ -16,7 +16,7 @@ export class ModalInfoPolicyComponent implements OnInit {
 
     public content: Content;
 
-    constructor(private contentDisplayService: ContentDisplayService) {
+    constructor(private readonly contentDisplayService: ContentDisplayService) {
     }
 
     ngOnInit() {

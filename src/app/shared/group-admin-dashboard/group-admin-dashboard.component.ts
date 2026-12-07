@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {TranslateService} from '@ngx-translate/core';
 import {AppImagesService, DomainService} from '../../service';
 import {DashboardService} from '../../service/dashboard.service';

@@ -14,7 +14,7 @@ export class PageNotFoundComponent implements OnInit, OnDestroy{
   private previousUrl: string;
   private subscription: Subscription;
 
-  constructor(private router: Router) { }
+  constructor(private readonly router: Router) { }
 
   ngOnInit() {
     // Current implementation should always redirect to main page (appmarket) because angular `looses context` after url is entered manually

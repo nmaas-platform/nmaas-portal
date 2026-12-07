@@ -96,11 +96,11 @@
                         <ng-template let-item pTemplate="item">
                             <img class="carousel-img"
                                  [src]="item.objectURL || 'assets/images/app-screenshot-example.png'"
-                                 alt="Screenshot" (click)="selectedImage = item" (keydown)="selectedImage = item">
+                                 alt="Screenshot" role="button" tabindex="0" (click)="selectedImage = item" (keydown)="selectedImage = item">
                         </ng-template>
                     </p-carousel>
                     @if (selectedImage) {
-                        <div class="overlay" (click)="selectedImage = null">
+                        <div class="overlay" (click)="selectedImage = null" (keydown)="selectedImage = null">
                             <img [src]="selectedImage.objectURL || 'assets/images/app-screenshot-example.png'"
                                  alt="Screenshot" class="fullscreen-img">
                         </div>

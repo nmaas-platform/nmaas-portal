@@ -29,18 +29,18 @@ export class DomainFilterComponent implements OnInit {
 
     public searchTerm = '';
 
-    private filteredDomainsSub = new BehaviorSubject<any[]>([]);
+    private readonly filteredDomainsSub = new BehaviorSubject<any[]>([]);
 
     private domainsLocal: Domain[] = [];
 
     selectedDomain: any;
 
-    public filteredDomains = this.filteredDomainsSub.asObservable();
+    public readonly filteredDomains = this.filteredDomainsSub.asObservable();
 
-    constructor(private authService: AuthService,
-                private domainService: DomainService,
-                private userData: UserDataService,
-                private profileService: ProfileService) {
+    constructor(private readonly authService: AuthService,
+                private readonly domainService: DomainService,
+                private readonly userData: UserDataService,
+                private readonly profileService: ProfileService) {
     }
 
     ngOnInit() {
@@ -55,8 +55,8 @@ export class DomainFilterComponent implements OnInit {
         this.profileService.getOne().subscribe(
             profile => {
                 this.profile = profile;
-                const domainIds = [...new Set((this.profile.roles ?? []).map(r => r.domainId))];
-                const roles = [...new Set((this.profile.roles ?? []).map(r => r.role))];
+                const domainIds = new Set((this.profile.roles ?? []).map(r => r.domainId));
+                const roles = new Set((this.profile.roles ?? []).map(r => r.role));
 
                 this.updateDomains();
                 this.domains.subscribe(domain => {
@@ -64,8 +64,8 @@ export class DomainFilterComponent implements OnInit {
                     let savedDomain: Domain
                     if (Number.isFinite(sessionSelectedDomainId)
                         && (
-                            domainIds.includes(sessionSelectedDomainId))
-                        || roles.includes(Role.ROLE_SYSTEM_ADMIN)
+                            domainIds.has(sessionSelectedDomainId))
+                        || roles.has(Role.ROLE_SYSTEM_ADMIN)
                     ) {
                         savedDomain = domain.find(d => d.id === sessionSelectedDomainId);
                     } else {
@@ -100,9 +100,7 @@ export class DomainFilterComponent implements OnInit {
         } else {
             this.domains = this.domainService.getMyDomains();
             const globalDomainId = this.domainService.getGlobalDomainId();
-            if (this.domains === undefined) {
-                this.domains = of([]);
-            }
+            this.domains ??= of([]);
             if (this.authService.hasDomainRole(globalDomainId, 'ROLE_GUEST')) {
                 this.filterOutGlobalDomain();
                 this.filterOutNotActiveDomains();

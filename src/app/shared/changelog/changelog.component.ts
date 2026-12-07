@@ -13,7 +13,7 @@ export class ChangelogComponent implements OnInit {
 
     changelog: any;
 
-    constructor(private router: Router, private changelogService: ChangelogService) {
+    constructor(private readonly router: Router, private readonly changelogService: ChangelogService) {
     }
 
     ngOnInit() {

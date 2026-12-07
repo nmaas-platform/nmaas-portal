@@ -45,7 +45,6 @@ export class UserPrivilegesComponent extends BaseComponent implements OnInit {
 
         this.roles = this.getAllowedRoles();
         userData.selectedDomainId.subscribe(value => {
-            // this.domainId = value;
             this.domainId = this.domainService.getGlobalDomainId();
             if(this.authService.hasRole(Role[Role.ROLE_SYSTEM_ADMIN])) {
             this.newPrivilegeForm.get('domainId').setValue(this.domainService.getGlobalDomainId());
@@ -65,13 +64,13 @@ export class UserPrivilegesComponent extends BaseComponent implements OnInit {
             // admin (global) role set
             roles = [Role.ROLE_OPERATOR, Role.ROLE_TOOL_MANAGER, Role.ROLE_SYSTEM_ADMIN, Role.ROLE_GROUP_MANAGER];
             roles = this.filterRoles(roles, this.newPrivilegeForm.get('domainId').value);
-        } else if (this.newPrivilegeForm.get('domainId').value != null) {
+        } else if (this.newPrivilegeForm.get('domainId').value == null) {
+            // no roles
+            roles = [];
+        } else {
             // default (domain) role set
             roles = [Role.ROLE_GUEST, Role.ROLE_USER, Role.ROLE_DOMAIN_ADMIN];
             roles = this.filterRoles(roles, this.newPrivilegeForm.get('domainId').value);
-        } else {
-            // no roles
-            roles = [];
         }
         const selectedRole = this.newPrivilegeForm.get('role').value;
         // selects default role if current role is null

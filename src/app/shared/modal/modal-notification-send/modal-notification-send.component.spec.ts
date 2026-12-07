@@ -1,8 +1,6 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { ModalNotificationSendComponent } from './modal-notification-send.component';
-import {FormsModule, ReactiveFormsModule} from '@angular/forms';
-import {ModalComponent} from '../modal.component';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA } from '@angular/core';

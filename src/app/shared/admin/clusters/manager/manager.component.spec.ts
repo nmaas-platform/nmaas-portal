@@ -5,8 +5,6 @@ import { ClusterManagerService } from '../../../../service/cluster-manager.servi
 import { BehaviorSubject, of } from 'rxjs';
 import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA } from '@angular/core';
 import {   TranslateLoader, TranslateModule } from '@ngx-translate/core';
-import { ClusterManager } from '../../../../model/cluster-manager';
-import { ModalComponent } from '../../../modal';
 import { UserDataService } from '../../../../service/userdata.service';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
@@ -19,11 +17,7 @@ class TranslateFakeLoader implements TranslateLoader {
 describe('ClusterManagerComponent', () => {
   let component: ClusterManagerComponent;
   let fixture: ComponentFixture<ClusterManagerComponent>;
-  let clusterService: jasmine.SpyObj<ClusterManagerService>;
   let mockClusters: any[];
-  let mockModal: jasmine.SpyObj<ModalComponent>;
-    let userDataService: jasmine.SpyObj<UserDataService>;
-  
 
 
   beforeEach(async () => {
@@ -119,19 +113,12 @@ describe('ClusterManagerComponent', () => {
     fixture = TestBed.createComponent(ClusterManagerComponent);
     component = fixture.componentInstance;
     component.modal = mockModalSpy;
-    clusterService = TestBed.inject(ClusterManagerService) as jasmine.SpyObj<ClusterManagerService>;
     fixture.detectChanges();
   });
 
   it('should create the component', () => {
     expect(component).toBeTruthy();
   });
-
-  // it('should call getAllClusters on initialization', () => {
-  //   component.getAllClusters();
-  //   expect(clusterService.getAllClusters).toHaveBeenCalled();
-  //   expect(component.clusters).toEqual(mockClusters);
-  // });
 
   it('should call saveFile and store the uploaded file', () => {
     const mockFile = new File(['test content'], 'test.yaml', { type: 'application/x-yaml' });

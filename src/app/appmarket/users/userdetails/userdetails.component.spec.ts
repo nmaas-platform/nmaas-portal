@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {UserDetailsComponent} from './userdetails.component';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter} from '@angular/router';
 import {UserService} from '../../../service';
 import {AuthService} from '../../../auth/auth.service';
 import createSpyObj = jasmine.createSpyObj;
@@ -44,7 +44,6 @@ describe('UserDetailsComponent', () => {
                 MockNmaasUserPrivilegesComponent
             ],
             imports: [
-                RouterTestingModule,
                 TranslateModule.forRoot({
                     loader: {
                         provide: TranslateLoader,
@@ -53,6 +52,7 @@ describe('UserDetailsComponent', () => {
                 }),
             ],
             providers: [
+                provideRouter([]),
                 {provide: UserService, useValue: {}},
                 {provide: AuthService, useValue: authServiceSpy},
             ],

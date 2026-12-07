@@ -12,7 +12,7 @@ import {AppsService} from '../../service';
 export class RatingExtendedComponent implements OnInit, OnChanges {
 
   @Input()
-  private pathUrl: string;
+  private readonly pathUrl: string;
 
   @Input()
   editable = false;
@@ -26,7 +26,7 @@ export class RatingExtendedComponent implements OnInit, OnChanges {
   rate: Rate;
 
   @Output()
-  onChange = new EventEmitter<boolean>()
+  change = new EventEmitter<boolean>()
 
   public fiveStarPerc = 0;
   public fiveStarCount = 0;
@@ -43,7 +43,7 @@ export class RatingExtendedComponent implements OnInit, OnChanges {
   public oneStarPerc = 0;
   public oneStarCount = 0;
 
-  constructor(private appsService: AppsService) { }
+  constructor(private readonly appsService: AppsService) { }
 
   ngOnInit() {
     this.refresh();
@@ -94,7 +94,7 @@ export class RatingExtendedComponent implements OnInit, OnChanges {
       if (this.editable) {
         this.appsService.setMyAppRateByUrl(this.pathUrl + '/' + rate).subscribe(apiResponse => {
           this.refresh();
-          this.onChange.emit(true);
+          this.change.emit(true);
         });
       }
     }

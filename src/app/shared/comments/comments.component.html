@@ -1,7 +1,7 @@
 <div class="row">
   <h4>{{'COMMENTS.ADD_COMMENT' | translate}}:</h4>
   <div>
-    <form role="form" (ngSubmit)="this.addComment()">
+    <form (ngSubmit)="this.addComment()">
       <div class="form-group">
         <label class="sr-only" for="comment">{{'COMMENTS.ADD_COMMENT' | translate}}:</label>
         <textarea #textAreaNewComment name="comment" id="comment" placeholder="{{'COMMENTS.PLACEHOLDER' | translate}}"

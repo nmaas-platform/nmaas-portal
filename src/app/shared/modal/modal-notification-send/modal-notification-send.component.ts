@@ -22,8 +22,8 @@ export class ModalNotificationSendComponent implements OnInit {
 
   public form: UntypedFormGroup = this.f;
 
-  constructor(private notificationService: NotificationService,
-              private toast: ToastContainerComponent) { }
+  constructor(private readonly notificationService: NotificationService,
+              private readonly toast: ToastContainerComponent) { }
 
   ngOnInit() {
     if (this.modal !== undefined) {
@@ -37,14 +37,14 @@ export class ModalNotificationSendComponent implements OnInit {
     this.notificationService.sendMailAdmin({
       mailType: "BROADCAST",
       otherAttributes: this.form.value
-    }).subscribe(
-        done => {
+    }).subscribe({
+        next: done => {
           console.debug("Notification sent successfully");
           this.toast.show('TOAST.SUCCESS.NOTIFICATION', ToastMode.SUCCESS, 'TOAST.SUCCESS_HEADER' )
-        }, error => {
+        }, error: error => {
           this.toast.show('TOAST.ERROR.NOTIFICATION', ToastMode.DANGER, 'TOAST.ERROR_HEADER' )
           console.debug(error)
-        });
+        }});
     this.form.reset(this.f);
   }
 

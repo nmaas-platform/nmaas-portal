@@ -3,7 +3,7 @@ import {ComponentFixture, TestBed, waitForAsync} from '@angular/core/testing';
 import {NavbarComponent} from './navbar.component';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {of} from 'rxjs';
-import {RouterTestingModule} from '@angular/router/testing';
+import {RouterLink, provideRouter} from '@angular/router';
 import {AuthService} from '../../auth/auth.service';
 import {DomainService} from '../../service';
 import {Component, Directive, Input} from '@angular/core';
@@ -48,9 +48,6 @@ describe('NavbarComponent_Shared', () => {
     let component: NavbarComponent;
     let fixture: ComponentFixture<NavbarComponent>;
 
-    let languageService: InternationalizationService;
-    let domainService: DomainService;
-    let authService: AuthService;
     let userDataService: UserDataService;
 
     beforeEach(waitForAsync(() => {
@@ -81,12 +78,13 @@ describe('NavbarComponent_Shared', () => {
                 useClass: TranslateFakeLoader
             }
         }),
-        RouterTestingModule],
+        RouterLink],
     providers: [
         { provide: DomainService, useValue: mockDomainService },
         { provide: InternationalizationService, useValue: mockLanguageService },
         { provide: AuthService, useValue: mockAuthService },
         { provide: UserDataService, useValue: userDataService },
+        provideRouter([]),
         DatePipe,
         provideHttpClient(withInterceptorsFromDi()),
         provideHttpClientTesting()
@@ -99,10 +97,6 @@ describe('NavbarComponent_Shared', () => {
     beforeEach(() => {
         fixture = TestBed.createComponent(NavbarComponent);
         component = fixture.componentInstance;
-        languageService = fixture.debugElement.injector.get(InternationalizationService);
-        domainService = fixture.debugElement.injector.get(DomainService);
-        authService = fixture.debugElement.injector.get(AuthService);
-        userDataService = fixture.debugElement.injector.get(UserDataService);
         // future use
         // spyOn(languageService, 'getEnabledLanguages').and.returnValue(of(['en', 'fr', 'pl']));
         // spyOn(languageService, 'shouldUpdate').and.returnValue(false);

@@ -6,7 +6,6 @@ import {DomainService, UserService} from '../../../service';
 import {AuthService} from '../../../auth/auth.service';
 import {UserDataService} from '../../../service/userdata.service';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
-import {RouterTestingModule} from '@angular/router/testing';
 import {of} from 'rxjs';
 import createSpyObj = jasmine.createSpyObj;
 
@@ -34,7 +33,6 @@ describe('UserPrivilegesComponent', () => {
             imports: [
                 FormsModule,
                 ReactiveFormsModule,
-                RouterTestingModule,
                 TranslateModule.forRoot({
                     loader: {
                         provide: TranslateLoader,

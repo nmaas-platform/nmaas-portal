@@ -4,22 +4,22 @@
 
 .info-modal{
       background: rgba(66,139,202,10);
-      color: white;
+      color: #ffffff;
 }
 
 .error-modal{
       background: rgb(217, 33, 10);
-      color: white;
+      color: #ffffff;
 }
 
 .success-modal{
       background: rgba(92,184,92, 10);
-      color: white;
+      color: #ffffff;
 }
 
 .alert-modal{
     background: rgba(255,204,0,30);
-    color: white;
+    color: #ffffff;
 }
 .modal-header{
     border: none;

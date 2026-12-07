@@ -106,7 +106,7 @@ export class AppElementComponent implements OnInit, OnChanges {
     }
 
     public getDescription(): AppDescription {
-        return this.app.descriptions.find(val => val.language === this.translate.currentLang);
+        return this.app.descriptions.find(val => val.language === this.translate.getCurrentLang());
     }
 
     public isApplicationEnabledInDomain(): boolean {
@@ -119,7 +119,7 @@ export class AppElementComponent implements OnInit, OnChanges {
 
     public getBundleAppDescription(app: ApplicationBase): AppDescription {
         return app.descriptions?.find(
-            val => val.language === this.translate.currentLang
+            val => val.language === this.translate.getCurrentLang()
         ) || app.descriptions?.find(
             val => val.language === 'en'
         );
@@ -133,8 +133,8 @@ export class AppElementComponent implements OnInit, OnChanges {
         const bundle = this.bundles.find(b => b.id === bundleId);
 
         if (bundle) {
-            if (bundle.descriptions.some(d => d.language === this.translate.currentLang)) {
-                return bundle.descriptions.find(d => d.language === this.translate.currentLang);
+            if (bundle.descriptions.some(d => d.language === this.translate.getCurrentLang())) {
+                return bundle.descriptions.find(d => d.language === this.translate.getCurrentLang());
             } else {
                 return bundle.descriptions.find(d => d.language === 'en');
             }

@@ -13,14 +13,8 @@
     <div class="panel-body">
         @if (user) {
             <form (submit)="submit()" class="form-horizontal" #userDetailsForm="ngForm">
-                <!--			<div class="flex justify-content-end mb-4">-->
-                <!--				<button *ngIf="!isInMode(ComponentMode.VIEW)" type="button"-->
-                <!--						class="btn btn-text" (click)="onModeChange()">{{'USER_DETAILS.VIEW_BUTTON' | translate}}</button>-->
-                <!--				<button *ngIf="!isInMode(ComponentMode.VIEW)" type="submit" [disabled]="userDetailsForm.invalid"-->
-                <!--						class="btn btn-primary">{{'USER_DETAILS.SUBMIT_BUTTON' | translate}}</button>-->
-                <!--			</div>-->
                 <div class=" col-12 grid">
-                    <label class="col-2 control-label">{{ 'USER_DETAILS.USERNAME' | translate }}</label>
+                    <p class="col-2 control-label">{{ 'USER_DETAILS.USERNAME' | translate }}</p>
                     <div class="col-10">
                         <p class="form-control-static" style="padding-left:12px">{{ user.username }}</p>
                     </div>
@@ -53,7 +47,7 @@
                 </div>
                 @if (user?.id && authService.hasRole('ROLE_SYSTEM_ADMIN')) {
                     <div class=" col-12 grid">
-                        <label class="col-2 control-label">{{ 'USER_DETAILS.ID' | translate }}</label>
+                        <p class="col-2 control-label">{{ 'USER_DETAILS.ID' | translate }}</p>
                         <div class="col-10">
                             <p style="padding-left:12px" class="form-control-static">{{ user?.id }}</p>
                         </div>
@@ -61,7 +55,7 @@
                 }
                 @if (!user.externalUser) {
                     <div class=" col-12 grid">
-                        <label class="col-2 control-label">Password</label>
+                        <p class="col-2 control-label">Password</p>
                         <div class="col-10">
                             @if (canChangePassword() && !user.externalUser) {
                                 <button (click)="passwordModal.show()" class="btn btn-text"

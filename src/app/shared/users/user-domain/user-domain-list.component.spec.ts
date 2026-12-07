@@ -25,11 +25,8 @@ describe('UserDomainListComponent', () => {
   let component: UserDomainListComponent;
   let fixture: ComponentFixture<UserDomainListComponent>;
   let userService: jasmine.SpyObj<UserService>;
-  let domainService: jasmine.SpyObj<DomainService>;
-  let userDataService: jasmine.SpyObj<UserDataService>;
   let authService: jasmine.SpyObj<AuthService>;
   let mockRouter: jasmine.SpyObj<Router>;
-  let cdr: jasmine.SpyObj<ChangeDetectorRef>;
 
   beforeEach(waitForAsync(() => {
     const userServiceSpy = jasmine.createSpyObj('UserService', [
@@ -89,11 +86,8 @@ describe('UserDomainListComponent', () => {
 }).compileComponents();
 
     userService = TestBed.inject(UserService) as jasmine.SpyObj<UserService>;
-    domainService = TestBed.inject(DomainService) as jasmine.SpyObj<DomainService>;
-    userDataService = TestBed.inject(UserDataService) as jasmine.SpyObj<UserDataService>;
     authService = TestBed.inject(AuthService) as jasmine.SpyObj<AuthService>;
     mockRouter = TestBed.inject(Router) as jasmine.SpyObj<Router>;
-    cdr = TestBed.inject(ChangeDetectorRef) as jasmine.SpyObj<ChangeDetectorRef>;
   }));
 
   beforeEach(() => {

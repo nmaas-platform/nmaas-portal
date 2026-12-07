@@ -40,7 +40,7 @@ export class PreferencesComponent extends BaseComponent implements OnInit {
   public errorMessageChange: EventEmitter<any> = new EventEmitter();
 
   @Output()
-  public onSave: EventEmitter<User> = new EventEmitter<User>();
+  public save: EventEmitter<User> = new EventEmitter<User>();
 
   @Output()
   public refresh: EventEmitter<any> = new EventEmitter();
@@ -69,9 +69,9 @@ export class PreferencesComponent extends BaseComponent implements OnInit {
 
   constructor( public domainService: DomainService,
                public userService: UserService,
-               private translate: TranslateService,
-               private languageService: InternationalizationService,
-               private authService: AuthService) {
+               private readonly translate: TranslateService,
+               private readonly languageService: InternationalizationService,
+               private readonly authService: AuthService) {
     super();
   }
 
@@ -101,7 +101,7 @@ export class PreferencesComponent extends BaseComponent implements OnInit {
   }
 
   public submit() {
-    this.onSave.emit(this.user);
+    this.save.emit(this.user);
   }
 
   public onModeChange(): void {

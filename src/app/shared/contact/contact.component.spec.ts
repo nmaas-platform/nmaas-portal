@@ -16,7 +16,6 @@ import createSpyObj = jasmine.createSpyObj;
 import {InternationalizationService} from '../../service/internationalization.service';
 import {ActivatedRoute, convertToParamMap, ParamMap, Params} from '@angular/router';
 import {DialogModule} from '@openng/optimus-ui/dialog';
-import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 
 class TranslateFakeLoader implements TranslateLoader {
     getTranslation(lang: string) {
@@ -31,7 +30,7 @@ class TranslateFakeLoader implements TranslateLoader {
 class ActivatedRouteStub {
     // Use a ReplaySubject to share previous values with subscribers
     // and pump new values into the `paramMap` observable
-    private subject = new ReplaySubject<ParamMap>();
+    private readonly subject = new ReplaySubject<ParamMap>();
     snapshot = {};
     /** The mock paramMap observable */
     readonly paramMap = this.subject.asObservable();
@@ -104,7 +103,6 @@ describe('ContactComponent', () => {
             declarations: [ContactComponent, ModalComponent],
             imports: [
                 DialogModule,
-                BrowserAnimationsModule,
                 FormioModule,
                 FormsModule,
                 ReactiveFormsModule,

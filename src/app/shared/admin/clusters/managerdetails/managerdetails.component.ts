@@ -34,14 +34,14 @@ export class ClusterManagerDetailsComponent extends BaseComponent implements OnI
     certificateConfigOption: Map<string, IngressCertificateConfigOption> = new Map<string, IngressCertificateConfigOption>();
 
 
-  constructor(private clusterService: ClusterManagerService,
-                    public router: Router,
-                    private route: ActivatedRoute,
-                    private datePipe: DatePipe,
-                    private domainService: DomainService,
-                    protected userDataService: UserDataService,
-                    private toast: ToastContainerComponent
-                    
+  constructor(private readonly clusterService: ClusterManagerService,
+                    public readonly router: Router,
+                    private readonly route: ActivatedRoute,
+                    private readonly datePipe: DatePipe,
+                    private readonly domainService: DomainService,
+                    protected readonly userDataService: UserDataService,
+                    private readonly toast: ToastContainerComponent
+
   ) {
     super();
     this.initializeMaps();
@@ -100,7 +100,7 @@ export class ClusterManagerDetailsComponent extends BaseComponent implements OnI
             this.cluster.externalNetworks.splice(
                 this.cluster.externalNetworks.findIndex(
                     function (i) {
-                        return i.id = id;
+                        return i.id === id;
                     }), 1);
     }
     

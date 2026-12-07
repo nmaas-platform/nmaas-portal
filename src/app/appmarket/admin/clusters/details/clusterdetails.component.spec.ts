@@ -3,7 +3,7 @@ import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {ClusterDetailsComponent} from './clusterdetails.component';
 import {ClusterDetailsComponent as ClusterSharedDetailsComponent} from '../../../../shared/admin/clusters/details/clusterdetails.component';
 import {ClusterService} from '../../../../service/cluster.service';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter} from '@angular/router';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {AppConfigService} from '../../../../service';
@@ -25,14 +25,13 @@ describe('Cluster details component', () => {
     declarations: [ClusterDetailsComponent, ClusterSharedDetailsComponent],
     imports: [FormsModule,
         ReactiveFormsModule,
-        RouterTestingModule,
         TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
         })],
-    providers: [ClusterService, AppConfigService, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    providers: [ClusterService, AppConfigService, provideRouter([]), provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
 }).compileComponents();
     }));
 

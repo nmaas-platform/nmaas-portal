@@ -57,14 +57,12 @@ import {SortableHeaderDirective} from '../service/sort-domain.directive';
 import {InputTextModule} from '@openng/optimus-ui/inputtext';
 import {DomainNamespaceAnnotationsComponent} from './domain-namespace-annotations/domain-namespace-annotations.component';
 import {AccessTokensComponent} from './users/access-token/access-tokens.component';
-import {LeftMenuComponent} from './left-menu/left-menu.component';
 import {TableModule} from '@openng/optimus-ui/table';
 import {AdminDashboardComponent} from './admin-dashboard/admin-dashboard.component';
 import {CheckboxModule} from '@openng/optimus-ui/checkbox';
 import {InputGroupModule} from '@openng/optimus-ui/inputgroup';
 import {InputGroupAddonModule} from '@openng/optimus-ui/inputgroupaddon';
 import {ButtonModule} from '@openng/optimus-ui/button';
-import {BrowserModule} from '@angular/platform-browser';
 import {ChartModule} from '@openng/optimus-ui/chart';
 import {RolesExcludedDirective} from '../directive/roles-exluded.directive';
 import {FileUploadModule} from '@openng/optimus-ui/fileupload';
@@ -73,7 +71,6 @@ import {AddClusterComponent} from './admin/clusters/add-cluster/add-cluster.comp
 import {StepsModule} from '@openng/optimus-ui/steps';
 import {TextareaModule} from '@openng/optimus-ui/textarea';
 import {DialogModule} from '@openng/optimus-ui/dialog';
-import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {UserDomainListComponent} from './users/user-domain/user-domain-list.component';
 import {SelectModule} from '@openng/optimus-ui/select';
 import {IconFieldModule} from '@openng/optimus-ui/iconfield';
@@ -121,7 +118,6 @@ import {MarkdownModule} from 'ngx-markdown';
             StepsModule,
             TextareaModule,
             DialogModule,
-            BrowserAnimationsModule,
             SelectModule,
             IconFieldModule,
             InputIconModule,

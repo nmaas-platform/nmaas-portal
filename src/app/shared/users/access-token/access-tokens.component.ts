@@ -27,8 +27,8 @@ export class AccessTokensComponent implements OnInit {
     @ViewChild(ModalComponent, {static: true})
     public readonly modal: ModalComponent;
 
-    constructor(private tokenService: AccessTokenService,
-                private formBuilder: UntypedFormBuilder) {
+    constructor(private readonly tokenService: AccessTokenService,
+                private readonly formBuilder: UntypedFormBuilder) {
     }
 
     ngOnInit() {
@@ -42,24 +42,24 @@ export class AccessTokensComponent implements OnInit {
 
     getData() {
         this.tokensList = [];
-        this.tokens.subscribe(
-            data => this.tokensList.push(...data),
-            error => console.error(error)
-        )
+        this.tokens.subscribe({
+            next: data => this.tokensList.push(...data),
+            error: error => console.error(error)
+        })
     }
 
     invalidate(id: number) {
-        this.tokenService.invalidate(id).subscribe(
-            (_) => this.getData(),
-            error => console.error(error)
-        );
+        this.tokenService.invalidate(id).subscribe({
+            next: (_) => this.getData(),
+            error: error => console.error(error)
+        });
     }
 
     deleteToken(id: number) {
-        this.tokenService.deleteToken(id).subscribe(
-            (_) => this.getData(),
-            error => console.error(error.err)
-        );
+        this.tokenService.deleteToken(id).subscribe({
+            next: (_) => this.getData(),
+            error: error => console.error(error.err)
+        });
     }
 
     public createNewToken() {

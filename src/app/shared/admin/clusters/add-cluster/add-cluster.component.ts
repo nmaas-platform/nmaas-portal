@@ -46,13 +46,13 @@ export class AddClusterComponent implements OnInit {
     public secretNamespace = '';
 
 
-    constructor(public translate: TranslateService,
-                private cluserService: ClusterManagerService,
-                private domainService: DomainService,
-                private datePipe: DatePipe,
-                private router: Router,
-                private authService: AuthService,
-                private toast: ToastContainerComponent
+    constructor(public readonly translate: TranslateService,
+                private readonly cluserService: ClusterManagerService,
+                private readonly domainService: DomainService,
+                private readonly datePipe: DatePipe,
+                private readonly router: Router,
+                private readonly authService: AuthService,
+                private readonly toast: ToastContainerComponent
     ) {
         if (authService.getGlobalRole().includes('ROLE_SYSTEM_ADMIN')) {
             this.domainService.getAllBase().subscribe(result => {
@@ -99,24 +99,30 @@ export class AddClusterComponent implements OnInit {
 
     public uploadKubernetesFile(): void {
         if (this.readFromSecret) {
-            this.cluserService.readClusterFile(this.cluster, undefined, this.secretNamespace, this.secretName).subscribe(result => {
-                console.log(result);
-                this.cluster = result;
-                this.error = null;
-                this.nextStep();
-            }, error => {
-                console.error('Error reading Kubernetes from secret:', error);
-                this.error = error.error.message || 'Error reading Kubernetes from secret';
+            this.cluserService.readClusterFile(this.cluster, undefined, this.secretNamespace, this.secretName).subscribe({
+                next: result => {
+                    console.log(result);
+                    this.cluster = result;
+                    this.error = null;
+                    this.nextStep();
+                },
+                error: error => {
+                    console.error('Error reading Kubernetes from secret:', error);
+                    this.error = error.error.message || 'Error reading Kubernetes from secret';
+                }
             });
         } else {
-            this.cluserService.readClusterFile(this.cluster, new File([this.kubernetesFile], 'kubernetes.yaml')).subscribe(result => {
-                console.log(result);
-                this.cluster = result;
-                this.error = null;
-                this.nextStep();
-            }, error => {
-                console.error('Error reading Kubernetes file:', error);
-                this.error = error.error.message || 'Error reading Kubernetes file';
+            this.cluserService.readClusterFile(this.cluster, new File([this.kubernetesFile], 'kubernetes.yaml')).subscribe({
+                next: result => {
+                    console.log(result);
+                    this.cluster = result;
+                    this.error = null;
+                    this.nextStep();
+                },
+                error: error => {
+                    console.error('Error reading Kubernetes file:', error);
+                    this.error = error.error.message || 'Error reading Kubernetes file';
+                }
             });
         }
 
@@ -198,7 +204,7 @@ export class AddClusterComponent implements OnInit {
         this.cluster.externalNetworks.splice(
             this.cluster.externalNetworks.findIndex(
                 function (i) {
-                    return i.id = id;
+                    return i.id === id;
                 }), 1);
     }
 

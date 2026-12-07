@@ -102,11 +102,8 @@ body{
 	height: 3em;
 	overflow: hidden;
 	text-overflow: ellipsis;
-	/*this ia a dirty hack to force ellipsis*/
-	/*https://css-tricks.com/line-clampin/#article-header-id-0*/
 	display: -webkit-box;
 	-webkit-line-clamp: 2;
-	/* autoprefixer: ignore next */
 	-webkit-box-orient: vertical;
 }
 
@@ -142,8 +139,6 @@ body{
 
 .clickable-tail:hover {
 	box-shadow: 0 2px 5px rgba(0,0,0,0.25);
-	/*transform: scale(1);*/
-	/*-webkit-transform: scale(1);*/
 }
 @media (min-width:1550px){
 	.col-xl-3{

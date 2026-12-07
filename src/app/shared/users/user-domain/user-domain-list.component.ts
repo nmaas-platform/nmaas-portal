@@ -1,21 +1,16 @@
 ﻿import { User, UserListEntry } from '../../../model';
-import { CacheService, CustomerSearchCriteria, DomainService, UserService } from '../../../service';
+import { DomainService, UserService } from '../../../service';
 import { BaseComponent } from '../../common/basecomponent/base.component';
 import {
   ChangeDetectorRef,
   Component,
-  EventEmitter,
-  Input,
-  OnChanges,
   OnDestroy,
   OnInit,
-  Output,
-  SimpleChanges,
   ViewChild
 } from '@angular/core';
-import { debounceTime, distinctUntilChanged, Observable, of, Subject } from 'rxjs';
+import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
 
-import { Role, UserRole } from '../../../model/userrole';
+import { Role } from '../../../model/userrole';
 import { UserDataService } from '../../../service/userdata.service';
 import { AuthService } from '../../../auth/auth.service';
 
@@ -58,17 +53,17 @@ export class UserDomainListComponent extends BaseComponent implements OnInit, On
   public usersToAdd: User[] = [];
 
 
-  private lazyLoadSubject = new Subject<OptimusLazyLoadEvent>();
+  private readonly lazyLoadSubject = new Subject<OptimusLazyLoadEvent>();
   private debounceTimeMs = 300; // Debounce time in milliseconds (e.g., 300ms)
 
 
-  constructor(private userService: UserService,
-    public domainService: DomainService,
-    private userDataService: UserDataService,
-    public authService: AuthService,
-    private router: Router,
-    private translate: TranslateService,
-    private cdr: ChangeDetectorRef) {
+  constructor(private readonly userService: UserService,
+    public readonly domainService: DomainService,
+    private readonly userDataService: UserDataService,
+    public readonly authService: AuthService,
+    private readonly router: Router,
+    private readonly translate: TranslateService,
+    private readonly cdr: ChangeDetectorRef) {
     super();
   }
 
@@ -85,7 +80,6 @@ export class UserDomainListComponent extends BaseComponent implements OnInit, On
       this.loadUsers();
 
     });
-    // this.getAllDomain();
 
     this.lazyLoadSubject.pipe(
       debounceTime(this.debounceTimeMs), // Wait for debounceTimeMs after the last event
@@ -122,7 +116,13 @@ export class UserDomainListComponent extends BaseComponent implements OnInit, On
       this.paginationSettings.pageNumber = (event.rows > 0) ? Math.floor(event.first / event.rows) + 1 : 1;
 
       this.paginationSettings.sortField = event.sortField || 'id';
-      this.paginationSettings.sortOrder = event.sortOrder === 1 ? 'asc' : (event.sortOrder === -1 ? 'desc' : 'asc');
+      if (event.sortOrder === 1) {
+        this.paginationSettings.sortOrder = 'asc';
+      } else if (event.sortOrder === -1) {
+        this.paginationSettings.sortOrder = 'desc';
+      } else {
+        this.paginationSettings.sortOrder = 'asc';
+      }
 
     }
 
@@ -251,7 +251,6 @@ export class UserDomainListComponent extends BaseComponent implements OnInit, On
       Number(this.domainId === this.domainService.getGlobalDomainId())) {
       // admin (global) role set
       roles = [Role.ROLE_OPERATOR, Role.ROLE_TOOL_MANAGER, Role.ROLE_SYSTEM_ADMIN];
-      // roles = this.filterRoles(roles, this.domainId);
     } else if (this.domainId != null) {
       // default (domain) role set
       roles = [Role.ROLE_USER, Role.ROLE_DOMAIN_ADMIN, Role.ROLE_GUEST];
@@ -266,7 +265,6 @@ export class UserDomainListComponent extends BaseComponent implements OnInit, On
     if (event.value !== null) {
       this.userService.addRole(user.id, event.value, domainId).subscribe(() => this.loadUsers())
     } else {
-      const foundUser = this.users.find(user => user.id === event.userId);
       this.onRemoveRole({ id: user.id, role: event.value })
     }
   }

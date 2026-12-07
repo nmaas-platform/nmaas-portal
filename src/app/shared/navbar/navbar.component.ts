@@ -34,14 +34,14 @@ export class NavbarComponent implements OnInit {
     public currentLanguage;
 
 
-    constructor(public router: Router,
-                public authService: AuthService,
-                private translate: TranslateService,
-                private datePipe: DatePipe,
-                private languageService: InternationalizationService,
-                private domainService: DomainService,
-                private userDataService: UserDataService,
-                private serviceAvailability: ServiceUnavailableService) {
+    constructor(public readonly router: Router,
+                public readonly authService: AuthService,
+                private readonly translate: TranslateService,
+                private readonly datePipe: DatePipe,
+                private readonly languageService: InternationalizationService,
+                private readonly domainService: DomainService,
+                private readonly userDataService: UserDataService,
+                private readonly serviceAvailability: ServiceUnavailableService) {
     }
 
     useLanguage(language: string) {
@@ -50,7 +50,7 @@ export class NavbarComponent implements OnInit {
     }
 
     getCurrent() {
-        return this.translate.currentLang;
+        return this.translate.getCurrentLang();
     }
 
     getPathToCurrent() {
@@ -81,10 +81,10 @@ export class NavbarComponent implements OnInit {
         this.intervalId = setInterval(() => {
             if (this.authService.isLogged()) {
                 const expiredTimeText: string = localStorage.getItem('_expiredTime')
-                if (parseInt(expiredTimeText, 10) > Date.now()) {
-                    this.time = this.datePipe.transform(new Date(parseInt(expiredTimeText, 10) - Date.now()), 'mm:ss')
+                if (Number.parseInt(expiredTimeText, 10) > Date.now()) {
+                    this.time = this.datePipe.transform(new Date(Number.parseInt(expiredTimeText, 10) - Date.now()), 'mm:ss')
                 }
-                this.showClock = parseInt(expiredTimeText, 10) - Date.now() < 180000 && parseInt(expiredTimeText, 10) - Date.now() >= 0;
+                this.showClock = Number.parseInt(expiredTimeText, 10) - Date.now() < 180000 && Number.parseInt(expiredTimeText, 10) - Date.now() >= 0;
                 if (this.showClock) {
                     console.log('Autologout in ', this.time);
                 }
@@ -101,10 +101,8 @@ export class NavbarComponent implements OnInit {
 
     public checkUserRole(): boolean {
         if (this.authService.isLogged()) {
-            return this.authService.getDomains().filter(value => value !== this.domainService.getGlobalDomainId()).length > 0
-            || this.authService.getRoles().filter(value => value !== 'ROLE_INCOMPLETE')
-                .filter(value => value !== 'ROLE_GUEST')
-                .length > 0;
+            return this.authService.getDomains().some(value => value !== this.domainService.getGlobalDomainId())
+            || this.authService.getRoles().some(value => value !== 'ROLE_INCOMPLETE' && value !== 'ROLE_GUEST');
         }
     }
 
@@ -114,8 +112,7 @@ export class NavbarComponent implements OnInit {
 
     public isOnlyGuestInGlobalDomain(): boolean {
         const globalDomainRoles = this.authService.getGlobalRole()
-        return globalDomainRoles  // does have any role in global domain (not undefined)
-            && globalDomainRoles.length === 1  // only one role in global domain
+        return globalDomainRoles?.length === 1  // only one role in global domain
             && globalDomainRoles[0] === 'ROLE_GUEST'  // this single role is ROLE_GUEST
             && this.authService.getDomains().length === 1 // no roles in other domains
     }
@@ -126,7 +123,7 @@ export class NavbarComponent implements OnInit {
         this.userDataService.selectedDomainId.subscribe(id => currentDomainId = id)
         const isGlobal = currentDomainId === globalDomainId
         const isSystemAdmin = this.authService.hasDomainRole(globalDomainId, 'ROLE_SYSTEM_ADMIN')
-        return !isGlobal ? true : isSystemAdmin
+        return isGlobal ? isSystemAdmin : true
     }
 
     updateDarkMode() {

@@ -1,29 +1,20 @@
-﻿import { Domain } from '../../../model/domain';
-import { User, UserListEntry } from '../../../model';
-import { CacheService, CustomerSearchCriteria, DomainService, UserService } from '../../../service';
+﻿import { User, UserListEntry } from '../../../model';
+import { DomainService, UserService } from '../../../service';
 import { BaseComponent } from '../../common/basecomponent/base.component';
 import {
     ChangeDetectorRef,
     Component,
-    EventEmitter,
-    Input,
-    OnChanges,
     OnDestroy,
     OnInit,
-    Output,
-    SimpleChanges,
     ViewChild
 } from '@angular/core';
-import { debounceTime, distinctUntilChanged, Observable, of, Subject } from 'rxjs';
-
-import { Role, UserRole } from '../../../model/userrole';
+import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
+import { Role } from '../../../model/userrole';
 import { UserDataService } from '../../../service/userdata.service';
 import { AuthService } from '../../../auth/auth.service';
-
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { PaginationSettings, OptimusLazyLoadEvent } from '../../../service/page';
-import {DomainGroup} from '../../../model/domaingroup';
 import {Menu} from '@openng/optimus-ui/menu';
 import {MenuItem} from '@openng/optimus-ui/api';
 import {ComponentMode} from '../../common/componentmode';
@@ -53,17 +44,17 @@ export class UsersListAdminComponent extends BaseComponent implements OnInit, On
     public users: UserListEntry[] = [];
     public loading: boolean = false;
 
-    private lazyLoadSubject = new Subject<OptimusLazyLoadEvent>();
-    private debounceTimeMs = 300; // Debounce time in milliseconds (e.g., 300ms)
+    private readonly lazyLoadSubject = new Subject<OptimusLazyLoadEvent>();
+    private readonly debounceTimeMs = 300; // Debounce time in milliseconds (e.g., 300ms)
 
 
-    constructor(private userService: UserService,
+    constructor(private readonly userService: UserService,
         public domainService: DomainService,
-        private userDataService: UserDataService,
+        private readonly userDataService: UserDataService,
         public authService: AuthService,
-        private router: Router,
-        private translate: TranslateService,
-        private cdr: ChangeDetectorRef) {
+        private readonly router: Router,
+        private readonly translate: TranslateService,
+        private readonly cdr: ChangeDetectorRef) {
         super();
     }
 
@@ -80,7 +71,6 @@ export class UsersListAdminComponent extends BaseComponent implements OnInit, On
             this.loadUsers();
 
         });
-        // this.getAllDomain();
 
         this.lazyLoadSubject.pipe(
             debounceTime(this.debounceTimeMs), // Wait for debounceTimeMs after the last event
@@ -117,7 +107,13 @@ export class UsersListAdminComponent extends BaseComponent implements OnInit, On
             this.paginationSettings.pageNumber = (event.rows > 0) ? Math.floor(event.first / event.rows) + 1 : 1;
 
             this.paginationSettings.sortField = event.sortField || 'id';
-            this.paginationSettings.sortOrder = event.sortOrder === 1 ? 'asc' : (event.sortOrder === -1 ? 'desc' : 'asc');
+            if (event.sortOrder === 1) {
+                this.paginationSettings.sortOrder = 'asc';
+            } else if (event.sortOrder === -1) {
+                this.paginationSettings.sortOrder = 'desc';
+            } else {
+                this.paginationSettings.sortOrder = 'asc';
+            }
 
         }
 
@@ -265,6 +261,13 @@ export class UsersListAdminComponent extends BaseComponent implements OnInit, On
         ];
 
         this.rowMenu.toggle(event);
+    }
+
+    onRowMenuKeydown(event: KeyboardEvent, user: User) {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            this.openRowMenu(event, user);
+        }
     }
 }
 

@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {ProfileComponent} from './profile.component';
 import {Component} from '@angular/core';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter} from '@angular/router';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {UserService} from '../../service';
 import {AuthService} from '../../auth/auth.service';
@@ -64,7 +64,6 @@ describe('ProfileComponent', () => {
                 MockNmaasSshKeysComponent,
             ],
             imports: [
-                RouterTestingModule,
                 TranslateModule.forRoot({
                     loader: {
                         provide: TranslateLoader,
@@ -73,6 +72,7 @@ describe('ProfileComponent', () => {
                 }),
             ],
             providers: [
+                provideRouter([]),
                 {provide: UserService, useValue: {}},
                 {provide: AuthService, useValue: authServiceSpy},
                 {provide: ProfileService, useValue: profileServiceSpy},

@@ -19,8 +19,8 @@ export class FooterComponent implements OnInit {
   public isLoggedIn  = false;
   darkMode;
 
-  constructor(private changelogService: ChangelogService, private router: Router, private authService: AuthService,
-              public appConfigService: AppConfigService, public translate: TranslateService, private appConfig: AppConfigService) {
+  constructor(private readonly changelogService: ChangelogService, private readonly router: Router, private readonly authService: AuthService,
+              public readonly appConfigService: AppConfigService, public readonly translate: TranslateService, private readonly appConfig: AppConfigService) {
   }
 
   ngOnInit() {
