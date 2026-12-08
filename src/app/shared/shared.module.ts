@@ -58,6 +58,7 @@ import {InputTextModule} from 'primeng/inputtext';
 import {DomainNamespaceAnnotationsComponent} from './domain-namespace-annotations/domain-namespace-annotations.component';
 import {AccessTokensComponent} from './users/access-token/access-tokens.component';
 import {AiModelSettingsComponent} from './users/ai-model-settings/ai-model-settings.component';
+import {McpServersComponent} from './users/mcp-servers/mcp-servers.component';
 import {LeftMenuComponent} from './left-menu/left-menu.component';
 import {TableModule} from 'primeng/table';
 import {AdminDashboardComponent} from './admin-dashboard/admin-dashboard.component';
@@ -195,7 +196,8 @@ import {ConfirmationService} from 'primeng/api';
         RegistrationComponent,
         GroupAdminDashboardComponent,
         LoadingComponent,
-        AiModelSettingsComponent
+        AiModelSettingsComponent,
+        McpServersComponent
     ],
     providers: [
         PasswordValidator,
@@ -247,7 +249,8 @@ import {ConfirmationService} from 'primeng/api';
         AccessTokensComponent,
         GroupAdminDashboardComponent,
         LoadingComponent,
-        AiModelSettingsComponent
+        AiModelSettingsComponent,
+        McpServersComponent
     ],
     schemas: [NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA]
 

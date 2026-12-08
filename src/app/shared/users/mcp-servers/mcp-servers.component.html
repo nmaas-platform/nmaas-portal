@@ -1,0 +1,308 @@
+@if (chatEnabled) {
+    <div id="mcp-servers" style="padding-bottom: 15px;" class="background-section">
+        <div style="display: flex; justify-content:space-between">
+            <h4 style="font-size:15px; font-weight: bold">{{ 'CHAT.MCP_SERVERS.TITLE' | translate }}</h4>
+            @if (canManage) {
+                <button type="button" class="btn btn-text" (click)="startCreate()">
+                    <i class="pi pi-plus"></i>
+                    {{ 'CHAT.MCP_SERVERS.ADD' | translate }}
+                </button>
+            }
+        </div>
+        <div class="panel-body">
+            <div class="settings-body">
+                @if (loading) {
+                    <div class="current-model">
+                        <i class="pi pi-spin pi-spinner"></i>
+                        <span>{{ 'CHAT.MCP_SERVERS.LOADING' | translate }}</span>
+                    </div>
+                }
+
+                @if (status) {
+                    @if (!status.featureEnabled) {
+                        <div class="current-model">
+                            <i class="pi pi-exclamation-triangle"></i>
+                            <span>{{ 'CHAT.MCP_SERVERS.FEATURE_DISABLED' | translate }}</span>
+                        </div>
+                    } @else {
+                        <div class="current-model">
+                            <i class="pi pi-info-circle"></i>
+                            <span>{{ 'CHAT.MCP_SERVERS.LIMIT' | translate: {enabled: status.enabledCount, limit: status.serversLimit} }}</span>
+                        </div>
+                    }
+                }
+
+                <table class="table table-hover" aria-describedby="User MCP servers table">
+                    <thead>
+                    <tr>
+                        <th scope="col">{{ 'CHAT.MCP_SERVERS.NAME' | translate }}</th>
+                        <th scope="col">{{ 'CHAT.MCP_SERVERS.URL' | translate }}</th>
+                        <th scope="col">{{ 'CHAT.MCP_SERVERS.ENABLED' | translate }}</th>
+                        <th scope="col" class="col-2">{{ 'CHAT.MCP_SERVERS.ACTIONS' | translate }}</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @for (server of status?.servers ?? []; track server.id) {
+                        @if (editingId === server.id) {
+                            <tr class="edit-row">
+                                <td colspan="4">
+                                    <ng-container *ngTemplateOutlet="editForm"></ng-container>
+                                </td>
+                            </tr>
+                        } @else {
+                            <tr>
+                                <td class="name-cell">
+                                    <span class="server-name">{{ server.name }}</span>
+                                    @if (server.description) {
+                                        <div class="cell-hint">{{ server.description }}</div>
+                                    }
+                                    @if (server.skipTlsVerification) {
+                                        <div class="cell-hint warning">
+                                            <i class="pi pi-exclamation-triangle"></i>
+                                            {{ 'CHAT.MCP_SERVERS.SKIP_TLS' | translate }}
+                                        </div>
+                                    }
+                                </td>
+                                <td class="url-cell">
+                                    <span>{{ server.url }}</span>
+                                    @if (server.tokenMasked) {
+                                        <div class="cell-hint">{{ server.tokenMasked }}</div>
+                                    }
+                                </td>
+                                <td>
+                                    <p-checkbox [binary]="true"
+                                                [ngModel]="server.enabled"
+                                                (ngModelChange)="toggleEnabled(server, $event)"
+                                                [disabled]="!canManage || toggling"
+                                                [inputId]="'mcp-enabled-row-' + server.id">
+                                    </p-checkbox>
+                                </td>
+                                <td class="actions-col">
+                                    @if (canManage) {
+                                        <button type="button" class="btn btn-text"
+                                                [disabled]="testingId === server.id"
+                                                (click)="testSaved(server)">
+                                            @if (testingId === server.id) {
+                                                <i class="pi pi-spin pi-spinner"></i>
+                                            }
+                                            {{ 'CHAT.MCP_SERVERS.TEST' | translate }}
+                                        </button>
+                                        <button type="button" class="btn btn-text" (click)="startEdit(server)">
+                                            {{ 'USER_DETAILS.EDIT_BUTTON' | translate }}
+                                        </button>
+                                        <button type="button" class="btn btn-text danger-text" (click)="confirmDelete(server)">
+                                            {{ 'CHAT.MCP_SERVERS.DELETE' | translate }}
+                                        </button>
+                                    }
+                                </td>
+                            </tr>
+                            @if (rowTestResultId === server.id && rowTestResult) {
+                                <tr class="test-result-row">
+                                    <td colspan="4">
+                                        <div class="test-result"
+                                             [class.success]="rowTestResult.success"
+                                             [class.error]="!rowTestResult.success">
+                                            @if (rowTestResult.success) {
+                                                <i class="pi pi-check-circle"></i>
+                                            } @else {
+                                                <i class="pi pi-times-circle"></i>
+                                            }
+                                            <span>
+                                                {{ rowTestResult.message }}
+                                                @if (rowTestResult.tools.length > 0) {
+                                                    <span class="tools-list">{{ 'CHAT.MCP_SERVERS.TOOLS' | translate }}: {{ rowTestResult.tools.join(', ') }}</span>
+                                                }
+                                            </span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    }
+
+                    @if (isNew) {
+                        <tr class="edit-row">
+                            <td colspan="4">
+                                <ng-container *ngTemplateOutlet="editForm"></ng-container>
+                            </td>
+                        </tr>
+                    }
+
+                    @if (status && status.servers.length === 0 && editingId === null) {
+                        <tr>
+                            <td colspan="4" class="empty-row">{{ 'CHAT.MCP_SERVERS.EMPTY' | translate }}</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+
+                @if (errorMessage && !isNew && editingId === null) {
+                    <div class="test-result error">
+                        <i class="pi pi-times-circle"></i>
+                        <span>{{ errorMessage }}</span>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <ng-template #editForm>
+        <div class="edit-form">
+            <div class="grid col-12">
+                <label class="col-2 control-label" for="mcp-name">
+                    {{ 'CHAT.MCP_SERVERS.NAME' | translate }} <span class="required-mark">*</span>
+                </label>
+                <div class="col-10">
+                    <input pInputText
+                           id="mcp-name"
+                           type="text"
+                           class="form-control"
+                           maxlength="64"
+                           [placeholder]="'CHAT.MCP_SERVERS.NAME_PLACEHOLDER' | translate"
+                           [(ngModel)]="form.name"
+                           (ngModelChange)="clearError()">
+                </div>
+            </div>
+
+            <div class="grid col-12">
+                <label class="col-2 control-label" for="mcp-url">
+                    {{ 'CHAT.MCP_SERVERS.URL' | translate }} <span class="required-mark">*</span>
+                </label>
+                <div class="col-10">
+                    <input pInputText
+                           id="mcp-url"
+                           type="text"
+                           class="form-control"
+                           maxlength="512"
+                           placeholder="https://host:9001/mcp"
+                           [(ngModel)]="form.url"
+                           (ngModelChange)="clearError()">
+                </div>
+            </div>
+            <div class="grid col-12 field-hint">
+                <div class="col-10 col-offset-2">
+                    <small class="hint">{{ 'CHAT.MCP_SERVERS.URL_HINT' | translate }}</small>
+                </div>
+            </div>
+
+            <div class="grid col-12">
+                <label class="col-2 control-label" for="mcp-token">{{ 'CHAT.MCP_SERVERS.TOKEN' | translate }}</label>
+                <div class="col-10">
+                    <input pInputText
+                           id="mcp-token"
+                           type="password"
+                           class="form-control"
+                           autocomplete="new-password"
+                           [placeholder]="editingTokenMasked ?? ('CHAT.MCP_SERVERS.TOKEN_PLACEHOLDER' | translate)"
+                           [(ngModel)]="form.token"
+                           (ngModelChange)="clearError()">
+                </div>
+            </div>
+            @if (editingTokenSet) {
+                <div class="grid col-12 field-hint">
+                    <div class="col-10 col-offset-2">
+                        <small class="hint">{{ 'CHAT.MCP_SERVERS.TOKEN_KEEP_HINT' | translate }}</small>
+                    </div>
+                </div>
+            }
+
+            <div class="grid col-12">
+                <label class="col-2 control-label" for="mcp-description">{{ 'CHAT.MCP_SERVERS.DESCRIPTION_FIELD' | translate }}</label>
+                <div class="col-10">
+                    <input pInputText
+                           id="mcp-description"
+                           type="text"
+                           class="form-control"
+                           maxlength="255"
+                           [placeholder]="'CHAT.MCP_SERVERS.DESCRIPTION_PLACEHOLDER' | translate"
+                           [(ngModel)]="form.description"
+                           (ngModelChange)="clearError()">
+                </div>
+            </div>
+
+            <div class="grid col-12">
+                <div class="col-10 col-offset-2 checkbox-field">
+                    <div class="checkbox-row">
+                        <p-checkbox inputId="mcp-skip-tls"
+                                    [binary]="true"
+                                    [(ngModel)]="form.skipTlsVerification">
+                        </p-checkbox>
+                        <label for="mcp-skip-tls" class="checkbox-label">{{ 'CHAT.MCP_SERVERS.SKIP_TLS' | translate }}</label>
+                    </div>
+                    @if (form.skipTlsVerification) {
+                        <small class="warning">{{ 'CHAT.MCP_SERVERS.SKIP_TLS_WARNING' | translate }}</small>
+                    }
+                </div>
+            </div>
+
+            <div class="grid col-12">
+                <div class="col-10 col-offset-2 checkbox-field">
+                    <div class="checkbox-row">
+                        <p-checkbox inputId="mcp-enabled"
+                                    [binary]="true"
+                                    [(ngModel)]="form.enabled">
+                        </p-checkbox>
+                        <label for="mcp-enabled" class="checkbox-label">{{ 'CHAT.MCP_SERVERS.ENABLED' | translate }}</label>
+                    </div>
+                </div>
+            </div>
+
+            @if (editTestResult) {
+                <div class="test-result" [class.success]="editTestResult.success" [class.error]="!editTestResult.success">
+                    @if (editTestResult.success) {
+                        <i class="pi pi-check-circle"></i>
+                    } @else {
+                        <i class="pi pi-times-circle"></i>
+                    }
+                    <span>
+                        {{ editTestResult.message }}
+                        @if (editTestResult.tools.length > 0) {
+                            <span class="tools-list">{{ 'CHAT.MCP_SERVERS.TOOLS' | translate }}: {{ editTestResult.tools.join(', ') }}</span>
+                        }
+                    </span>
+                </div>
+            }
+
+            @if (errorMessage) {
+                <div class="test-result error">
+                    <i class="pi pi-times-circle"></i>
+                    <span>{{ errorMessage }}</span>
+                </div>
+            }
+
+            <div class="section-footer">
+                <span class="spacer"></span>
+                <button type="button" class="btn btn-secondary"
+                        (click)="cancelEdit()">{{ 'USER_DETAILS.VIEW_BUTTON' | translate }}
+                </button>
+                <button type="button" class="btn btn-secondary"
+                        [disabled]="saving || testing"
+                        (click)="testForm()">
+                    @if (testing) {
+                        <i class="pi pi-spin pi-spinner"></i>
+                    }
+                    {{ 'CHAT.MCP_SERVERS.TEST' | translate }}
+                </button>
+                <button type="button" class="btn btn-primary"
+                        [disabled]="saving || testing"
+                        (click)="saveEdit()">
+                    @if (saving) {
+                        <i class="pi pi-spin pi-spinner"></i>
+                    }
+                    {{ 'USER_DETAILS.SUBMIT_BUTTON' | translate }}
+                </button>
+            </div>
+        </div>
+    </ng-template>
+
+    <nmaas-modal styleModal="warning">
+        <div class="nmaas-modal-header">{{ 'CHAT.MCP_SERVERS.CONFIRM_HEADER' | translate }}</div>
+        <div class="nmaas-modal-body">
+            <p>{{ 'CHAT.MCP_SERVERS.CONFIRM_MESSAGE' | translate: {name: serverToDelete?.name} }}</p>
+        </div>
+        <div class="nmaas-modal-footer">
+            <button role="button" type="button" class="btn btn-primary" (click)="deleteConfirmed()">{{ 'DOMAIN_DETAILS.MODAL.BUTTONS.CONFIRM' | translate }}</button>
+            <button type="button" class="btn btn-secondary" (click)="modal.hide()">{{ 'DOMAIN_DETAILS.MODAL.BUTTONS.CANCEL' | translate }}</button>
+        </div>
+    </nmaas-modal>
+}

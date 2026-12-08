@@ -202,7 +202,7 @@ export class AiModelSettingsComponent extends BaseComponent implements OnInit {
         this.llmConfigService.saveConfig(this.buildInput()).subscribe({
             next: () => {
                 this.saving = false;
-                this.toast.show(this.translate.instant('CHAT.SETTINGS.SAVED'), ToastMode.SUCCESS);
+                this.toast.show('CHAT.SETTINGS.SAVED', ToastMode.SUCCESS, 'TOAST.SUCCESS_HEADER');
                 this.mode = ComponentMode.VIEW;
                 this.loadStatus();
             },
@@ -227,7 +227,7 @@ export class AiModelSettingsComponent extends BaseComponent implements OnInit {
         this.llmConfigService.deleteConfig().subscribe({
             next: () => {
                 this.deleting = false;
-                this.toast.show(this.translate.instant('CHAT.SETTINGS.DELETED'), ToastMode.SUCCESS);
+                this.toast.show('CHAT.SETTINGS.DELETED', ToastMode.SUCCESS, 'TOAST.SUCCESS_HEADER');
                 this.mode = ComponentMode.VIEW;
                 this.loadStatus();
             },

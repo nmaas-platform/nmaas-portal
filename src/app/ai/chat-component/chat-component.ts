@@ -176,6 +176,10 @@ export class ChatComponent implements OnInit {
         if (err.status === 429) {
             return err.error?.message ?? 'You have reached your daily limit for queries to the assistant.';
         }
+        if (err.status === 409) {
+            // too many enabled MCP servers after an administrator lowered the limit
+            return this.translate.instant('CHAT.MCP_SERVERS.LIMIT_EXCEEDED');
+        }
         return 'Error: ' + (err.error?.message ?? err.message);
     }
 }
