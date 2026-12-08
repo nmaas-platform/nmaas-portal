@@ -17,9 +17,9 @@ export class PolicySubpageComponent implements OnInit, AfterViewChecked, AfterCo
   public content: Content;
   darkMode;
 
-  constructor(private contentDisplayService: ContentDisplayService,
-              private translate: TranslateService,
-              private activeRoute: ActivatedRoute) {
+  constructor(private readonly contentDisplayService: ContentDisplayService,
+              private readonly translate: TranslateService,
+              private readonly activeRoute: ActivatedRoute) {
   }
 
   ngOnInit() {
@@ -30,7 +30,7 @@ export class PolicySubpageComponent implements OnInit, AfterViewChecked, AfterCo
       attributeFilter: ['class']
     });
     this.activeRoute.url.subscribe(urlElements => {
-      const contentName = urlElements[urlElements.length - 1].path;
+      const contentName = urlElements.at(-1).path;
       this.onResize();
       this.getContent(contentName);
     });

@@ -13,9 +13,9 @@ import {ConfigurationService} from '../../service';
 })
 export class LogoutComponent implements OnInit {
 
-  constructor(private router: Router,
-              private auth: AuthService,
-              private configService: ConfigurationService) { }
+  constructor(private readonly router: Router,
+              private readonly auth: AuthService,
+              private readonly configService: ConfigurationService) { }
 
   ngOnInit() {
       const redirectedToProvider = this.auth.logout();

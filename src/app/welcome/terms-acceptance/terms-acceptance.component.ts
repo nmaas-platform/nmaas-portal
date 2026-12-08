@@ -37,11 +37,11 @@ export class TermsAcceptanceComponent extends BaseComponent implements OnInit {
     @ViewChild(ModalInfoPolicyComponent, { static: true })
     public readonly modalInfoPolicy: ModalInfoPolicyComponent;
 
-    constructor(private fb: UntypedFormBuilder,
-                private userService: UserService,
-                private auth: AuthService,
-                private router: Router,
-                private translate: TranslateService) {
+    constructor(private readonly fb: UntypedFormBuilder,
+                private readonly userService: UserService,
+                private readonly auth: AuthService,
+                private readonly router: Router,
+                private readonly translate: TranslateService) {
         super();
         this.registrationForm = fb.group(
             {
@@ -63,8 +63,8 @@ export class TermsAcceptanceComponent extends BaseComponent implements OnInit {
             this.success = false;
             this.errorMessage = this.translate.instant('TERMS_OF_USER_MESSAGE.TERMS_OF_USER_MESSAGE')
         } else {
-          this.userService.completeAcceptance(this.auth.getUsername()).subscribe(
-              (result) => {
+          this.userService.completeAcceptance(this.auth.getUsername()).subscribe({
+              next: (result) => {
                   this.success = true;
                   // SSO users are redirected to the provider logout page,
                   // so the modal would never be visible for them
@@ -73,7 +73,7 @@ export class TermsAcceptanceComponent extends BaseComponent implements OnInit {
                       this.modal.show();
                   }
               },
-              (err) => {
+              error: (err) => {
                   this.sending = false;
                   this.submitted = true;
                   this.success = false;
@@ -81,11 +81,11 @@ export class TermsAcceptanceComponent extends BaseComponent implements OnInit {
                       this.translate.instant('GENERIC_MESSAGE.INVALID_INPUT_MESSAGE') :
                       this.translate.instant('GENERIC_MESSAGE.UNAVAILABLE_MESSAGE');
               },
-              () => {
+              complete: () => {
                   this.sending = false;
                   this.submitted = true;
               }
-          );
+          });
         }
     }
 

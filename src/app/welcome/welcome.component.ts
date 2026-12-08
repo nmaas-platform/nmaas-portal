@@ -13,7 +13,7 @@ import { AuthService } from '../auth/auth.service';
 })
 export class WelcomeComponent implements OnInit, AfterViewChecked, AfterContentChecked, OnDestroy {
 
-    private height = 0;
+    private readonly height = 0;
 
     public autoLogout = false;
 
@@ -21,12 +21,12 @@ export class WelcomeComponent implements OnInit, AfterViewChecked, AfterContentC
 
     darkMode;
 
-    constructor(private appConfig: AppConfigService,
+    constructor(private readonly appConfig: AppConfigService,
                 public router: Router,
-                private serviceHealth: ServiceUnavailableService,
+                private readonly serviceHealth: ServiceUnavailableService,
                 private readonly route: ActivatedRoute,
                 private readonly recaptcha: RecaptchaVisibilityService,
-                private authService: AuthService,) {
+                private readonly authService: AuthService,) {
         this.route.queryParams.subscribe(params => {
             console.log(params)
             if (params.logout !== undefined) {
@@ -35,7 +35,11 @@ export class WelcomeComponent implements OnInit, AfterViewChecked, AfterContentC
         })
     }
 
-    async ngOnInit() {
+    ngOnInit(): void {
+        void this.initialize();
+    }
+
+    private async initialize(): Promise<void> {
         this.updateDarkMode()
         const observer = new MutationObserver(() => this.updateDarkMode());
         observer.observe(document.documentElement, {
@@ -51,7 +55,7 @@ export class WelcomeComponent implements OnInit, AfterViewChecked, AfterContentC
         }
 
         if( this.authService.isLogged()) {
-            this.router.navigate(['/']);    
+            this.router.navigate(['/']);
         }
 
         this.landingProfile = this.appConfig.getLandingProfile();
@@ -60,12 +64,10 @@ export class WelcomeComponent implements OnInit, AfterViewChecked, AfterContentC
     }
 
     ngAfterContentChecked() {
-        // this.onResize();
          this.recaptcha.showBadge();
     }
 
     ngAfterViewChecked() {
-        // this.onResize();
          this.recaptcha.showBadge();
     }
 
@@ -81,24 +83,5 @@ export class WelcomeComponent implements OnInit, AfterViewChecked, AfterContentC
         this.autoLogout = false;
         this.router.navigate(['welcome/login']);
     }
-    
-    // As the comment belove said, its very old solution ( working, but may produce problems) If we rebuild the landing page completly, 
-    //I would advice to not use onRize // kbeyrowski  
 
-    // onResize() {
-    //     // TODO
-    //     // rewrite this code, use css instead of js for better performance
-    //     this.height = document.getElementById('global-footer').offsetHeight;
-    //     const navHeight = document.getElementById('navbar').offsetHeight;
-    //     // document.getElementById("welcome-container").style.marginBottom = `${this.height}px`;
-    //     // document.getElementById("welcome-container").style.marginTop = `${navHeight + 2}px`;
-    //     document.getElementById('login-out').style.maxHeight = `calc(95vh - ${this.height + navHeight + 10}px)`;
-    //     // document.getElementById('login-out').style.paddingTop = `${navHeight}`;
-    //     if (this.height > 90) {
-    //         document.getElementById('global-footer').style.textAlign = 'center';
-    //         document.getElementById('login-out').style.maxHeight = `calc(94vh - ${this.height + navHeight + 10}px)`;
-    //     } else {
-    //         document.getElementById('global-footer').style.textAlign = 'right';
-    //     }
-    // }
 }
