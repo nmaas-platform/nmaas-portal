@@ -19,4 +19,6 @@ export class Configuration {
     public landingPageContent: string;
     public aboutPageContent: string;
     public showChangelog: boolean;
+    public enableCustomLandingPage: boolean;
+    public enableCustomAboutPage: boolean;
 }

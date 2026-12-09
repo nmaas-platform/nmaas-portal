@@ -95,11 +95,37 @@ describe('AboutComponent', () => {
 
     it('should render custom about page content when provided', () => {
         const configuration = new Configuration();
+        configuration.enableCustomAboutPage = true;
         configuration.aboutPageContent = '<p class="custom-contact">custom contact</p>';
         configurationServiceSpy.getConfiguration.and.returnValue(of(configuration))
         fixture = TestBed.createComponent(AboutComponent);
         component = fixture.componentInstance;
         fixture.detectChanges();
         expect(fixture.debugElement.query(By.css('.custom-contact'))).toBeTruthy();
+    });
+
+    it('should not render custom about page content when enableCustomAboutPage is false', () => {
+        const configuration = new Configuration();
+        configuration.enableCustomAboutPage = false;
+        configuration.aboutPageContent = '<p class="custom-contact">custom contact</p>';
+        configurationServiceSpy.getConfiguration.and.returnValue(of(configuration))
+        fixture = TestBed.createComponent(AboutComponent);
+        component = fixture.componentInstance;
+        fixture.detectChanges();
+        expect(fixture.debugElement.query(By.css('.custom-contact'))).toBeFalsy();
+    });
+
+    it('should allow custom styles in about page content', () => {
+        const configuration = new Configuration();
+        configuration.enableCustomAboutPage = true;
+        configuration.aboutPageContent =
+            '<style>.custom-styled-box { background-color: red; }</style><div class="custom-styled-box">styled text</div>';
+        configurationServiceSpy.getConfiguration.and.returnValue(of(configuration))
+        fixture = TestBed.createComponent(AboutComponent);
+        component = fixture.componentInstance;
+        fixture.detectChanges();
+        expect(fixture.debugElement.query(By.css('.custom-about-content style'))).toBeTruthy();
+        const styledEl = fixture.debugElement.query(By.css('.custom-styled-box')).nativeElement;
+        expect(window.getComputedStyle(styledEl).backgroundColor).toBe('rgb(255, 0, 0)');
     });
 });

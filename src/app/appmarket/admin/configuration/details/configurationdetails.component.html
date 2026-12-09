@@ -248,38 +248,50 @@
                 <div class="panel-body">
                     @if (this.configuration) {
                         <form (submit)="save()" class="form-horizontal" #configurationForm="ngForm">
-                            <div class="grid col-12 flex flex align-items-start" style="align-items:baseline">
-                                <label for="landingPageContent"
-                                       class="col-3 control-label">{{ 'PORTAL_CONFIGURATION.LANDING_PAGE_CONTENT' | translate }}</label>
-                                <div class="col-9">
-                                    <textarea style="width:100%; overflow: auto; max-height: 500px;" pTextarea
-                                              rows="5"
-                                              [autoResize]="true"
+                            <div class="grid col-12" style="align-items:center">
+                                <label for="enableCustomLandingPage"
+                                       class="col-3 control-label">{{ 'PORTAL_CONFIGURATION.ENABLE_CUSTOM_LANDING_PAGE' | translate }}</label>
+                                <div class="col-9 pd-top-7">
+                                    <p-toggleswitch [(ngModel)]="this.configuration.enableCustomLandingPage"
+                                                    (onChange)="onEnableCustomLandingPageChange()"
+                                                    id="enableCustomLandingPage" name="enableCustomLandingPage"></p-toggleswitch>
+                                </div>
+                            </div>
+                            @if (this.configuration.enableCustomLandingPage) {
+                                <div class="grid col-12 flex flex align-items-start" style="align-items:baseline">
+                                    <label for="landingPageContent"
+                                           class="col-3 control-label">{{ 'PORTAL_CONFIGURATION.LANDING_PAGE_CONTENT' | translate }}</label>
+                                    <div class="col-9">
+                                    <textarea style="width:100%;" pTextarea
+                                              rows="15"
+                                              [autoResize]="false"
                                               class="" id="landingPageContent" name="landingPageContent"
                                               [(ngModel)]="this.configuration.landingPageContent"></textarea>
+                                    </div>
+                                </div>
+                            }
+                            <div class="grid col-12" style="align-items:center">
+                                <label for="enableCustomAboutPage"
+                                       class="col-3 control-label">{{ 'PORTAL_CONFIGURATION.ENABLE_CUSTOM_ABOUT_PAGE' | translate }}</label>
+                                <div class="col-9 pd-top-7">
+                                    <p-toggleswitch [(ngModel)]="this.configuration.enableCustomAboutPage"
+                                                    (onChange)="onEnableCustomAboutPageChange()"
+                                                    id="enableCustomAboutPage" name="enableCustomAboutPage"></p-toggleswitch>
                                 </div>
                             </div>
-                            <div class="grid col-12 pt-0">
-                                <div class="col-9 col-offset-3 pt-0">
-                                    <span class="help-block">{{ 'PORTAL_CONFIGURATION.LANDING_PAGE_CONTENT_HINT' | translate }}</span>
-                                </div>
-                            </div>
-                            <div class="grid col-12 flex flex align-items-start" style="align-items:baseline">
-                                <label for="aboutPageContent"
-                                       class="col-3 control-label">{{ 'PORTAL_CONFIGURATION.ABOUT_PAGE_CONTENT' | translate }}</label>
-                                <div class="col-9">
-                                    <textarea style="width:100%; overflow: auto; max-height: 500px;" pTextarea
-                                              rows="5"
-                                              [autoResize]="true"
+                            @if (this.configuration.enableCustomAboutPage) {
+                                <div class="grid col-12 flex flex align-items-start" style="align-items:baseline">
+                                    <label for="aboutPageContent"
+                                           class="col-3 control-label">{{ 'PORTAL_CONFIGURATION.ABOUT_PAGE_CONTENT' | translate }}</label>
+                                    <div class="col-9">
+                                    <textarea style="width:100%;" pTextarea
+                                              rows="15"
+                                              [autoResize]="false"
                                               class="" id="aboutPageContent" name="aboutPageContent"
                                               [(ngModel)]="this.configuration.aboutPageContent"></textarea>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="grid col-12 pt-0">
-                                <div class="col-9 col-offset-3 pt-0">
-                                    <span class="help-block">{{ 'PORTAL_CONFIGURATION.ABOUT_PAGE_CONTENT_HINT' | translate }}</span>
-                                </div>
-                            </div>
+                            }
                             <div class="grid col-12" style="align-items:center">
                                 <label for="showChangelog"
                                        class="col-3 control-label">{{ 'PORTAL_CONFIGURATION.SHOW_CHANGELOG' | translate }}</label>
