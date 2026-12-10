@@ -10,7 +10,7 @@
     <div>
         <div class="background-section">
             <div class="bs-callout bs-callout-primary">
-                <h4>{{ 'CLUSTERS.WIZARD.STEP_1' | translate }}</h4>
+                <h4>{{ 'CLUSTERS.WIZARD.STEP_1' | translate }}</h4>\
                 {{ 'CLUSTERS.WIZARD.STEP_1_INFO' | translate }}
             </div>
             <div>
@@ -102,10 +102,10 @@
             <div class="mt-8 padding-0">
                 @if (showNamespaceCreation === true) {
                     <div class="grid col-12">
-                        <label for="ingresstlssupported"
+                        <label for="namespacecreation"
                                class="col-2 padding-0">{{ "Create namespace if missing " }}</label>
                         <div class="col-10">
-                            <input type="checkbox" id="ingresstlssupported" name="ingresstlssupported"
+                            <input type="checkbox" id="namespacecreation" name="namespacecreation"
                                    [(ngModel)]="namespaceCreation" [checked]="namespaceCreation == true" [disabled]="">
                         </div>
                     </div>

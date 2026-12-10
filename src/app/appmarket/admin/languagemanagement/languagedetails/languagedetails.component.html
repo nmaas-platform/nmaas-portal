@@ -10,8 +10,7 @@
       @for (key of keys; track key; let ix = $index) {
         <div>
           <div class=" background-section" style="padding: 10px">
-            <div class="panel-heading" tabindex="0" (click)="hide[ix]=!hide[ix]"
-                 (keydown.enter)="hide[ix]=!hide[ix]">{{key.toString()}}</div>
+            <button type="button" class="panel-heading" (click)="hide[ix]=!hide[ix]">{{key.toString()}}</button>
             @if (!hide[ix]) {
               <table class="table table-striped" aria-describedby="Language values table">
                 <thead>
@@ -81,7 +80,7 @@
       @for (template of mailTemplates; track template; let ix = $index) {
         <div>
           <div class=" background-section" style="padding: 10px">
-            <div class="panel-heading" tabindex="0" (click)="hideMails[ix]=!hideMails[ix]" (keydown.enter)="hideMails[ix]=!hideMails[ix]">{{template.mailType}}</div>
+            <button type="button" class="panel-heading" (click)="hideMails[ix]=!hideMails[ix]">{{template.mailType}}</button>
             @if (!hideMails[ix]) {
               <div class="panel-body">
                 <label for="subject-textarea">{{'LANGUAGE_MANAGEMENT.SUBJECT_LABEL' | translate}}</label>

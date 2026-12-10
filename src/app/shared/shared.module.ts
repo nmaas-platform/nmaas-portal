@@ -148,7 +148,6 @@ import {MarkdownModule} from 'ngx-markdown';
         BaseComponent,
         DefaultLogo,
         NavbarComponent,
-        DefaultLogo,
         RolesDirective,
         RolesExcludedDirective,
         MinLengthDirective,

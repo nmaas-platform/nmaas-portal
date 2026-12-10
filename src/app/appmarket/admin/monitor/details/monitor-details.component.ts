@@ -63,7 +63,9 @@ export class MonitorDetailsComponent extends BaseComponent implements OnInit {
 
     public submit(): void {
         this.monitorService.updateMonitorEntryAndJob(this.monitorEntry).subscribe({
-            next: () => this.router.navigate(['/admin/monitor']),
+            next: () => {
+                this.router.navigate(['/admin/monitor']);
+            },
             error: err => this.errMsg = err.message
         });
     }

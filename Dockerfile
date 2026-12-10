@@ -29,4 +29,4 @@ USER nginx
 
 EXPOSE 9009
 
-CMD /scripts/run_portal.sh && tail -f /dev/null
+CMD ["/scripts/run_portal.sh"]

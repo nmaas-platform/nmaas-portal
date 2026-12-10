@@ -33,6 +33,14 @@ hr{
     max-height: 150px;
 }
 
+button.carousel-img-button {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+}
+
 .modal-dialog{
     position: relative;
     display: table;

@@ -276,10 +276,9 @@
         </div>
         <div class="nmaas-modal-body" style="min-width: 30vw;">
           <p>{{ 'UPDATE_CONFIG_MODAL.CLONE_LABEL' | translate }}</p>
-          <label for="git-clone-command" style="min-width: 100%;">
-            <input id="git-clone-command" type="text" style="min-width: 100%;" disabled
-              value="git clone {{appInstance.appConfigRepositoryAccessDetails?.cloneUrl}}"/>
-          </label>
+          <input id="git-clone-command" type="text" style="min-width: 100%;" disabled
+            [attr.aria-label]="'UPDATE_CONFIG_MODAL.CLONE_LABEL' | translate"
+            value="git clone {{appInstance.appConfigRepositoryAccessDetails?.cloneUrl}}"/>
         </div>
         <div class="nmaas-modal-footer">
           <button type="button" class="btn btn-primary"

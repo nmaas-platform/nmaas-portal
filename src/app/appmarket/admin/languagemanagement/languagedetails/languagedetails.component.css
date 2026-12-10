@@ -2,6 +2,16 @@
     cursor: pointer;
 }
 
+button.panel-heading {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: inherit;
+    font: inherit;
+}
+
 h3{
     margin-top: 15px;
     padding-top: 15px;

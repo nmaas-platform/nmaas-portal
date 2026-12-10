@@ -24,6 +24,15 @@
     max-height: 150px;
 }
 
+button.carousel-inner-button {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    width: 100%;
+}
+
 .modal-dialog{
     position: relative;
     display: table;
