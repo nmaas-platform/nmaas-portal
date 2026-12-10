@@ -40,7 +40,7 @@ describe('LeftMenuComponent', () => {
     authServiceSpy.getPreferredUsername.and.returnValue(true)
 
     const configurationServiceSpy = jasmine.createSpyObj('ConfigurationService', ['getConfiguration']);
-    configurationServiceSpy.getConfiguration.and.returnValue(of({chatEnabled: false}));
+    configurationServiceSpy.getConfiguration.and.returnValue(of({chatEnabled: false, ssoLoginAllowed: false}));
 
     await TestBed.configureTestingModule({
       declarations: [LeftMenuComponent],
@@ -74,6 +74,10 @@ describe('LeftMenuComponent', () => {
 
   it('should set chatEnabled from portal configuration', () => {
     expect(component.chatEnabled).toBeFalse();
+  });
+
+  it('should set ssoLoginAllowed from portal configuration', () => {
+    expect(component.ssoLoginAllowed).toBeFalse();
   });
 
   it('should initialize menu items and collapsed state', () => {

@@ -9,14 +9,22 @@ import {AuthModule} from '../../auth/auth.module';
 import {SharedModule} from '../../shared/shared.module';
 
 import {UserDetailsComponent} from './userdetails/userdetails.component';
+import {ExternalMappersListComponent} from './externalmappers/externalmappers-list.component';
 
 import {UserService} from '../../service/user.service';
+import {ExternalMapperService} from '../../service/externalmapper.service';
 import {TranslateModule} from '@ngx-translate/core';
+import {TableModule} from 'primeng/table';
+import {MenuModule} from 'primeng/menu';
+import {IconFieldModule} from 'primeng/iconfield';
+import {InputIconModule} from 'primeng/inputicon';
+import {InputTextModule} from 'primeng/inputtext';
 
 
 @NgModule({
     declarations: [
         UserDetailsComponent,
+        ExternalMappersListComponent,
     ],
     imports: [
         CommonModule,
@@ -25,13 +33,19 @@ import {TranslateModule} from '@ngx-translate/core';
         SharedModule,
         AuthModule,
         PipesModule,
-        TranslateModule.forChild()
+        TranslateModule.forChild(),
+        TableModule,
+        MenuModule,
+        IconFieldModule,
+        InputIconModule,
+        InputTextModule
     ],
     exports: [
-        
+
     ],
     providers: [
         UserService,
+        ExternalMapperService,
     ],
     schemas: [
         NO_ERRORS_SCHEMA,

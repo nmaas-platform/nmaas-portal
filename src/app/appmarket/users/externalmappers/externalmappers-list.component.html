@@ -1,0 +1,167 @@
+<h4 class="header">{{ 'USERS_MAPPERS.TITLE' | translate }}</h4>
+<p class="description">{{ 'USERS_MAPPERS.DESCRIPTION' | translate }}</p>
+<div style="display: flex; align-items: center; margin-top:20px">
+    <div style="display:flex; align-items: center;">
+        <p-iconfield class="p-input-icon-right" style="margin-right:20px">
+            <input pInputText name="searchText" id="searchText" placeholder="Search" type="text" class="form-control"
+                   [(ngModel)]="searchValue">
+            <p-inputicon class="pi pi-search" style="font-size: 13px;"></p-inputicon>
+        </p-iconfield>
+        <div>
+            <button class="btn btn-primary" (click)="openCreateModal()">{{ 'USERS_MAPPERS.NEW' | translate }}</button>
+        </div>
+    </div>
+</div>
+
+<div class="background-section">
+    <p-table
+            [value]="filteredMappers"
+            [paginator]="true"
+            [rows]="15"
+            [rowsPerPageOptions]="[15,20,25,50]"
+            [loading]="loading"
+            [sortField]="'priority'"
+            [sortOrder]="1">
+        <ng-template pTemplate="header">
+            <tr>
+                <th pSortableColumn="domainName" id="domainName"> {{ 'USERS_MAPPERS.DOMAIN' | translate }}
+                    <p-sortIcon field="domainName"></p-sortIcon>
+                </th>
+                <th pSortableColumn="matcherType" id="matcherType"> {{ 'USERS_MAPPERS.MATCHER_TYPE' | translate }}
+                    <p-sortIcon field="matcherType"></p-sortIcon>
+                </th>
+                <th pSortableColumn="claim" id="claim"> {{ 'USERS_MAPPERS.CLAIM' | translate }}
+                    <p-sortIcon field="claim"></p-sortIcon>
+                </th>
+                <th pSortableColumn="value" id="value"> {{ 'USERS_MAPPERS.VALUE' | translate }}
+                    <p-sortIcon field="value"></p-sortIcon>
+                </th>
+                <th pSortableColumn="role" id="role"> {{ 'USERS_MAPPERS.ROLE' | translate }}
+                    <p-sortIcon field="role"></p-sortIcon>
+                </th>
+                <th pSortableColumn="priority" id="priority"> {{ 'USERS_MAPPERS.PRIORITY' | translate }}
+                    <p-sortIcon field="priority"></p-sortIcon>
+                </th>
+                <th id="enabled"> {{ 'USERS_MAPPERS.ENABLED' | translate }}
+                </th>
+                <th></th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-mapper>
+            <tr>
+                <td>{{ mapper.domainName }}</td>
+                <td>{{ ('USERS_MAPPERS.TYPE_' + mapper.matcherType) | translate }}</td>
+                <td>{{ mapper.claim }}</td>
+                <td>{{ mapper.value }}</td>
+                <td>{{ ('USERS_MAPPERS.' + mapper.role) | translate }}</td>
+                <td>{{ mapper.priority }}</td>
+                <td>
+                    <i class="pi"
+                       [class.pi-check-circle]="mapper.enabled"
+                       [class.pi-times-circle]="!mapper.enabled"
+                       [style.color]="mapper.enabled ? 'var(--p-green-500)' : 'var(--p-red-500)'"></i>
+                </td>
+                <td class="text-right">
+                    <button type="button"
+                            class="dropdown-button"
+                            (click)="openRowMenu($event, mapper)">
+                        <i class="pi pi-cog" style="font-size: 1.4rem; color: var(--p-text-0)"></i>
+                    </button>
+                    <p-menu #rowMenu [popup]="true" appendTo="body" [model]="rowMenuItems"></p-menu>
+                </td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+            <tr>
+                <td colspan="8">{{ 'USERS_MAPPERS.EMPTY' | translate }}</td>
+            </tr>
+        </ng-template>
+    </p-table>
+
+</div>
+
+<nmaas-modal>
+    <div class="nmaas-modal-header">
+        {{ (editMode ? 'USERS_MAPPERS.TITLE_EDIT' : 'USERS_MAPPERS.TITLE_NEW') | translate }}
+    </div>
+    <div class="nmaas-modal-body">
+        <form (submit)="save()" #mapperForm="ngForm">
+            <div class="flex flex-column">
+                <div class="mt-4">
+                    <label for="mapperDomain">{{ 'USERS_MAPPERS.DOMAIN' | translate }}</label>
+                    <select style="background: var(--p-surface-300); border: 1px solid var(--p-accent-600); color: var(--p-text-0);"
+                            id="mapperDomain" class="form-control"
+                            #mapperDomainSelect
+                            (change)="onDomainSelect(mapperDomainSelect.value)"
+                            [disabled]="editMode"
+                            name="mapperDomain">
+                        @for (d of domains; track d) {
+                            <option [value]="d.id" [selected]="d.id === editedDomainId">
+                                {{ d.name }}
+                            </option>
+                        }
+                    </select>
+                </div>
+                <div class="mt-4">
+                    <label for="mapperRole">{{ 'USERS_MAPPERS.ROLE' | translate }}</label>
+                    <select style="background: var(--p-surface-300); border: 1px solid var(--p-accent-600); color: var(--p-text-0);"
+                            id="mapperRole" class="form-control"
+                            [(ngModel)]="edited.role" name="mapperRole" required>
+                        @for (r of assignableRoles; track r) {
+                            <option [value]="r.value">{{ r.name | translate }}</option>
+                        }
+                    </select>
+                </div>
+                <div class="mt-4">
+                    <label for="matcherType">{{ 'USERS_MAPPERS.MATCHER_TYPE' | translate }}</label>
+                    <select style="background: var(--p-surface-300); border: 1px solid var(--p-accent-600); color: var(--p-text-0);"
+                            id="matcherType" class="form-control"
+                            [(ngModel)]="edited.matcherType" name="matcherType" required>
+                        @for (t of matcherTypes; track t) {
+                            <option [value]="t.value">{{ t.name | translate }}</option>
+                        }
+                    </select>
+                </div>
+                @if (edited.matcherType !== matcherType.EMAIL_DOMAIN) {
+                    <div class="mt-4">
+                        <label for="mapperClaim">{{ 'USERS_MAPPERS.CLAIM' | translate }}</label>
+                        <input pInputText id="mapperClaim" type="text" class="form-control"
+                               [(ngModel)]="edited.claim" name="mapperClaim" #mapperClaim="ngModel" required
+                               placeholder="realm_access.roles">
+                        <small class="form-text text-muted">{{ 'USERS_MAPPERS.HINT_CLAIM' | translate }}</small>
+                    </div>
+                }
+                <div class="mt-4">
+                    <label for="mapperValue">{{ 'USERS_MAPPERS.VALUE' | translate }}</label>
+                    <input pInputText id="mapperValue" type="text" class="form-control"
+                           [(ngModel)]="edited.value" name="mapperValue" #mapperValue="ngModel" required>
+                    @if (edited.matcherType !== undefined) {
+                        <small class="form-text text-muted">
+                            {{ ('USERS_MAPPERS.HINT_' + edited.matcherType) | translate }}
+                        </small>
+                    }
+                </div>
+                <div class="mt-4">
+                    <label for="mapperPriority">{{ 'USERS_MAPPERS.PRIORITY' | translate }}</label>
+                    <input pInputText id="mapperPriority" type="number" min="0" class="form-control"
+                           [(ngModel)]="edited.priority" name="mapperPriority" #mapperPriority="ngModel" required>
+                </div>
+                <div class="mt-4">
+                    <label for="mapperEnabled">{{ 'USERS_MAPPERS.ENABLED' | translate }}</label>
+                    <input class="ml-2" type="checkbox" [(ngModel)]="edited.enabled" name="mapperEnabled"
+                           id="mapperEnabled"/>
+                </div>
+            </div>
+        </form>
+
+    </div>
+    <div class="nmaas-modal-footer">
+        <button type="button" class="btn btn-secondary"
+                (click)="this.modal.hide()">{{ 'UNDEPLOY_MODAL.CANCEL_BUTTON' | translate }}
+        </button>
+        <button type="button" class="btn btn-primary"
+                [disabled]="!mapperForm.form.valid || (!editMode && !editedDomainId)"
+                (click)="save()">{{ 'USERS_MAPPERS.SAVE' | translate }}
+        </button>
+    </div>
+</nmaas-modal>

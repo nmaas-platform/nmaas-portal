@@ -6,6 +6,7 @@ export * from './authority';
 export * from './comment';
 export * from './configwizardtemplate';
 export * from './fileinfo';
+export * from './externalmapper';
 export * from './id';
 export * from './password';
 export * from './rate';

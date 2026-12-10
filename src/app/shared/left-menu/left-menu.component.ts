@@ -24,6 +24,7 @@ export class LeftMenuComponent implements OnInit {
   userName;
   darkMode;
   chatEnabled = false;
+  ssoLoginAllowed = false;
 
   constructor(private toast: ToastContainerComponent,
     public router: Router,
@@ -66,7 +67,10 @@ export class LeftMenuComponent implements OnInit {
     });
 
     this.configurationService.getConfiguration().subscribe({
-      next: config => this.chatEnabled = config.chatEnabled === true,
+      next: config => {
+        this.chatEnabled = config.chatEnabled === true;
+        this.ssoLoginAllowed = config.ssoLoginAllowed === true;
+      },
       error: () => this.chatEnabled = false
     });
 
