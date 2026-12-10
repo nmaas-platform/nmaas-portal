@@ -77,6 +77,35 @@
                                 </div>
                             </div>
                             <div class=" grid col-12">
+                                <label for="chatEnabled"
+                                       class="col-3 control-label">{{ 'PORTAL_CONFIGURATION.CHAT_ENABLED' | translate }}</label>
+                                <div class="col-9 pd-top-7">
+                                    <input type="checkbox" id="chatEnabled" name="chatEnabled"
+                                           [(ngModel)]="this.configuration.chatEnabled"
+                                           [checked]="this.configuration.chatEnabled === true">
+                                </div>
+                            </div>
+                            <div class=" grid col-12">
+                                <label for="chatUserMcpEnabled"
+                                       class="col-3 control-label">{{ 'PORTAL_CONFIGURATION.CHAT_USER_MCP_ENABLED' | translate }}</label>
+                                <div class="col-9 pd-top-7">
+                                    <input type="checkbox" id="chatUserMcpEnabled" name="chatUserMcpEnabled"
+                                           [(ngModel)]="this.configuration.chatUserMcpEnabled"
+                                           [checked]="this.configuration.chatUserMcpEnabled === true">
+                                </div>
+                            </div>
+                            <div class=" grid col-12">
+                                <label for="chatUserMcpServersLimit"
+                                       class="col-3 control-label">{{ 'PORTAL_CONFIGURATION.CHAT_USER_MCP_SERVERS_LIMIT' | translate }}</label>
+                                <div class="col-9 pd-top-7">
+                                    <div class="input-width">
+                                        <input pInputText class="form-control" type="number" id="chatUserMcpServersLimit"
+                                               name="chatUserMcpServersLimit"
+                                               [(ngModel)]="this.configuration.chatUserMcpServersLimit">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class=" grid col-12">
                                 <label for="sendAppInstanceFailureEmails"
                                        class="col-3 control-label">{{ 'PORTAL_CONFIGURATION.SEND_APP_INSTANCE_FAILURE_EMAILS' | translate }}</label>
                                 <div class="col-9 pd-top-7">
