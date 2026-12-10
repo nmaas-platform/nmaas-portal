@@ -1,7 +1,6 @@
 import {Component, Input, OnChanges, OnInit, SimpleChanges, ViewChild, ViewEncapsulation} from '@angular/core';
 import {AppConfigService, AppImagesService} from '../../../../service';
 import {RateComponent} from '../../../rate';
-import {DefaultLogo} from '../../../../directive/defaultlogo.directive';
 
 import {SecurePipe} from '../../../../pipe';
 import {Router} from '@angular/router';
@@ -18,7 +17,7 @@ import {BundleDescription} from "../../../../model/bundle-description";
 
 @Component({
     selector: 'nmaas-applist-element',
-    providers: [DefaultLogo, RateComponent, AppImagesService, SecurePipe, AppInstallModalComponent],
+    providers: [RateComponent, AppImagesService, SecurePipe, AppInstallModalComponent],
     templateUrl: './appelement.component.html',
     styleUrls: ['./appelement.component.css'],
     encapsulation: ViewEncapsulation.None,

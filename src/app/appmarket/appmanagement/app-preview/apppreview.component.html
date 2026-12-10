@@ -94,9 +94,11 @@
                 @if (screenshots) {
                     <p-carousel [value]="screenshots" [numVisible]="4" [numScroll]="1">
                         <ng-template let-item pTemplate="item">
-                            <img class="carousel-img"
-                                 [src]="item.objectURL || 'assets/images/app-screenshot-example.png'"
-                                 alt="Screenshot" role="button" tabindex="0" (click)="selectedImage = item" (keydown)="selectedImage = item">
+                            <button type="button" class="carousel-img-button" (click)="selectedImage = item">
+                                <img class="carousel-img"
+                                     [src]="item.objectURL || 'assets/images/app-screenshot-example.png'"
+                                     alt="Screenshot">
+                            </button>
                         </ng-template>
                     </p-carousel>
                     @if (selectedImage) {

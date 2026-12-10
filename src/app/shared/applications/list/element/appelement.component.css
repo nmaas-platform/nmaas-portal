@@ -41,6 +41,12 @@ body{
 	margin:10px 0;
 	padding:20px 15px;
 }
+
+a.app-card,
+a.app-card-bundles {
+	display: block;
+	text-decoration: none;
+}
 .app-name {
 	font-size: 14px;
 	font-weight: bold;

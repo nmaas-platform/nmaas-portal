@@ -531,8 +531,8 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
         const escaped: Record<string, string> = {};
         Object.keys(parameters).forEach(key => {
             escaped[key
-                .replace(/\./g, AppInstanceComponent.PARAM_KEY_DOT_TAG)
-                .replace(/[[\]]/g, AppInstanceComponent.PARAM_KEY_BRACKET_TAG)] = parameters[key];
+                .replaceAll('.', AppInstanceComponent.PARAM_KEY_DOT_TAG)
+                .replaceAll(/[[\]]/g, AppInstanceComponent.PARAM_KEY_BRACKET_TAG)] = parameters[key];
         });
         return escaped;
     }

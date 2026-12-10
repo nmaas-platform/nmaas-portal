@@ -27,7 +27,6 @@ body {
     touch-action: manipulation;
     cursor: pointer;
     background-image: none;
-    border: 1px solid transparent;
     padding: 6px 12px;
     font-size: 14px;
     line-height: 1.42857143;
@@ -35,7 +34,8 @@ body {
     -webkit-user-select: none;
     -moz-user-select: none;
     -ms-user-select: none;
-    user-select: none
+    user-select: none;
+    border: none;
 }
 input {
     line-height: inherit;
@@ -125,12 +125,9 @@ p {
     border-radius: 4px;
     -webkit-box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075);
     box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075);
-    -webkit-transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
     -o-transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
     -webkit-transition: border-color ease-in-out .15s, -webkit-box-shadow ease-in-out .15s;
-    transition: border-color ease-in-out .15s, -webkit-box-shadow ease-in-out .15s;
-    transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
-    transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s, -webkit-box-shadow ease-in-out .15s
+    transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s, -webkit-box-shadow ease-in-out .15s;
 }
 
 .p-popover {
@@ -383,10 +380,6 @@ hr {
     background: var(--p-primary-100);
 }
 
-.btn {
-    border: none
-}
-
 .btn-secondary {
     color: var(--p-text-100);
     background: var(--p-primary-500);
@@ -423,7 +416,7 @@ hr {
 }
 
 .text-bold {
-    font-weight: 700;;
+    font-weight: 700;
 }
 
 
@@ -546,7 +539,7 @@ body .formio-button-remove-row:hover {
 }
 
 body .formio-button-remove-row i.fa {
-    font-family: "openng-icons";
+    font-family: "openng-icons", sans-serif;
 }
 
 body .formio-button-remove-row i.fa::before {
@@ -653,11 +646,7 @@ body .p-dialog {
 .btn.focus, .btn:focus, .btn:hover {
     color: var(--p-text-100);
 }
-.btn-primary:hover, btn-primary:focus {
-    color: var(--p-text-100);
-    background: var(--p-primary-200);
-    border: none;
-}
+
 .btn-text{
     background: transparent;
     color: var(--p-primary-300);
@@ -958,18 +947,7 @@ body .is-focused .choices__inner, .is-open .choices__inner {
     max-height: 100vh;
     overflow-y: auto;
 }
-.card {
-    color: var(--p-text-0);
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    word-wrap: break-word;
-    background-color: var(--p-background-300);
-    background-clip: border-box;
-    border: 1px solid rgba(0, 0, 0, .125);
-    border-radius: .25rem;
-}
+
 .drag-container.formio-builder-form, .drag-container.formio-builder-form:hover, .panel-body>.drag-container.formio-builder-components, .panel-body>.drag-container.formio-builder-components:hover, .tab-pane>.drag-container.formio-builder-components, .tab-pane>.drag-container.formio-builder-components:hover {
     padding: 0 0 1rem;
     border: none;
