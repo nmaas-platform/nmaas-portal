@@ -5,6 +5,7 @@ import {ServiceUnavailableService} from '../service-unavailable/service-unavaila
 import { RecaptchaVisibilityService } from '../service/recaptcha-visibility.service';
 import { AuthService } from '../auth/auth.service';
 import { ConfigurationService } from '../service/configuration.service';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 @Component({
     selector: 'app-welcome',
@@ -20,7 +21,9 @@ export class WelcomeComponent implements OnInit, AfterViewChecked, AfterContentC
 
     public landingProfile = '';
 
-    public landingPageContent: string;
+    public landingPageContent: SafeHtml;
+
+    public enableCustomLandingPage: boolean;
 
     darkMode;
 
@@ -30,7 +33,8 @@ export class WelcomeComponent implements OnInit, AfterViewChecked, AfterContentC
                 private readonly route: ActivatedRoute,
                 private readonly recaptcha: RecaptchaVisibilityService,
                 private authService: AuthService,
-                private configurationService: ConfigurationService,) {
+                private configurationService: ConfigurationService,
+                private sanitizer: DomSanitizer,) {
         this.route.queryParams.subscribe(params => {
             console.log(params)
             if (params.logout !== undefined) {
@@ -66,9 +70,19 @@ export class WelcomeComponent implements OnInit, AfterViewChecked, AfterContentC
 
     public loadLandingPageContent(): void {
         this.configurationService.getConfiguration().subscribe(
-            (configuration) => this.landingPageContent = configuration?.landingPageContent,
-            () => this.landingPageContent = null
+            (configuration) => {
+                this.enableCustomLandingPage = configuration?.enableCustomLandingPage === true;
+                this.landingPageContent = this.trustHtml(configuration?.landingPageContent);
+            },
+            () => {
+                this.enableCustomLandingPage = false;
+                this.landingPageContent = null;
+            }
         );
+    }
+
+    private trustHtml(content: string): SafeHtml {
+        return content ? this.sanitizer.bypassSecurityTrustHtml(content) : null;
     }
 
     ngAfterContentChecked() {

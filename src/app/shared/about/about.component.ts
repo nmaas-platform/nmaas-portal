@@ -3,6 +3,7 @@ import {AppConfigService, ChangelogService} from '../../service';
 import {GitInfo} from '../../model/gitinfo';
 import { RecaptchaVisibilityService } from '../../service/recaptcha-visibility.service';
 import { ConfigurationService } from '../../service/configuration.service';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 
 @Component({
     selector: 'app-about',
@@ -16,11 +17,14 @@ export class AboutComponent implements OnInit, OnDestroy {
 
     public showChangelog = true;
 
-    public aboutPageContent: string;
+    public aboutPageContent: SafeHtml;
+
+    public enableCustomAboutPage: boolean;
 
     constructor(private changelogService: ChangelogService,
                 private appConfigService: AppConfigService,
                 private configurationService: ConfigurationService,
+                private sanitizer: DomSanitizer,
             private readonly recaptcha: RecaptchaVisibilityService) {
     }
 
@@ -32,10 +36,12 @@ export class AboutComponent implements OnInit, OnDestroy {
         this.configurationService.getConfiguration().subscribe(
             configuration => {
                 this.showChangelog = configuration?.showChangelog === undefined ? true : configuration.showChangelog;
-                this.aboutPageContent = configuration?.aboutPageContent;
+                this.enableCustomAboutPage = configuration?.enableCustomAboutPage === true;
+                this.aboutPageContent = this.trustHtml(configuration?.aboutPageContent);
             },
             () => {
                 this.showChangelog = true;
+                this.enableCustomAboutPage = false;
                 this.aboutPageContent = null;
             }
         );
@@ -43,5 +49,9 @@ export class AboutComponent implements OnInit, OnDestroy {
 
     ngOnDestroy(): void {
         this.recaptcha.hideBadge();
+    }
+
+    private trustHtml(content: string): SafeHtml {
+        return content ? this.sanitizer.bypassSecurityTrustHtml(content) : null;
     }
 }

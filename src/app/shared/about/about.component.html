@@ -43,8 +43,8 @@
 </div>
 }
 <div class=" lg:col-6 ">
-  @if (aboutPageContent) {
-  <div [innerHTML]="aboutPageContent"></div>
+  @if (enableCustomAboutPage && aboutPageContent) {
+  <div class="custom-about-content" [innerHTML]="aboutPageContent"></div>
   } @else {
   <div class="" style="padding-bottom: 15px;">
     <h2>{{ 'ABOUT.CONTACT_TITLE' | translate }}</h2>

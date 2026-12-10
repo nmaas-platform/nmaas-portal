@@ -1,4 +1,4 @@
-/* You can add global styles to this file, and also import other style files */
+﻿/* You can add global styles to this file, and also import other style files */
 @import '../node_modules/primeicons/primeicons.css';
 
 /* These classes are copy pasted from bootstrap 4 to work with formio panel display */
@@ -1183,4 +1183,12 @@ body .p-carousel-item {
     border-left: 4px solid var(--p-primary-100);
     padding-left: 10px;
     margin: 10px 0;
+}
+
+.custom-landing-content {
+    color: var(--p-text-0);
+}
+
+.custom-about-content {
+    color: var(--p-text-0);
 }
