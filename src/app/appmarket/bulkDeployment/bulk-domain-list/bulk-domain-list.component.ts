@@ -2,7 +2,6 @@ import {Component, OnInit} from '@angular/core';
 import {AppdeploymentService} from '../appdeployment.service';
 import {BulkDeployment} from '../../../model/bulk-deployment';
 import {BulkType} from '../../../model/bulk-response';
-import {AuthService} from '../../../auth/auth.service';
 
 @Component({
     selector: 'app-bulk-domain-list',
@@ -16,22 +15,18 @@ export class BulkDomainListComponent implements OnInit {
 
     public mode = BulkType.DOMAIN;
 
-    constructor(private readonly deployService: AppdeploymentService,
-                private readonly authService: AuthService) {
+    constructor(private readonly deployService: AppdeploymentService) {
     }
 
     ngOnInit(): void {
-        if (this.authService.getRoles().some(value => value === 'ROLE_GROUP_MANAGER')) {
-            this.deployService.getBulksDomainDeploymentsOwner().subscribe(data => {
-                data = data.sort((a, b) => new Date(b.creationDate).getTime() - new Date(a.creationDate).getTime())
-                this.bulks = data
-            });
-        } else {
-            this.deployService.getBulksDomainDeployments().subscribe(data => {
-                data = data.sort((a, b) => new Date(b.creationDate).getTime() - new Date(a.creationDate).getTime())
-                this.bulks = data
-            });
-        }
+        this.onRefresh();
+    }
+
+    onRefresh(showDeleted = false) : void {
+        this.deployService.getBulksDomainDeployments(showDeleted).subscribe(data => {
+            data = data.sort((a, b) => new Date(b.creationDate).getTime() - new Date(a.creationDate).getTime())
+            this.bulks = data
+        });
     }
 
 }
