@@ -10,7 +10,6 @@ import {Language} from '../model/language';
 })
 export class InternationalizationService extends GenericDataService {
 
-  private basicLangs: string[];
   private updateRequiredFlag = false;
 
   constructor(http: HttpClient, appConfig: AppConfigService) {

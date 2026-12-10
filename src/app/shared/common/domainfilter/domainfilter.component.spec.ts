@@ -1,7 +1,6 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {DomainFilterComponent} from './domainfilter.component';
-import {RouterTestingModule} from '@angular/router/testing';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import createSpyObj = jasmine.createSpyObj;
 import {DomainService} from '../../../service';
@@ -87,7 +86,6 @@ describe('DomainFilterComponent', () => {
         TestBed.configureTestingModule({
             declarations: [DomainFilterComponent],
             imports: [
-                RouterTestingModule,
                 TranslateModule.forRoot({
                     loader: {
                         provide: TranslateLoader,

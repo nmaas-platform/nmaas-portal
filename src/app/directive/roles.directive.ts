@@ -6,16 +6,15 @@ class RoleState {
 }
 @Directive({
     selector: '[roles]',
-    inputs: ['roles'],
     standalone: false
 })
 export class RolesDirective {
 
     private _allowed: Array<string> = new Array<string>();
 
-    constructor(private _templateRef: TemplateRef<any>,
-                private _viewContainer: ViewContainerRef,
-                private authService: AuthService) {
+    constructor(private readonly _templateRef: TemplateRef<any>,
+                private readonly _viewContainer: ViewContainerRef,
+                private readonly authService: AuthService) {
 
     }
 

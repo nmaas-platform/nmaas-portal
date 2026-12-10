@@ -1,4 +1,4 @@
-import {Domain} from './domain';
+import type {Domain} from './domain';
 import {DomainApplicationStatePerDomain} from './domainapplicationstateperdomain';
 import {User} from './user';
 

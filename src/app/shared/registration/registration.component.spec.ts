@@ -9,7 +9,7 @@ import {AppConfigService, ConfigurationService} from '../../service';
 import {ModalComponent} from '../modal';
 import createSpyObj = jasmine.createSpyObj;
 import {of} from 'rxjs';
-import {RouterTestingModule} from '@angular/router/testing';
+import {RouterLink, provideRouter} from '@angular/router';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { PasswordModule } from '@openng/optimus-ui/password';
 class TranslateFakeLoader implements TranslateLoader {
@@ -35,7 +35,7 @@ describe('RegistrationComponent', () => {
             imports: [
                 ReactiveFormsModule,
                 PasswordModule,
-                RouterTestingModule,
+                RouterLink,
                 TranslateModule.forRoot({
                     loader: {
                         provide: TranslateLoader,
@@ -44,6 +44,7 @@ describe('RegistrationComponent', () => {
                 }),
             ],
             providers: [
+                provideRouter([]),
                 {provide: RegistrationService, useValue: registrationServiceSpy},
                 {provide: ConfigurationService, useValue: configurationServiceSpy},
                 {provide: AppConfigService, useValue: {}},

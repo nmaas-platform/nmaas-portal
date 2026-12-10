@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {TermsAcceptanceComponent} from './terms-acceptance.component';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter} from '@angular/router';
 import {ReactiveFormsModule} from '@angular/forms';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {UserService} from '../../service';
@@ -23,7 +23,6 @@ describe('TermsAcceptanceComponent', () => {
         TestBed.configureTestingModule({
             declarations: [TermsAcceptanceComponent, ModalComponent],
             imports: [
-                RouterTestingModule,
                 ReactiveFormsModule,
                 TranslateModule.forRoot({
                     loader: {
@@ -33,6 +32,7 @@ describe('TermsAcceptanceComponent', () => {
                 }),
             ],
             providers: [
+                provideRouter([]),
                 {provide: UserService, useValue: {}},
                 {provide: AuthService, useValue: {}}
             ],

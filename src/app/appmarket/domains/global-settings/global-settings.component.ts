@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit} from '@angular/core';
 import {GlobalResourcesLimit} from '../../../model/global-resources-limit';
 import {ResourcesLimitService} from '../../../service/resources-limit.service';
 import {ToastContainerComponent, ToastMode} from '../../../shared/toast-container/toast-container.component';
@@ -11,14 +11,14 @@ import {ToastContainerComponent, ToastMode} from '../../../shared/toast-containe
   styleUrl: './global-settings.component.css',
   standalone: false
 })
-export class GlobalSettingsComponent {
+export class GlobalSettingsComponent implements OnInit {
 
   globalResourcesLimit: GlobalResourcesLimit = {
     limitType: 'GLOBAL',
   };
 
-  constructor(private resourcesLimitsService: ResourcesLimitService,
-              private toast: ToastContainerComponent) {
+  constructor(private readonly resourcesLimitsService: ResourcesLimitService,
+              private readonly toast: ToastContainerComponent) {
   }
 
   ngOnInit() {

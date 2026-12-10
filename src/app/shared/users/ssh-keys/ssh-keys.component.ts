@@ -20,7 +20,7 @@ export class SshKeysComponent implements OnInit, OnChanges {
   @Input()
   public userId : number;
 
-  constructor(private keyService: SSHKeyService) { }
+  constructor(private readonly keyService: SSHKeyService) { }
 
   ngOnInit() {
     if(this.userMode) {
@@ -44,39 +44,39 @@ export class SshKeysComponent implements OnInit, OnChanges {
 
   getData() {
       this.keysList = [];
-      this.keys.subscribe(
-          data => {
+      this.keys.subscribe({
+          next: data => {
               this.keysList.push(...data);
           },
-          error => {
+          error: error => {
               console.error(error);
           }
-      )
+      })
   }
 
   invalidate(id: number) {
     if(this.userMode) {
-        this.keyService.invalidateUserKey(id, this.userId).subscribe(
-            data => {
+        this.keyService.invalidateUserKey(id, this.userId).subscribe({
+            next: data => {
                 console.log('invalidating ssh key id: ' + id + ' success');
                 this.getData();
             },
-            error => {
+            error: error => {
                 console.error(error);
             }
-        );
+        });
     } else {
-        this.keyService.invalidate(id).subscribe(
-            data => {
+        this.keyService.invalidate(id).subscribe({
+            next: data => {
                 console.log('invalidating ssh key id: ' + id + ' success');
                 this.getData();
             },
-            error => {
+            error: error => {
                 console.error(error);
             }
-        );
+        });
     }
-      
+
   }
 
 }

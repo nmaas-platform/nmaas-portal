@@ -4,7 +4,6 @@ import {
     Component,
     EventEmitter,
     Input,
-    OnInit,
     Output,
     ViewChild
 } from '@angular/core';
@@ -18,7 +17,7 @@ import {Role} from '../../../model/userrole';
     styleUrls: ['./userdetails.component.css'],
     standalone: false
 })
-export class UserDetailsComponent extends BaseComponent implements OnInit {
+export class UserDetailsComponent extends BaseComponent {
 
     public Role = Role;
 
@@ -64,9 +63,6 @@ export class UserDetailsComponent extends BaseComponent implements OnInit {
 
     constructor(public authService: AuthService) {
         super();
-    }
-
-    ngOnInit() {
     }
 
     public submit() {

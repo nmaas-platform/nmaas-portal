@@ -76,7 +76,7 @@ export class ConfigTemplateService {
   private collectUpdatableContainers(components: any[], collected: any[]): void {
     (components || []).forEach(component => {
       if (component?.type === 'container' && this.updatableContainerKeys.includes(component.key)) {
-        collected.push(JSON.parse(JSON.stringify(component)));
+        collected.push(structuredClone(component));
         return;
       }
       this.collectUpdatableContainers(component?.components, collected);
@@ -111,14 +111,14 @@ export class ConfigTemplateService {
 
   public getTermsAcceptance(termsContent: string): any {
     let temp = JSON.stringify(this.termsAcceptance);
-    temp = temp.replace(/"@TERMS_CONTENT"/g, JSON.stringify(termsContent))
+    temp = temp.replaceAll('\"@TERMS_CONTENT\"', JSON.stringify(termsContent))
     console.log(JSON.parse(temp))
     return JSON.parse(temp)
   }
 
   public getBasicAuth(appName: string): any {
     let temp = JSON.stringify(this.basicAuth);
-    temp = temp.replace(/@APP_NAME/g, appName);
+    temp = temp.replaceAll('@APP_NAME', appName);
     return JSON.parse(temp);
   }
 }

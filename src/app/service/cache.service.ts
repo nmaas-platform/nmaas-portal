@@ -1,9 +1,7 @@
 
 export class CacheService<ID, OBJECT> {
 
-  private cache: Map<ID, OBJECT> = new Map<ID, OBJECT>();
-  
-  constructor() { }
+  private readonly cache: Map<ID, OBJECT> = new Map<ID, OBJECT>();
 
   public getData(id: ID): OBJECT {
     return this.cache.get(id);  

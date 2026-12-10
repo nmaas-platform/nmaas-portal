@@ -2,12 +2,10 @@ import { Component, OnDestroy, ViewChild } from '@angular/core';
 import { ClusterManagerService } from '../../../../service/cluster-manager.service';
 import { ClusterManager } from '../../../../model/cluster-manager';
 import { ModalComponent } from '../../../modal';
-import { DomainService } from '../../../../service';
 import { UserDataService } from '../../../../service/userdata.service';
 import { debounceTime } from 'rxjs';
 import {Menu} from '@openng/optimus-ui/menu';
 import {MenuItem} from '@openng/optimus-ui/api';
-import {DomainGroup} from '../../../../model/domaingroup';
 import {TranslateService} from '@ngx-translate/core';
 
 @Component({
@@ -35,9 +33,9 @@ export class ClusterManagerComponent implements OnDestroy {
   @ViewChild('rowMenu') rowMenu!: Menu;
   rowMenuItems: MenuItem[] = [];
 
-  constructor(private clusterService: ClusterManagerService,
-              protected userDataService: UserDataService,
-              public translate: TranslateService
+  constructor(private readonly clusterService: ClusterManagerService,
+              protected readonly userDataService: UserDataService,
+              public readonly translate: TranslateService
   ) {
     this.getAllClusters();
 
@@ -54,19 +52,19 @@ export class ClusterManagerComponent implements OnDestroy {
   }
 
   public getAllClusters() {
-   this.pipeRefresh = this.userDataService.selectedDomainId.pipe(debounceTime(300)).subscribe((domainId) => {
-      if (domainId != null) {
-        this.clusterService.getClustersInDomain(domainId).subscribe(result => {
-          console.log(result);
-          this.clusters = result;
-          this.filterClusters();
-        });
-      } else {
+    this.pipeRefresh = this.userDataService.selectedDomainId.pipe(debounceTime(300)).subscribe((domainId) => {
+      if (domainId == null) {
         this.clusterService.getAllClusters().subscribe(result => {
           console.log(result);
           this.clusters = result;
           this.filterClusters();
         })
+      } else {
+        this.clusterService.getClustersInDomain(domainId).subscribe(result => {
+          console.log(result);
+          this.clusters = result;
+          this.filterClusters();
+        });
       }
     });
 
@@ -75,13 +73,14 @@ export class ClusterManagerComponent implements OnDestroy {
 
 
   public deleteCluster(cluster: ClusterManager) {
-    this.clusterService.deleteCluster(cluster.id).subscribe(() => {
-      console.log('Cluster deleted successfully');
-      this.getAllClusters();
-    }, error => {
-      console.error('Error deleting cluster:', error);
-    }
-    );
+    this.clusterService.deleteCluster(cluster.id).subscribe({
+      next: () => {
+        console.log('Cluster deleted successfully');
+        this.getAllClusters();
+      }, error: error => {
+        console.error('Error deleting cluster:', error);
+      }
+    });
   }
 
 

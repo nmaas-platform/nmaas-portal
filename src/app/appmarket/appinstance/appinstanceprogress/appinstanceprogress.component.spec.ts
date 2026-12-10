@@ -59,12 +59,13 @@ describe('AppInstanceProgressComponent', () => {
   });
 
   it('should display with given stages', () => {
-    const stages = new Array<AppInstanceProgressStage>();
-    stages.push(new AppInstanceProgressStage('Stage0', AppInstanceState.PREPARATION));
-    stages.push(new AppInstanceProgressStage('Stage1', AppInstanceState.CONFIGURATION_AWAITING));
-    stages.push(new AppInstanceProgressStage('Stage2', AppInstanceState.DEPLOYING));
-    stages.push(new AppInstanceProgressStage('Stage3', AppInstanceState.RUNNING));
-    stages.push(new AppInstanceProgressStage('Stage4', AppInstanceState.DONE));
+    const stages: AppInstanceProgressStage[] = [
+        new AppInstanceProgressStage('Stage0', AppInstanceState.PREPARATION),
+        new AppInstanceProgressStage('Stage1', AppInstanceState.CONFIGURATION_AWAITING),
+        new AppInstanceProgressStage('Stage2', AppInstanceState.DEPLOYING),
+        new AppInstanceProgressStage('Stage3', AppInstanceState.RUNNING),
+        new AppInstanceProgressStage('Stage4', AppInstanceState.DONE),
+    ];
     component.stages = stages;
     component.activeState = AppInstanceState.RUNNING;
     component.previousState = AppInstanceState.DEPLOYING;

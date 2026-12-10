@@ -1,5 +1,5 @@
 import {Injectable} from '@angular/core';
-import {Observable, of} from 'rxjs';
+import {Observable} from 'rxjs';
 import {GenericDataService} from './genericdata.service';
 
 import { HttpClient, HttpParams } from '@angular/common/http';
@@ -16,7 +16,9 @@ import { PaginationService } from './pagination.service';
 @Injectable()
 export class UserService extends GenericDataService {
 
-    constructor(http: HttpClient, appConfig: AppConfigService, protected domainService: DomainService, private paggination: PaginationService) {
+    constructor(http: HttpClient, appConfig: AppConfigService,
+                protected domainService: DomainService,
+                private readonly paggination: PaginationService) {
         super(http, appConfig);
     }
 
@@ -35,7 +37,7 @@ export class UserService extends GenericDataService {
     return this.http.get<Page<UserListEntry>>(this.getUsersUrl() + "list", {params});
     }
 
-     public getAllListDomain(paginatorEvent: PaginatorEvent, searchValue: string = '', domainId: number ):  Observable<Page<UserListEntry>> {
+     public getAllListDomain(paginatorEvent: PaginatorEvent, domainId: number, searchValue: string = ''):  Observable<Page<UserListEntry>> {
         const customFilters = {
       searchValue: searchValue,
     };
@@ -76,7 +78,7 @@ export class UserService extends GenericDataService {
 
     public addRole(userId: number, role: Role, domainId?: number): Observable<any> {
         const url: string = (domainId === undefined ? this.getUsersUrl() : this.getDomainUsersUrl(domainId)) + userId + '/roles';
-        const targetDomainId: number = (domainId === undefined ? this.appConfig.getNmaasGlobalDomainId() : domainId);
+        const targetDomainId: number = domainId ?? this.appConfig.getNmaasGlobalDomainId();
 
         return this.post<UserRole, UserRole>(url, new UserRole(targetDomainId, undefined, role));
     }

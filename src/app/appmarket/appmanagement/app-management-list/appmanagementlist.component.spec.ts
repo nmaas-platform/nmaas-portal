@@ -4,7 +4,7 @@ import { AppManagementListComponent } from './appmanagementlist.component';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {AppConfigService, AppsService} from '../../../service';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter, RouterLink} from '@angular/router';
 import {AuthService} from '../../../auth/auth.service';
 import {AppChangeStateModalComponent} from '../app-change-state-modal/appchangestatemodal.component';
 import {ModalComponent} from '../../../shared/modal';
@@ -28,8 +28,6 @@ class TranslateFakeLoader implements TranslateLoader {
 describe('AppManagementListComponent', () => {
   let component: AppManagementListComponent;
   let fixture: ComponentFixture<AppManagementListComponent>;
-
-  let  confirmRemovalModal: ModalComponent = jasmine.createSpyObj('confirmRemovalModal', ['show'])
 
   const appBase: ApplicationBase = {
     id: 1,
@@ -62,7 +60,7 @@ describe('AppManagementListComponent', () => {
     schemas: [CUSTOM_ELEMENTS_SCHEMA],
     imports: [BrowserModule,
         FormsModule,
-        RouterTestingModule,
+        RouterLink,
         TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
@@ -70,6 +68,7 @@ describe('AppManagementListComponent', () => {
             }
         })],
     providers: [
+        provideRouter([]),
         AppsService,
         AppConfigService,
         { provide: AuthService, useClass: MockAuthService },

@@ -1,4 +1,4 @@
-import {APP_INITIALIZER, CUSTOM_ELEMENTS_SCHEMA, NgModule, NO_ERRORS_SCHEMA} from '@angular/core';
+import {CUSTOM_ELEMENTS_SCHEMA, inject, NgModule, NO_ERRORS_SCHEMA, provideAppInitializer} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {RouterModule} from '@angular/router';
@@ -9,7 +9,6 @@ import {TranslateModule} from '@ngx-translate/core';
 import {AppConfigService, AppsService, TagService} from '../../service';
 import {AppManagementListComponent} from './app-management-list/appmanagementlist.component';
 import {StepsModule} from '@openng/optimus-ui/steps';
-import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {AppCreateWizardComponent} from './app-create-wizard/app-create-wizard.component';
 import {InternationalizationService} from '../../service/internationalization.service';
 import {FormioAppConfig, FormioModule} from '@formio/angular';
@@ -45,8 +44,8 @@ import {Button} from "@openng/optimus-ui/button";
 import {MarkdownModule} from 'ngx-markdown';
 
 
-export function getJsonTemplates(config: ConfigTemplateService) {
-    return () => config.loadConfigTemplate();
+export function jsonTemplatesInitializer(): void {
+    inject(ConfigTemplateService).loadConfigTemplate();
 }
 
 export function formioAppConfigFactory(appConfig: AppConfigService) {
@@ -84,7 +83,6 @@ export function formioAppConfigFactory(appConfig: AppConfigService) {
         StepsModule,
         MultiSelectModule,
         FileUploadModule,
-        BrowserAnimationsModule,
         ChipModule,
         ReactiveFormsModule,
         TabsModule,
@@ -110,12 +108,7 @@ export function formioAppConfigFactory(appConfig: AppConfigService) {
         TagService,
         InternationalizationService,
         ConfigTemplateService,
-        {
-            provide: APP_INITIALIZER,
-            useFactory: getJsonTemplates,
-            deps: [ConfigTemplateService],
-            multi: true
-        },
+        provideAppInitializer(jsonTemplatesInitializer),
         {
             /*
             provide formio config for form builder to work properly (event without formio backend)

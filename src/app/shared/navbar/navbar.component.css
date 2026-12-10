@@ -209,7 +209,6 @@
 .navbar-default .navbar-nav>.active>a{
   border-radius: 5px;
   color: #142548;
-  /*font-weight: bold;*/
   background-color: #D1D1D1;
 }
 .navbar-default .navbar-nav>.open>a{

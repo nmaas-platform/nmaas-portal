@@ -1,6 +1,6 @@
 import { TestBed, waitForAsync } from '@angular/core/testing';
 import { AppMarketComponent } from './appmarket.component';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter, RouterOutlet} from '@angular/router';
 import {ServiceUnavailableService} from '../service-unavailable/service-unavailable.service';
 import {
   MissingTranslationHandler,
@@ -11,7 +11,7 @@ import {
 import {CustomMissingTranslationService} from '../i18n/custommissingtranslation.service';
 import {InternationalizationService} from '../service/internationalization.service';
 import {AppConfigService, ConfigurationService} from '../service';
-import {Observable, of} from 'rxjs';
+import {EMPTY, Observable, of} from 'rxjs';
 import {Configuration} from '../model/configuration';
 import {Language} from '../model/language';
 import {Component} from '@angular/core';
@@ -29,19 +29,8 @@ export class MockAuthService {
 
   public loginUsingSsoService: boolean;
 
-  constructor() {
-  }
-
-  private storeToken(token: string): void {
-
-  }
-
   private getToken(): string {
     return String('');
-  }
-
-  private removeToken(): void {
-
   }
 
   public getUsername(): string {
@@ -65,7 +54,6 @@ export class MockAuthService {
   }
 
   public logout(): void {
-    this.removeToken();
   }
 
   public isLogged(): boolean {
@@ -84,22 +72,17 @@ class MockServiceUnavailableService {
 }
 
 class MockConfigurationService {
-  protected uri: string;
-
-  constructor() {
-    this.uri = 'http://localhost/api';
-  }
 
   public getApiUrl(): string {
     return 'http://localhost/api';
   }
 
   public getConfiguration(): Observable<Configuration> {
-    return of<Configuration>();
+    return EMPTY;
   }
 
   public updateConfiguration(configuration: Configuration): Observable<any> {
-    return of<Configuration>();
+    return EMPTY;
   }
 
 }
@@ -107,26 +90,24 @@ class MockConfigurationService {
 class MockInternationalizationService {
   public updateRequiredFlag = false;
 
-  constructor() {}
-
   public saveLanguageContent(language: Language): Observable<any> {
-      return of<any>();
+      return EMPTY;
   }
 
   public getAllSupportedLanguages(): Observable<Language[]> {
-    return of<any>();
+    return EMPTY;
   }
 
   public getLanguage(language: string): Observable<Language> {
-    return of<any>();
+    return EMPTY;
   }
 
   public changeSupportedLanguageState(language: Language): Observable<any> {
-    return of<any>();
+    return EMPTY;
   }
 
   public getEnabledLanguages(): Observable<string[]> {
-    return of<any>();
+    return EMPTY;
   }
 
   private getInternationalizationUrl(): string {
@@ -144,11 +125,6 @@ class MockInternationalizationService {
 
 class MockAppConfigService {
   config: any;
-
-  constructor() { }
-
-  public load() {
-  }
 
   public getApiUrl(): string {
     return '';
@@ -216,7 +192,7 @@ describe('Component: AppMarket', () => {
         MockGuestUserModal,
         MockProvideSshKeyModal,
     ],
-    imports: [RouterTestingModule,
+    imports: [RouterOutlet,
         TranslateModule.forRoot({
             missingTranslationHandler: {
                 provide: MissingTranslationHandler,
@@ -228,6 +204,7 @@ describe('Component: AppMarket', () => {
             }
         })],
     providers: [
+        provideRouter([]),
         { provide: ServiceUnavailableService, useClass: MockServiceUnavailableService },
         { provide: AppConfigService, useClass: MockAppConfigService },
         { provide: AuthService, useValue: authUserSpy },

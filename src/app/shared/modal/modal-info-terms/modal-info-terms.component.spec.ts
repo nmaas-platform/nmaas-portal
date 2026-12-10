@@ -2,13 +2,11 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {ModalInfoTermsComponent} from './modal-info-terms.component';
 import {ModalComponent} from '../modal.component';
-import {RouterTestingModule} from '@angular/router/testing';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {ContentDisplayService} from '../../../service/content-display.service';
 import {of} from 'rxjs';
 import createSpyObj = jasmine.createSpyObj;
 import {DialogModule} from '@openng/optimus-ui/dialog';
-import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 
 class TranslateFakeLoader implements TranslateLoader {
     getTranslation(lang: string) {
@@ -28,8 +26,6 @@ describe('ModalInfoTermsComponent', () => {
             declarations: [ModalInfoTermsComponent, ModalComponent],
             imports: [
                 DialogModule,
-                BrowserAnimationsModule,
-                RouterTestingModule,
                 TranslateModule.forRoot({
                     loader: {
                         provide: TranslateLoader,

@@ -34,9 +34,9 @@ export class AddMembersModalComponent implements OnInit {
                 next: (data: User[]) => {
                     this.users = data.filter(u => u.username !== this.appInstance.ownerUsername)
                     // retrieve members identifiers
-                    const memberIds = this.members.map(m => m.id);
+                    const memberIds = new Set(this.members.map(m => m.id));
                     // rewrite members to get full users data instead of only firstname and lastname
-                    this.members = this.users.filter(u => memberIds.includes(u.id));
+                    this.members = this.users.filter(u => memberIds.has(u.id));
                     this.selectItems = this.users.map(u => {
                         return {
                             value: u,

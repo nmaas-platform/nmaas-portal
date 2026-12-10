@@ -184,8 +184,8 @@ export class DomainGroupViewComponent extends BaseComponent implements OnInit {
     }
 
     public filterDomainInModal() {
-        const domainIds = this.domainGroup.domains.map(val => val.id);
-        this.domains = this.domains.filter(value => !domainIds.includes(value.id))
+        const domainIds = new Set(this.domainGroup.domains.map(val => val.id));
+        this.domains = this.domains.filter(value => !domainIds.has(value.id))
     }
 
     public closeModal(): void {
@@ -244,11 +244,11 @@ export class DomainGroupViewComponent extends BaseComponent implements OnInit {
         } else {
             this.userService.getUserBySearchManagers(search).subscribe(data => {
                 this.usersFound = [];
-                const ids = this.domainGroup.managers.flatMap(val => val.id);
-                const idsLocalAdded = this.usersToAdd.flatMap(val => val.id);
+                const ids = new Set(this.domainGroup.managers.flatMap(val => val.id));
+                const idsLocalAdded = new Set(this.usersToAdd.flatMap(val => val.id));
                 console.warn(ids)
                 data.forEach(user => {
-                    if (!ids.includes(user.id) && !idsLocalAdded.includes(user.id)) {
+                    if (!ids.has(user.id) && !idsLocalAdded.has(user.id)) {
                         this.usersFound.push(user);
                     }
                 })

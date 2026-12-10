@@ -2,20 +2,21 @@
 <div style="display: flex; align-items: center;  margin-top:20px">
     <div style="margin-right:20px">
         <p-iconfield class="p-input-icon-right" style="width: 100%">
-            <input pInputText type="text" name="search" class="form-control" style="width: 100%"
-                   (keyup)="onSearchValueChange($event.target.value)" (ngModelChange)="applyFilter()"
+            <input pInputText id="domainSearch" type="text" name="search" class="form-control" style="width: 100%"
+                   (ngModelChange)="onSearchValueChange()"
                    [(ngModel)]="searchValue"
+                   aria-label="{{'SEARCH' | translate}}"
                    placeholder="{{'SEARCH' | translate}}">
             <p-inputicon class="pi pi-search" style="font-size: 13px;"></p-inputicon>
         </p-iconfield>
     </div>
     <div class="flex" style="margin-right:20px">
         <button *roles="['ROLE_SYSTEM_ADMIN', 'ROLE_GROUP_MANAGER']" [routerLink]="['add']" class="btn btn-primary"
-                role="button">{{ 'DOMAINS.ADD_BUTTON' | translate }}
+                >{{ 'DOMAINS.ADD_BUTTON' | translate }}
         </button>
     </div>
     <div *roles="['ROLE_SYSTEM_ADMIN']" class="flex">
-        <p-checkbox id="showNotActive" [binary]="true" [(ngModel)]=" showNotActive" class="flex"></p-checkbox>
+        <p-checkbox id="showNotActive" [binary]="true" [(ngModel)]="showNotActive" class="flex"></p-checkbox>
         <label for="showNotActive" style="color: var(--p-text-0)"> {{ 'DOMAINS.NOTACTIVE' | translate }}</label>
     </div>
 </div>
@@ -27,22 +28,22 @@
              [sortField]="paginationSettings.sortField" [sortOrder]="paginationSettings.sortOrder === 'asc' ? 1 : -1">
         <ng-template pTemplate="header">
             <tr>
-                <th pSortableColumn="codename">
+                <th scope="col" pSortableColumn="codename">
                     {{ 'DOMAINS.CODE_NAME' | translate }}
                     <p-sortIcon field="codename"></p-sortIcon>
                 </th>
-                <th pSortableColumn="name">
+                <th scope="col" pSortableColumn="name">
                     {{ 'DOMAINS.NAME' | translate }}
                     <p-sortIcon field="name"></p-sortIcon>
                 </th>
-                <th style="width: 20%">
+                <th scope="col" style="width: 20%">
                     {{ 'DOMAINS.LIMIT' | translate }}
                 </th>
-                <th pSortableColumn="active">
+                <th scope="col" pSortableColumn="active">
                     {{ 'DOMAINS.ACTIVATE' | translate }}
                     <p-sortIcon field="active"></p-sortIcon>
                 </th>
-                <th></th>
+                <th scope="col"></th>
             </tr>
         </ng-template>
         <ng-template pTemplate="body" let-domain>
@@ -71,7 +72,8 @@
                     <td class="text-right">
                         <button type="button" *roles="['ROLE_SYSTEM_ADMIN', 'ROLE_OPERATOR', 'ROLE_GROUP_MANAGER']"
                                 class="dropdown-button"
-                                (click)="openRowMenu($event, domain)">
+                                (click)="openRowMenu($event, domain)"
+                                (keydown)="onRowMenuKeydown($event, domain)">
                             <i class="pi pi-cog" style="font-size: 1.4rem; color: var(--p-text-0)"></i>
                         </button>
                         <p-menu #rowMenu [popup]="true" appendTo="body" [model]="rowMenuItems"></p-menu>
@@ -83,6 +85,6 @@
 </div>
 
 <nmaas-removal-confirmation-modal [object]="domainToRemove" [disableButton]="false"
-                                  (onConfirm)="softRemoveDomain(domainToRemove.id)"
+                                  (confirm)="softRemoveDomain(domainToRemove.id)"
                                   [header]="'DOMAIN_DETAILS.MODAL.HEADER'"
                                   [description]="'DOMAIN_DETAILS.MODAL.DESCRIPTION'"></nmaas-removal-confirmation-modal>

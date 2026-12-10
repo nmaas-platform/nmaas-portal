@@ -1,9 +1,8 @@
-import {ComponentFixture, fakeAsync, TestBed, tick} from '@angular/core/testing';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { WebhookListComponent } from './webhook-list.component';
 import { WebhookService } from '../../../../service/webhook.service';
 import {BehaviorSubject, of} from 'rxjs';
-import { ModalComponent } from '../../../../shared';
 import { Webhook, WebhookType } from '../../../../model/webhook';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import {ToastContainerComponent} from '../../../../shared/toast-container/toast-container.component';

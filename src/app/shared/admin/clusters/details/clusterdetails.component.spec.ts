@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { ClusterDetailsComponent } from './clusterdetails.component';
 import {FormsModule} from '@angular/forms';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter} from '@angular/router';
 import {MissingTranslationHandler,   TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {CustomMissingTranslationService} from '../../../../i18n/custommissingtranslation.service';
 import { ClusterManagerService } from '../../../../service/cluster-manager.service';
@@ -17,7 +17,6 @@ class TranslateFakeLoader implements TranslateLoader {
 describe('ClusterDetailsComponent', () => {
     let component: ClusterDetailsComponent;
     let fixture: ComponentFixture<ClusterDetailsComponent>;
-    let clusterService: jasmine.SpyObj<ClusterManagerService>;
 
 
     beforeEach(waitForAsync(() => {
@@ -28,7 +27,6 @@ describe('ClusterDetailsComponent', () => {
             declarations: [ ClusterDetailsComponent ],
             imports: [
                 FormsModule,
-                RouterTestingModule,
                 TranslateModule.forRoot({
                     missingTranslationHandler: {provide: MissingTranslationHandler, useClass: CustomMissingTranslationService},
                     loader: {
@@ -37,12 +35,10 @@ describe('ClusterDetailsComponent', () => {
                     }
                 })],
                 providers: [
+                    provideRouter([]),
                     { provide: ClusterManagerService, useValue: clusterServiceSpy } ]
         })
             .compileComponents();
-
-            clusterService = TestBed.inject(ClusterManagerService) as jasmine.SpyObj<ClusterManagerService>;
-
     }));
 
     beforeEach(() => {

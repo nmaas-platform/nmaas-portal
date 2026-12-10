@@ -35,12 +35,12 @@ export class ClusterDetailsComponent extends BaseComponent {
     public error: string;
 
     @Output()
-    public onSave: EventEmitter<Cluster> = new EventEmitter<Cluster>();
+    public save: EventEmitter<Cluster> = new EventEmitter<Cluster>();
 
     @Output()
-    public onDelete: EventEmitter<string> = new EventEmitter<string>();
+    public delete: EventEmitter<string> = new EventEmitter<string>();
 
-    constructor(private router: Router, private clusterService: ClusterManagerService) {
+    constructor(private readonly router: Router, private readonly clusterService: ClusterManagerService) {
         super();
         this.initializeMaps();
     }
@@ -58,18 +58,18 @@ export class ClusterDetailsComponent extends BaseComponent {
     }
 
     public submit(): void {
-        this.onSave.emit(this.cluster);
+        this.save.emit(this.cluster);
     }
 
     public remove(clusterName: string) {
-        this.onDelete.emit(clusterName);
+        this.delete.emit(clusterName);
     }
 
     public removeNetwork(id) {
         this.cluster.externalNetworks.splice(
             this.cluster.externalNetworks.findIndex(
                 function (i) {
-                    return i.id = id;
+                    return i.id === id;
                 }), 1);
     }
 

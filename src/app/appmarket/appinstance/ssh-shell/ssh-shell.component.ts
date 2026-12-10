@@ -31,7 +31,7 @@ export class SshShellComponent implements OnInit, AfterViewInit, OnDestroy {
 
     @ViewChild('term', {static: true}) child: NgTerminal;
 
-    constructor(private shellClientService: ShellClientService) {
+    constructor(private readonly shellClientService: ShellClientService) {
     }
 
     /**
@@ -39,8 +39,8 @@ export class SshShellComponent implements OnInit, AfterViewInit, OnDestroy {
      * @param sessionId
      */
     private getEvents(sessionId: string): void {
-        this.shellClientService.getServerSentEvent(sessionId).subscribe(
-            event => {
+        this.shellClientService.getServerSentEvent(sessionId).subscribe({
+            next: event => {
                 console.debug('Message:', event)
                 let message = event.data;
                 // this will work only when message containing redundant command is first after sending command
@@ -58,33 +58,33 @@ export class SshShellComponent implements OnInit, AfterViewInit, OnDestroy {
                     this.minPosition = message.length; // set new cursor position so prompt cannot be deleted
                 }
             },
-            sseError => {
+            error: sseError => {
                 console.error('Error during sse connection attempt', sseError);
                 this.sessionId = null;
             }
-        );
+        });
     }
 
     /**
      * creates new session and gets events stream for this session
      */
     public connect(): void {
-        if (this.appInstanceId != null) {
-            this.shellClientService.initConnection(this.appInstanceId, this.podName).subscribe(
-                sessionId => {
-                    this.sessionId = sessionId;
-                    console.log('Connecting, sessionId:', this.sessionId)
-                    this.getEvents(sessionId);
-                },
-                connError => {
-                    console.error(connError);
-                    this.sessionId = null;
-                }
-            );
-            this.line = '';
-        } else {
-            console.error('App instance id is undefined')
+        if (this.appInstanceId == null) {
+            console.error('App instance id is undefined');
+            return;
         }
+        this.shellClientService.initConnection(this.appInstanceId, this.podName).subscribe({
+            next: sessionId => {
+                this.sessionId = sessionId;
+                console.log('Connecting, sessionId:', this.sessionId)
+                this.getEvents(sessionId);
+            },
+            error: connError => {
+                console.error(connError);
+                this.sessionId = null;
+            }
+        });
+        this.line = '';
     }
 
     public disconnect(): void {
@@ -158,7 +158,7 @@ export class SshShellComponent implements OnInit, AfterViewInit, OnDestroy {
 
         // terminal is available now
         // default handler with enhancement
-        this.child.keyEventInput.subscribe(e => {
+        this.child.onKey().subscribe(e => {
 
             const ev = e.domEvent;
             const printable = !ev.altKey && !ev.ctrlKey && !ev.metaKey;
@@ -172,19 +172,19 @@ export class SshShellComponent implements OnInit, AfterViewInit, OnDestroy {
                 } else {
                     this.shellClientService.sendCommand(this.sessionId, {
                         'command': this.line
-                    }).subscribe(
-                        data => {
+                    }).subscribe({
+                        next: () => {
                             console.log('Command sent', this.line);
                         },
-                        error => {
+                        error: error => {
                             console.error(error);
                         }
-                    );
+                    });
                     this.line = '';
                     cursorPosition = 0;
                 }
                 this.child.write('\r\n');
-            } else if (e.key === String.fromCharCode(127)) { // backspace (DEL) for some reason this is ascii 127 instead of 8
+            } else if (e.key === String.fromCodePoint(127)) { // backspace (DEL) for some reason this is ascii 127 instead of 8
                 // ev.keyCode === 8
                 // Do not delete the prompt
                 if (cursorPosition > 0) {
@@ -197,7 +197,7 @@ export class SshShellComponent implements OnInit, AfterViewInit, OnDestroy {
                 }
             } else if (printable) { // standard
                 // extend definition of printable characters
-                const code = e.key.charCodeAt(0)
+                const code = e.key.codePointAt(0)
                 console.debug('new char entered', code)
                 // ascii printable characters
                 if (32 <= code && code <= 126) {

@@ -72,11 +72,11 @@
                             </div>
                         </div>
                         <div class="grid col-12">
-                            <label for="state"
+                            <label for="stateSince"
                                    class="col-2 control-label">{{ 'CLUSTERS.STATE_SINCE' | translate }}</label>
                             <div class="col-8">
                                 <div >
-                                    <input pInputText type="text" class="form-control" id="state" name="state"
+                                    <input pInputText type="text" class="form-control" id="stateSince" name="stateSince"
                                            [ngModel]="formatDate(cluster.currentStateSince)" [disabled]="true">
                                 </div>
                             </div>
@@ -510,8 +510,6 @@
                             </button>
                         }
                     </div>
-                    <!-- <button
-                  class="btn btn-primary">{{ 'CLUSTERS.SUBMIT_BUTTON' | translate }}</button> -->
                 </form>
             }
         </div>

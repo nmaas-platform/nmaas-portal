@@ -23,9 +23,8 @@ export class LeftMenuComponent implements OnInit {
   userName;
   darkMode;
 
-  constructor(private toast: ToastContainerComponent,
+  constructor(private readonly toast: ToastContainerComponent,
     public router: Router,
-    private readonly activeRoute: ActivatedRoute,
     public authService: AuthService,
     protected profileService: ProfileService) {
     this.items = [

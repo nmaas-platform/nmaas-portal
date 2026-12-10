@@ -3,7 +3,7 @@ import {ApplicationBase} from '../../../../model/application-base';
 import {AppsService, ConfigurationService} from '../../../../service';
 import {AppdeploymentService} from '../../appdeployment.service';
 import {ActivatedRoute, Router} from '@angular/router';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 
 @Component({
     selector: 'app-appselection',
@@ -26,7 +26,7 @@ export class AppdeploymentComponent implements OnInit {
 
   constructor(private readonly appService: AppsService,
               private readonly deployService: AppdeploymentService,
-              private router: Router,
+              private readonly router: Router,
               private readonly configuration: ConfigurationService,
               private readonly route: ActivatedRoute) { }
 

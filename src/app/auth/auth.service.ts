@@ -20,8 +20,20 @@ export class DomainRoles {
     }
 
     public hasRole(role: string): boolean {
-        return (this.roles == null ? false : this.roles.indexOf(role) >= 0);
+        return (this.roles == null ? false : this.roles.includes(role));
     }
+}
+
+export interface OidcApprovalRequest {
+    oidcToken: string;
+    email: string;
+    password: string;
+    uuid: string;
+    firstName: string;
+    lastName: string;
+    username: string;
+    isAupChecked: boolean;
+    isPnChecked: boolean;
 }
 
 @Injectable()
@@ -315,28 +327,20 @@ export class AuthService {
         )
     }
 
-    public approveAupAndPn(oidcToken: string,
-                           email: string,
-                           password: string,
-                           uuid: string,
-                           firstName: string,
-                           lastName: string,
-                           username: string,
-                           isAupChecked: boolean,
-                           isPnChecked: boolean): Observable<boolean> {
+    public approveAupAndPn(approval: OidcApprovalRequest): Observable<boolean> {
         const headers = new HttpHeaders({'Content-Type': 'application/json', 'Accept': 'application/json'});
         return this.http.post(this.appConfig.config.apiUrl + '/oidc/approvals',
             JSON.stringify(
                 {
-                    'oidcToken': oidcToken,
-                    'email': email,
-                    'password': password,
-                    'uuid': uuid,
-                    'firstName': firstName,
-                    'lastName': lastName,
-                    'username': username,
-                    'isAupApprove': isAupChecked,
-                    'isPnApprove': isPnChecked
+                    'oidcToken': approval.oidcToken,
+                    'email': approval.email,
+                    'password': approval.password,
+                    'uuid': approval.uuid,
+                    'firstName': approval.firstName,
+                    'lastName': approval.lastName,
+                    'username': approval.username,
+                    'isAupApprove': approval.isAupChecked,
+                    'isPnApprove': approval.isPnChecked
                 }
             ),
             {headers: headers}).pipe(
@@ -403,14 +407,7 @@ export class AuthService {
                 }
             }),
             catchError((error) => {
-                let message: string;
-                if (error.error['message']) {
-                    message = error.error['message'];
-                } else {
-                    message = 'Server error';
-                }
-
-                return observableThrowError(error);
+                return observableThrowError(() => error);
             }));
     }
 
@@ -468,7 +465,7 @@ export class AuthService {
      * instead of navigating the test runner away.
      */
     private navigateTo(url: string): void {
-        window.location.href = url;
+        globalThis.location.href = url;
     }
 
     get isLoggedIn$(): Observable<boolean> {

@@ -1,4 +1,4 @@
-import {Component, OnInit, ViewChild} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {UserService} from '../../service';
 import {ActivatedRoute, Router} from '@angular/router';
 import {User} from '../../model';
@@ -29,18 +29,18 @@ export class PasswordResetComponent implements OnInit {
 
     public showLoading = false;
 
-    constructor(private fb: UntypedFormBuilder,
-                private userService: UserService,
-                private router: Router,
-                private route: ActivatedRoute,
-                private recaptchaV3Service: ReCaptchaV3Service) {
+    constructor(private readonly fb: UntypedFormBuilder,
+                private readonly userService: UserService,
+                private readonly router: Router,
+                private readonly route: ActivatedRoute,
+                private readonly recaptchaV3Service: ReCaptchaV3Service) {
         this.form = fb.group(
             {
                 newPassword: ['', [Validators.required, Validators.minLength(6)]],
                 confirmPassword: ['', Validators.required]
             },
             {
-                validator: PasswordValidator.match
+                validators: PasswordValidator.match
             });
     }
 
@@ -48,7 +48,7 @@ export class PasswordResetComponent implements OnInit {
         this.route.params.subscribe(params => {
             this.token = params['token'];
             this.userService.validateResetRequest(params['token'])
-                .subscribe(result => this.user = result, error1 => this.errorMessage = error1.message);
+                .subscribe({next: result => this.user = result, error: error1 => this.errorMessage = error1.message});
         });
     }
 
@@ -63,13 +63,13 @@ export class PasswordResetComponent implements OnInit {
                 this.showLoading = true;
                 this.passwordReset.password = this.form.controls['newPassword'].value;
                 this.passwordReset.token = this.token;
-                this.userService.resetPassword(this.passwordReset, captchaToken).subscribe(
-                    () => {
+                this.userService.resetPassword(this.passwordReset, captchaToken).subscribe({
+                    next: () => {
                         this.showLoading = false;
                         this.router.navigate(['/'])
                     },
-                    err => this.errorMessage = err.message
-                );
+                    error: err => this.errorMessage = err.message
+                });
             });
         }
     }

@@ -2,10 +2,10 @@
 
 import {TestBed, waitForAsync} from '@angular/core/testing';
 import {AppComponent} from './app.component';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter} from '@angular/router';
 import {AppConfigService, ConfigurationService} from './service';
 import {MissingTranslationHandler, TranslateLoader, TranslateModule, TranslateService} from '@ngx-translate/core';
-import {Observable, of} from 'rxjs';
+import {EMPTY, Observable, of} from 'rxjs';
 import {Configuration} from './model/configuration';
 import {CustomMissingTranslationService} from './i18n/custommissingtranslation.service';
 import {AuthService} from './auth/auth.service';
@@ -37,22 +37,17 @@ class MockConfigurationService {
     }
 
     public getConfiguration(): Observable<Configuration> {
-        return of<Configuration>();
+        return EMPTY;
     }
 
     public updateConfiguration(configuration: Configuration): Observable<any> {
-        return of<Configuration>();
+        return EMPTY;
     }
 }
 
 class MockAppConfigService {
     config: any;
-  
-    constructor() { }
-  
-    public load() {
-    }
-  
+
     public getApiUrl(): string {
       return '';
     }
@@ -94,8 +89,7 @@ describe('App: NmaasPortal', () => {
         CUSTOM_ELEMENTS_SCHEMA,
         NO_ERRORS_SCHEMA
     ],
-    imports: [RouterTestingModule,
-        TranslateModule.forRoot({
+    imports: [TranslateModule.forRoot({
             missingTranslationHandler: { provide: MissingTranslationHandler, useClass: CustomMissingTranslationService },
             loader: {
                 provide: TranslateLoader,
@@ -111,6 +105,7 @@ describe('App: NmaasPortal', () => {
         }),
         SharedModule],
     providers: [
+        provideRouter([]),
         { provide: AppConfigService, useClass: MockAppConfigService },
         { provide: ConfigurationService, useClass: MockConfigurationService },
         TranslateService,

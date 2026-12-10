@@ -44,12 +44,12 @@ export class RegistrationComponent implements OnInit {
 
   private readonly language: string = '';
 
-  constructor(private fb: UntypedFormBuilder,
-              private registrationService: RegistrationService,
-              private appConfig: AppConfigService,
-              private translate: TranslateService,
-              private recaptchaV3Service: ReCaptchaV3Service,
-              private configurationService: ConfigurationService) {
+  constructor(private readonly fb: UntypedFormBuilder,
+              private readonly registrationService: RegistrationService,
+              private readonly appConfig: AppConfigService,
+              private readonly translate: TranslateService,
+              private readonly recaptchaV3Service: ReCaptchaV3Service,
+              private readonly configurationService: ConfigurationService) {
     this.registrationForm = fb.group(
       {
         username: ['', [Validators.required, Validators.minLength(3)]],
@@ -63,7 +63,7 @@ export class RegistrationComponent implements OnInit {
           privacyPolicyAccepted: [false],
       },
       {
-        validator: PasswordValidator.match
+        validators: PasswordValidator.match
       });
 
   }
@@ -87,40 +87,37 @@ export class RegistrationComponent implements OnInit {
               this.submitted = true;
               this.success = false;
               this.errorMessage = this.translate.instant('GENERIC_MESSAGE.TERMS_OF_USER_MESSAGE');
-          } else {
-              if (this.registrationForm.valid) {
-                  this.sending = true;
-                  const registration: Registration = new Registration(
-                      this.registrationForm.controls['username'].value,
-                      this.registrationForm.controls['newPassword'].value,
-                      this.registrationForm.controls['email'].value,
-                      this.registrationForm.controls['firstname'].value,
-                      this.registrationForm.controls['lastname'].value,
-                      this.registrationForm.controls['domainId'].value,
-                      true,
-                      this.registrationForm.controls['privacyPolicyAccepted'].value,
-                  );
-                  this.registrationService.register(registration, captchaToken).subscribe(
-                      (result) => {
-                          this.registrationForm.reset();
-                          this.sending = false;
-                          this.submitted = true;
-                          this.success = true;
-                          this.modal.show();
-                      },
-                      (err) => {
-                          this.sending = false;
-                          this.submitted = true;
-                          this.success = false;
-                          this.errorMessage = this.translate.instant(this.getMessage(err));
-                      },
-                      () => {
-                          this.sending = false;
-                          this.submitted = true;
-                      }
-                  );
-
-              }
+          } else if (this.registrationForm.valid) {
+              this.sending = true;
+              const registration: Registration = new Registration({
+                  username: this.registrationForm.controls['username'].value,
+                  password: this.registrationForm.controls['newPassword'].value,
+                  email: this.registrationForm.controls['email'].value,
+                  firstname: this.registrationForm.controls['firstname'].value,
+                  lastname: this.registrationForm.controls['lastname'].value,
+                  domainId: this.registrationForm.controls['domainId'].value,
+                  termsOfUseAccepted: true,
+                  privacyPolicyAccepted: this.registrationForm.controls['privacyPolicyAccepted'].value,
+              });
+              this.registrationService.register(registration, captchaToken).subscribe({
+                  next: (result) => {
+                      this.registrationForm.reset();
+                      this.sending = false;
+                      this.submitted = true;
+                      this.success = true;
+                      this.modal.show();
+                  },
+                  error: (err) => {
+                      this.sending = false;
+                      this.submitted = true;
+                      this.success = false;
+                      this.errorMessage = this.translate.instant(this.getMessage(err));
+                  },
+                  complete: () => {
+                      this.sending = false;
+                      this.submitted = true;
+                  }
+              });
           }
       });
 
@@ -134,6 +131,17 @@ export class RegistrationComponent implements OnInit {
   }
 
   private getMessage(err: any): string {
-      return err['message'] === 'Domain not found' ? 'REGISTRATION.DOMAIN_NOT_FOUND_MESSAGE' : err['message'] === 'Captcha validation has failed' ? 'GENERIC_MESSAGE.NOT_ROBOT_ERROR_MESSAGE' : err['message'] === 'User already exists' ? 'REGISTRATION.USER_ALREADY_EXISTS_MESSAGE' : err['status'] === 406 ? 'REGISTRATION.INVALID_INPUT_DATA' : 'GENERIC_MESSAGE.UNAVAILABLE_MESSAGE';
+      switch (err['message']) {
+          case 'Domain not found':
+              return 'REGISTRATION.DOMAIN_NOT_FOUND_MESSAGE';
+          case 'Captcha validation has failed':
+              return 'GENERIC_MESSAGE.NOT_ROBOT_ERROR_MESSAGE';
+          case 'User already exists':
+              return 'REGISTRATION.USER_ALREADY_EXISTS_MESSAGE';
+      }
+      if (err['status'] === 406) {
+          return 'REGISTRATION.INVALID_INPUT_DATA';
+      }
+      return 'GENERIC_MESSAGE.UNAVAILABLE_MESSAGE';
   }
 }

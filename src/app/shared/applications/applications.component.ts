@@ -1,6 +1,5 @@
 import {AppSubscription} from '../../model';
-import {AppConfigService, AppInstanceService, DomainService} from '../../service';
-import {AppsService} from '../../service';
+import {AppConfigService, AppInstanceService, AppsService, DomainService} from '../../service';
 import {AppSubscriptionsService} from '../../service/appsubscriptions.service';
 import {UserDataService} from '../../service/userdata.service';
 import {ListType} from '../common/listtype';
@@ -63,12 +62,12 @@ export class ApplicationsViewComponent implements OnInit, OnChanges {
     private popStats: any = {};
     public showSubscribed = false;
 
-    constructor(private appsService: AppsService,
-                private appSubsService: AppSubscriptionsService,
-                private userDataService: UserDataService,
-                private appConfig: AppConfigService,
-                private domainService: DomainService,
-                private instanceService: AppInstanceService) {
+    constructor(private readonly appsService: AppsService,
+                private readonly appSubsService: AppSubscriptionsService,
+                private readonly userDataService: UserDataService,
+                private readonly appConfig: AppConfigService,
+                private readonly domainService: DomainService,
+                private readonly instanceService: AppInstanceService) {
     }
 
     ngOnInit() {
@@ -117,7 +116,7 @@ export class ApplicationsViewComponent implements OnInit, OnChanges {
     protected updateSelected() {
 
         let subscriptions: Observable<AppSubscription[]>;
-        if (!(this.domainId === undefined || this.domainId === 0 || this.domainId === this.appConfig.getNmaasGlobalDomainId())) {
+        if (this.domainId !== undefined && this.domainId !== 0 && this.domainId !== this.appConfig.getNmaasGlobalDomainId()) {
             subscriptions = this.appSubsService.getAllByDomain(this.domainId);
         }
 
@@ -126,8 +125,8 @@ export class ApplicationsViewComponent implements OnInit, OnChanges {
 
                 const selected: Set<number> = new Set<number>();
 
-                for (let i = 0; i < appSubs.length; i++) {
-                    selected.add(appSubs[i].applicationId);
+                for (const appSub of appSubs) {
+                    selected.add(appSub.applicationId);
                 }
 
                 this.selected = of<Set<number>>(selected);
@@ -139,9 +138,7 @@ export class ApplicationsViewComponent implements OnInit, OnChanges {
     }
 
     protected doSearch(): void {
-        if (this.copy_applications == null) {
-            this.copy_applications = this.applications
-        }
+        this.copy_applications ??= this.applications;
         this.applications = this.copy_applications;
         const tag = this.searchedTag.toLocaleLowerCase();
         const typed = this.searchedAppName.toLocaleLowerCase();
@@ -157,7 +154,7 @@ export class ApplicationsViewComponent implements OnInit, OnChanges {
                     if (tag === 'all') { // if all tags than return all
                         res = apps;
                     } else { // filter by tag
-                        res = apps.filter(a => a.tags.map(t => t.name.toLocaleLowerCase()).find(t => t.includes(tag)) != null)
+                        res = apps.filter(a => a.tags.map(t => t.name.toLocaleLowerCase()).some(t => t.includes(tag)))
                     } // filter by name
                     return res.filter(a => a.name.toLocaleLowerCase().includes(typed));
                 }

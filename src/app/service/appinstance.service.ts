@@ -181,12 +181,12 @@ export class AppInstanceService extends GenericDataService {
         return this.post<number, any>((this.getUrl() + appInstanceId + '/upgrade/' + targetApplicationId), appInstanceId);
     }
 
-    public updateAutoUpgrades(appInstanceId: number, autoUpgradesEnabled: boolean): Observable<any> {
-        if (autoUpgradesEnabled) {
-            return this.post<number, any>((this.getUrl() + appInstanceId + '/enableAutoUpgrades'), appInstanceId);
-        } else {
-            return this.post<number, any>((this.getUrl() + appInstanceId + '/disableAutoUpgrades'), appInstanceId);
-        }
+    public enableAutoUpgrades(appInstanceId: number): Observable<any> {
+        return this.post<number, any>((this.getUrl() + appInstanceId + '/enableAutoUpgrades'), appInstanceId);
+    }
+
+    public disableAutoUpgrades(appInstanceId: number): Observable<any> {
+        return this.post<number, any>((this.getUrl() + appInstanceId + '/disableAutoUpgrades'), appInstanceId);
     }
 
     public getRunningAppInstances(domainId: number): Observable<AppInstance[]> {

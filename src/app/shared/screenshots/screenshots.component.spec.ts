@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
-import {RouterTestingModule} from '@angular/router/testing';
 import {ScreenshotsComponent} from './screenshots.component';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {AppsService} from '../../service';
@@ -31,8 +30,7 @@ describe('ScreenshotsComponent', () => {
     declarations: [
         ScreenshotsComponent,
     ],
-    imports: [RouterTestingModule,
-        PipesModule,
+    imports: [PipesModule,
         TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,

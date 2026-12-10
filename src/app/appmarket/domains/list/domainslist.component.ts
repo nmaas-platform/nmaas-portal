@@ -3,13 +3,13 @@ import { Domain } from '../../../model/domain';
 import { Role } from '../../../model/userrole';
 import { DomainService } from '../../../service/domain.service';
 import { ChangeDetectorRef, Component, OnInit, QueryList, ViewChild, ViewChildren, OnDestroy } from '@angular/core'; // Added OnDestroy
-import { Observable, Subject } from 'rxjs'; // Added Subject
-import { map, debounceTime, distinctUntilChanged } from 'rxjs/operators'; // Added debounceTime, distinctUntilChanged
+import {  Subject } from 'rxjs'; // Added Subject
+import {  debounceTime, distinctUntilChanged } from 'rxjs/operators'; // Added debounceTime, distinctUntilChanged
 import { TranslateService } from '@ngx-translate/core';
 import { ModalComponent } from '../../../shared';
 import { SortableHeaderDirective, SortColumn, SortDirection } from '../../../service/sort-domain.directive';
 import { RemovalConfirmationModalComponent } from '../modals/removal-confirmation-modal/removal-confirmation-modal.component';
-import { Paginator } from '@openng/optimus-ui/paginator';
+import { TableLazyLoadEvent } from '@openng/optimus-ui/table';
 import { Page, PaginationSettings, OptimusLazyLoadEvent } from '../../../service/page';
 import {Menu} from '@openng/optimus-ui/menu';
 import {MenuItem} from '@openng/optimus-ui/api';
@@ -53,13 +53,13 @@ export class DomainsListComponent implements OnInit, OnDestroy { // Implemented 
     @ViewChildren(SortableHeaderDirective)
     headers: QueryList<SortableHeaderDirective>;
 
-    private lazyLoadSubject = new Subject<OptimusLazyLoadEvent>();
-    private debounceTimeMs = 300; // Debounce time in milliseconds (e.g., 300ms)
+    private readonly lazyLoadSubject = new Subject<OptimusLazyLoadEvent>();
+    private readonly debounceTimeMs = 300; // Debounce time in milliseconds (e.g., 300ms)
 
     constructor(protected domainService: DomainService,
                 protected authService: AuthService,
                 public translate: TranslateService,
-                private cdr: ChangeDetectorRef) {
+                private readonly cdr: ChangeDetectorRef) {
     }
 
     ngOnInit() {
@@ -92,8 +92,12 @@ export class DomainsListComponent implements OnInit, OnDestroy { // Implemented 
         this.domainService.setUpdateRequiredFlag(true);
     }
 
-    public getStateLabel(active: boolean): string {
-        return active ? this.translate.instant('DOMAINS.DISABLE_BUTTON') : this.translate.instant('DOMAINS.ENABLE_BUTTON');
+    public getDisableStateLabel(): string {
+        return this.translate.instant('DOMAINS.DISABLE_BUTTON');
+    }
+
+    public getEnableStateLabel(): string {
+        return this.translate.instant('DOMAINS.ENABLE_BUTTON');
     }
 
     openRemovalModal(domain: Domain) {
@@ -126,7 +130,11 @@ export class DomainsListComponent implements OnInit, OnDestroy { // Implemented 
 
             // Sort field/order should always be set from event if available.
             this.paginationSettings.sortField = event.sortField || 'id'; // Default to 'id' if Optimus UI sends null/undefined
-            this.paginationSettings.sortOrder = event.sortOrder === 1 ? 'asc' : (event.sortOrder === -1 ? 'desc' : 'asc'); // Default to 'asc'
+            let sortOrder: 'asc' | 'desc' = 'asc'; // Default to 'asc'
+            if (event.sortOrder === -1) {
+                sortOrder = 'desc';
+            }
+            this.paginationSettings.sortOrder = sortOrder;
 
             // You can also move filters from the Optimus UI event to paginationSettings.filters if you use built-in column filters
         }
@@ -177,8 +185,15 @@ export class DomainsListComponent implements OnInit, OnDestroy { // Implemented 
 
     // Method called directly by the onLazyLoad event from p-table
     // Optimus UI p-table emits an event that matches the OptimusLazyLoadEvent interface
-    onTableLazyLoad(event: OptimusLazyLoadEvent): void {
-        this.lazyLoadSubject.next(event); // Emit the event to the Subject
+    onTableLazyLoad(event: TableLazyLoadEvent): void {
+        // normalize optional p-table fields into the required OptimusLazyLoadEvent shape
+        this.lazyLoadSubject.next({
+            first: event.first ?? 0,
+            rows: event.rows ?? this.paginationSettings.maxItemsOnPage,
+            sortField: typeof event.sortField === 'string' ? event.sortField : undefined,
+            sortOrder: event.sortOrder ?? undefined,
+            filters: event.filters ?? {}
+        });
     }
 
     applyFilter(): void {
@@ -206,11 +221,12 @@ export class DomainsListComponent implements OnInit, OnDestroy { // Implemented 
         });
     }
 
-    onSearchValueChange(event: any): void {
+    onSearchValueChange(): void {
         if ((!this.searchValue || this.searchValue.trim() === '') ){
             this.clearFilter(); // Call clearFilter if the search field is empty
+        } else {
+            this.applyFilter();
         }
-
     }
 
     openRowMenu(event: Event, domain: Domain) {
@@ -223,7 +239,7 @@ export class DomainsListComponent implements OnInit, OnDestroy { // Implemented 
                 routerLink: ['edit', domain.id]
             },
             {
-                label: this.getStateLabel(domain.active),
+                label: domain.active ? this.getDisableStateLabel() : this.getEnableStateLabel(),
                 visible: this.authService.hasRole('ROLE_SYSTEM_ADMIN'),
                 command: () => this.changeState(domain)
             },
@@ -235,6 +251,14 @@ export class DomainsListComponent implements OnInit, OnDestroy { // Implemented 
         ];
 
         this.rowMenu.toggle(event);
+    }
+
+    onRowMenuKeydown(event: KeyboardEvent, domain: Domain): void {
+        if (event.key === 'Enter') {
+            // suppress the click the browser synthesizes for Enter, so the menu toggles only once
+            event.preventDefault();
+            this.openRowMenu(event, domain);
+        }
     }
 
 

@@ -24,7 +24,7 @@
   (submit)="onSubmit($event.data)"></formio>
 }
 
-<nmaas-modal (click)="modal.hide()">
+<nmaas-modal (click)="modal.hide()" (keydown)="modal.hide()">
   <div class="nmaas-modal-header">{{'CONTACT_FORM.MODAL.TITLE' | translate}}</div>
   <div class="nmaas-modal-body">
     {{ 'CONTACT_FORM.MODAL.MESSAGE' | translate }}

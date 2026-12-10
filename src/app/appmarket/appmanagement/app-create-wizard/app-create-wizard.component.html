@@ -16,8 +16,9 @@
                 <h4>{{ 'APPS_WIZARD.FIRST_PAGE_HEADER' | translate }}</h4>
                 {{ 'APPS_WIZARD.FIRST_PAGE_MESSAGE' | translate }}
             </div>
-            <input type="checkbox" [checked]="rulesAccepted"
-                   (click)="changeRulesAcceptedFlag()"> {{ 'APPS_WIZARD.ACCEPT_RULES_CHECKBOX' | translate }}
+            <input type="checkbox" id="rulesAccepted" [checked]="rulesAccepted"
+                   (change)="changeRulesAcceptedFlag()">
+            <label for="rulesAccepted">{{ 'APPS_WIZARD.ACCEPT_RULES_CHECKBOX' | translate }}</label>
         </div>
         <button type="button" class="btn btn-primary pull-right" (click)="nextStep()" [disabled]="!rulesAccepted"
                 [tooltipDisabled]="rulesAccepted" pTooltip="{{'APPS_WIZARD.ACCEPT_RULES_TOOLTIP' | translate}}"
@@ -529,7 +530,7 @@
                                 }
                             </ul>
                         }
-                        <button class="btn btn-primary" role="button"
+                        <button class="btn btn-primary"
                                 (click)="addNewStorageVolume()">{{ 'APPS_WIZARD.NEW_STORAGE_VOLUME' | translate }}
                         </button>
                     </div>
@@ -547,7 +548,7 @@
                                 }
                             </ul>
                         }
-                        <button class="btn btn-primary" role="button"
+                        <button class="btn btn-primary"
                                 (click)="addNewAccessMethod()">{{ 'APPS_WIZARD.NEW_ACCESS_METHOD' | translate }}
                         </button>
                     </div>
@@ -632,7 +633,7 @@
                                                     pTooltip="{{'APPS_WIZARD.TERMS_CONTENT_TOOLTIP' | translate}}"
                                                     tooltipPosition="bottom"
                                                     [showDelay]="50"></textarea>
-                                        <button role="button" class="btn btn-primary"
+                                        <button class="btn btn-primary"
                                                 (click)="changeTermsAcceptanceInForms()">{{ 'APPS_WIZARD.TERMS_CONTENT_BUTTON' | translate }}
                                         </button>
                                     </div>

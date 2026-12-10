@@ -15,9 +15,7 @@ function roleConvert(role: string | Role): Role {
 }
 
 function userHasRequiredRoles(user: User, roles: Role[]): boolean {
-  return user.roles
-      .map(role => roleConvert(role.role))
-      .find(role => roles.find(r => r === role) !== undefined) !== undefined
+  return user.roles.some(role => roles.includes(roleConvert(role.role)))
 }
 
 @Component({

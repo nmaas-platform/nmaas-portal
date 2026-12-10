@@ -67,15 +67,17 @@ export class SsoFirstLoginComponent implements OnInit, OnDestroy {
 
     public submit() {
         this.authService.approveAupAndPn(
-            this.token,
-            this.user.email,
-            null,
-            this.uuid,
-            this.user.firstname,
-            this.user.lastname,
-            this.user.username,
-            this.checkboxAUP,
-            this.checkboxPN
+            {
+                oidcToken: this.token,
+                email: this.user.email,
+                password: null,
+                uuid: this.uuid,
+                firstName: this.user.firstname,
+                lastName: this.user.lastname,
+                username: this.user.username,
+                isAupChecked: this.checkboxAUP,
+                isPnChecked: this.checkboxPN
+            }
         ).subscribe({
             next: () => {
                 this.router.navigate(['/']);

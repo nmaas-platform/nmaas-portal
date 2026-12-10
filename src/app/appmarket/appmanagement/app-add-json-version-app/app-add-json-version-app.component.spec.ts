@@ -3,7 +3,6 @@ import { AppAddJsonVersionAppComponent } from './app-add-json-version-app.compon
 import { AppsService } from '../../../service';
 import { Router } from '@angular/router';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { RouterTestingModule } from '@angular/router/testing';
 import {  TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { of, throwError } from 'rxjs';
@@ -29,8 +28,7 @@ describe('AppAddJsonVersionAppComponent', () => {
     await TestBed.configureTestingModule({
     declarations: [AppAddJsonVersionAppComponent, ModalComponent],
     schemas: [NO_ERRORS_SCHEMA],
-    imports: [RouterTestingModule,
-        TranslateModule.forRoot({
+    imports: [TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader

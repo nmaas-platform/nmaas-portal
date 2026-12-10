@@ -1,7 +1,6 @@
 import {TemplateRef, ViewContainerRef} from "@angular/core";
 import {Role} from "../model/userrole";
 import {DomainRolesDirective} from "./domain-roles.directive";
-import {AuthService} from "../auth/auth.service";
 
 describe('Domain Roles Directive test', () => {
 

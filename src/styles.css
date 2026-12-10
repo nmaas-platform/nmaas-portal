@@ -118,10 +118,10 @@ p {
     padding: 6px 12px;
     font-size: 14px;
     line-height: 1.42857143;
-    color: #555;
-    background-color: #fff;
+    color: var(--p-text-0);
+    background: var(--p-surface-300);
     background-image: none;
-    border: 1px solid #ccc;
+    border: 1px solid var(--p-accent-600);
     border-radius: 4px;
     -webkit-box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075);
     box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075);
@@ -131,14 +131,6 @@ p {
     transition: border-color ease-in-out .15s, -webkit-box-shadow ease-in-out .15s;
     transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
     transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s, -webkit-box-shadow ease-in-out .15s
-}
-
-.form-group-sm .form-control {
-    height: 30px;
-    padding: 5px 10px;
-    font-size: 12px;
-    line-height: 1.5;
-    border-radius: 3px
 }
 
 .p-popover {
@@ -194,7 +186,9 @@ th {
     background-image: linear-gradient(to bottom, #f2dede 0, #e7c3c3);
     filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#fff2dede", endColorstr="#ffe7c3c3", GradientType=0);
     background-repeat: repeat-x;
-    border-color: #dca7a7;
+    color: #a94442;
+    background-color: #f2dede;
+    border-color: #ebccd1;
 }
 
 .alert {
@@ -204,12 +198,6 @@ th {
     margin-bottom: 20px;
     border: 1px solid transparent;
     border-radius: 4px;
-}
-
-.alert-danger {
-    color: #a94442;
-    background-color: #f2dede;
-    border-color: #ebccd1;
 }
 
 .btn-link, .btn-link.active, .btn-link:active, .btn-link[disabled], fieldset[disabled] .btn-link {
@@ -266,13 +254,6 @@ hr {
     }
 }
 
-.form-group-sm .form-control {
-    height: 30px;
-    padding: 5px 10px;
-    font-size: 12px;
-    line-height: 1.5;
-    border-radius: 3px
-}
 .thumbnail {
     display: block;
     padding: 4px;
@@ -298,13 +279,6 @@ hr {
 
 .form-group-sm select[multiple].form-control, .form-group-sm textarea.form-control {
     height: auto
-}
-
-.panel-heading {
-    padding: 10px 15px;
-    border-bottom: 1px solid transparent;
-    border-top-left-radius: 3px;
-    border-top-right-radius: 3px;
 }
 
 .panel-default {
@@ -340,8 +314,6 @@ hr {
 .card {
     color: var(--p-text-0);
     position: relative;
-    display: -webkit-box;
-    display: -ms-flexbox;
     display: flex;
     -webkit-box-orient: vertical;
     -webkit-box-direction: normal;
@@ -358,7 +330,7 @@ hr {
 .card-header {
     padding: .75rem 1.25rem;
     margin-bottom: 0;
-    background-color: rgba(0, 0, 0, .03);
+    background-color: #00000008;
     border-bottom: 1px solid rgba(0, 0, 0, .125);
 }
 
@@ -404,6 +376,7 @@ hr {
     background: var(--p-primary-100);
     cursor: not-allowed;
     opacity: 0.6;
+    color: var(--p-text-100);
 }
 
 .btn-primary[disabled]:hover {
@@ -429,14 +402,10 @@ hr {
     background: var(--p-danger-500);
 }
 
-
-
 .btn-danger-text {
     color: var(--p-danger-600);
     background: transparent;
 }
-
-
 
 .dropdown-menu {
     right: 0;
@@ -564,20 +533,16 @@ body .p-datatable-thead > tr > th.p-datatable-column-sorted {
     color: var(--p-primary-100);
 }
 
-body formio .formio-button-remove-row {
+body .formio-button-remove-row {
     background: var(--p-danger-500);
     display: flex;
     padding: 8px;
 }
 
-body formio .formio-button-remove-row:hover {
+body .formio-button-remove-row:hover {
     background: var(--p-danger-600);
     display: flex;
     padding: 8px;
-}
-
-body .formio-button-remove-row i.fa::before {
-    content: "";
 }
 
 body .formio-button-remove-row i.fa {
@@ -586,10 +551,6 @@ body .formio-button-remove-row i.fa {
 
 body .formio-button-remove-row i.fa::before {
     content: "\e90b";
-}
-
-.btn-primary[disabled] {
-    color: var(--p-text-100);
 }
 
 body a {
@@ -604,11 +565,7 @@ body .table-hover > tbody > tr:hover {
     background-color: transparent;
 }
 
-.form-control {
-    border: 1px solid var(--p-accent-600);
-    background: var(--p-surface-300);
-    color: var(--p-text-0);
-}
+
 
 .form-control:enabled:focus {
     border: 1px solid var(--p-primary-800);
@@ -634,9 +591,6 @@ body .control-label--hidden{
     border: none;
 }
 
-/*body .p-menu{*/
-/*   min-width: 19.5rem;*/
-/*}*/
 .p-menu.p-menu-overlay {
     background: var(--p-background-300);
     border-radius: 4px;
@@ -668,7 +622,6 @@ body .p-menu-item-content a {
 
 body .p-dialog {
     transform: none !important;
-    /*background: var(--p-surface-100);*/
 }
 
 .form-control[disabled], .form-control[readonly], fieldset[disabled] .form-control {
@@ -1025,16 +978,6 @@ body .is-focused .choices__inner, .is-open .choices__inner {
     padding: 10px;
     border: dotted 2px #e8e8e8;
 }
-.card-header:first-child {
-    border-radius: calc(.25rem - 1px) calc(.25rem - 1px) 0 0;
-}
-
-.card-header {
-    padding: .75rem 1.25rem;
-    margin-bottom: 0;
-    background-color: #00000008;
-    border-bottom: 1px solid rgba(0, 0, 0, .125);
-}
 
 .nav {
     padding-left: 0;
@@ -1074,10 +1017,6 @@ ol, ul {
     display: block;
     padding: 10px 15px;
 }
-.btn-group-vertical > .btn-group:after, .btn-group-vertical > .btn-group:before, .btn-toolbar:after, .btn-toolbar:before, .clearfix:after, .clearfix:before, .container-fluid:after, .container-fluid:before, .container:after, .container:before, .dl-horizontal dd:after, .dl-horizontal dd:before, .form-horizontal .form-group:after, .form-horizontal .form-group:before, .modal-footer:after, .modal-footer:before, .modal-header:after, .modal-header:before, .nav:after, .nav:before, .navbar-collapse:after, .navbar-collapse:before, .navbar-header:after, .navbar-header:before, .navbar:after, .navbar:before, .pager:after, .pager:before, .panel-body:after, .panel-body:before, .row:after, .row:before {
-    /*display: table;*/
-    /*content: " "*/
-}
 
 .btn-group-vertical > .btn-group:after, .btn-toolbar:after, .clearfix:after, .container-fluid:after, .container:after, .dl-horizontal dd:after, .form-horizontal .form-group:after, .modal-footer:after, .modal-header:after, .nav:after, .navbar-collapse:after, .navbar-header:after, .navbar:after, .pager:after, .panel-body:after, .row:after {
     clear: both
@@ -1090,23 +1029,11 @@ ol, ul {
     background-image: linear-gradient(to bottom, #d9edf7 0, #b9def0);
     filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#ffd9edf7",endColorstr="#ffb9def0",GradientType=0);
     background-repeat: repeat-x;
-    border-color: #9acfea;
-}
-.alert {
-    text-shadow: 0 1px 0 rgba(255, 255, 255, .2);
-    box-shadow: inset 0 1px #ffffff40, 0 1px 2px #0000000d;
-}
-.alert-info {
-    color: #31708f;
-    background-color: #d9edf7;
     border-color: #bce8f1;
+    background-color: #d9edf7;
+    color: #31708f;
 }
-.alert {
-    padding: 5px;
-    margin-bottom: 20px;
-    border: 1px solid transparent;
-    border-radius: 4px;
-}
+
 .builder-sidebar .btn:hover {
     color: var(--p-primary-300);
 }

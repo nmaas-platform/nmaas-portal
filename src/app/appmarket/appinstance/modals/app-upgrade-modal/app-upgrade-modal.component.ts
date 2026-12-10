@@ -28,8 +28,8 @@ export class AppUpgradeModalComponent {
     @Input()
     public upgradeInfo: AppInstanceUpgradeInfo = undefined;
 
-    constructor(private router: Router,
-                private appInstanceService: AppInstanceService) {
+    constructor(private readonly router: Router,
+                private readonly appInstanceService: AppInstanceService) {
     }
 
     public show() {

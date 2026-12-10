@@ -11,7 +11,7 @@ export class MaxLengthDirective implements Validator{
     @Input('maxNumLength')
     maxLength: number = 0;
 
-    validate(control: UntypedFormControl): {[key: string]: any | null} {
+    validate(control: UntypedFormControl): {[key: string]: any} {
         return control.value > this.maxLength ? {error: true} : null;
     }
 

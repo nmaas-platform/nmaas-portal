@@ -26,8 +26,8 @@
             </div>
         </div>
         <div class="panel background-section">
-            <input type="checkbox" [checked]="rulesAccepted" (click)="changeRulesAcceptedFlag()">
-            {{ 'APPS_WIZARD.ACCEPT_RULES_CHECKBOX' | translate }}
+            <input type="checkbox" id="rulesAccepted" [checked]="rulesAccepted" (change)="changeRulesAcceptedFlag()">
+            <label for="rulesAccepted">{{ 'APPS_WIZARD.ACCEPT_RULES_CHECKBOX' | translate }}</label>
             <h4 class="mt-6 mb-3">{{ 'APPS_MANAGEMENT.SELECT_VERSION' | translate }}</h4>
             <p-select ngDefaultControl id="version_select" [ngModel]="selectedVersion"
                       [options]="applicationDTO?.applicationBase?.versions"

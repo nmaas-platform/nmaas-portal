@@ -4,7 +4,6 @@ import {HttpClient} from '@angular/common/http';
 import {AppConfigService} from './appconfig.service';
 import {Observable} from 'rxjs';
 import {GlobalResourcesLimit} from '../model/global-resources-limit';
-import {map} from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'

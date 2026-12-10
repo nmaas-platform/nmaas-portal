@@ -4,7 +4,6 @@ import { AppuploadComponent } from './appupload.component';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import {RouterModule} from '@angular/router';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
-import {SecurePipe} from '../../../../pipe';
 import {CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA, Pipe, PipeTransform} from '@angular/core';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import {of} from 'rxjs';

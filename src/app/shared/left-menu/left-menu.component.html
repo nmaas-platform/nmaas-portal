@@ -4,19 +4,19 @@
         <div style="display: flex; align-items: center">
             <div class="logo-container">
                 @if (!isCollapsed && !darkMode) {
-                    <img class="logo" src="../../../assets/images/logo-small.png" width="250px">
+                    <img class="logo" src="../../../assets/images/logo-small.png" alt="NMaaS logo" width="250px">
                 }
                 @if (!isCollapsed && darkMode) {
-                    <img class="logo" src="../../../assets/images/nmaas_white_with_cloud.png" width="250px">
+                    <img class="logo" src="../../../assets/images/nmaas_white_with_cloud.png" alt="NMaaS logo" width="250px">
                 }
                 @if (isCollapsed && !darkMode) {
-                    <img class="logo" src="../../../assets/images/nmaas-cloud.png" width="50px">
+                    <img class="logo" src="../../../assets/images/nmaas-cloud.png" alt="NMaaS logo" width="50px">
                 }
                 @if (isCollapsed && darkMode) {
-                    <img class="logo" src="../../../assets/images/nmaas_white_only_cloud.png" width="50px">
+                    <img class="logo" src="../../../assets/images/nmaas_white_only_cloud.png" alt="NMaaS logo" width="50px">
                 }
             </div>
-            <div class="toggle-button" (click)="toggleMenu()" [ngStyle]="{'left': isCollapsed ? '85px' : '284px'}">
+            <div class="toggle-button" (click)="toggleMenu()" (keydown)="toggleMenu()" [ngStyle]="{'left': isCollapsed ? '85px' : '284px'}">
                 @if (!isCollapsed) {
                     <i style="font-size: 1.3rem" class="pi pi-angle-left"></i>
                 }
@@ -328,7 +328,7 @@
                         }
                     </a>
                 </li>
-                <li *roles="['ROLE_SYSTEM_ADMIN']" (click)="showNotificationModal()"
+                <li *roles="['ROLE_SYSTEM_ADMIN']" (click)="showNotificationModal()" (keydown)="showNotificationModal()"
                     [ngClass]="{'collapsed': isCollapsed}" style="cursor:pointer">
                     <i class="pi pi-send" style="margin-right:10px; font-size: 18px"
                        title="{{ 'NAVBAR.ALL_USERS' | translate }}"></i>

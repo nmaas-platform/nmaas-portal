@@ -9,26 +9,18 @@ import {of} from 'rxjs';
 import {FormioModule} from '@formio/angular';
 import {AppInstanceProgressComponent} from '../appinstanceprogress';
 import {PipesModule} from '../../../pipe/pipes.module';
-import {RouterTestingModule} from '@angular/router/testing';
-import {AppInstanceState, ConfigWizardTemplate, User} from '../../../model';
+import {AppInstanceState, User} from '../../../model';
 import {AppConfiguration} from '../../../model/app-configuration';
 import {Role} from '../../../model/userrole';
 import {ServiceAccessMethodType} from '../../../model/service-access-method';
-import {AppDeploymentSpec} from '../../../model/app-deployment-spec';
-import {AppConfigurationSpec} from '../../../model/app-configuration-spec';
-import {ApplicationState} from '../../../model/application-state';
 import {AppInstanceStateHistory} from '../../../model/app-instance-state-history';
 import {CUSTOM_ELEMENTS_SCHEMA, Component, Directive, Input, NO_ERRORS_SCHEMA} from '@angular/core';
-import {Domain} from '../../../model/domain';
 import {ModalComponent} from '../../../shared/modal';
 import {AppInstanceExtended} from '../../../model/app-instance-extended';
 import {AppInstanceUpgradeInfo} from '../../../model/app-instance';
-import {ActivatedRoute} from '@angular/router';
+import {ActivatedRoute, provideRouter} from '@angular/router';
 import {ShellClientService} from '../../../service/shell-client.service';
 import {provideHttpClientTesting} from '@angular/common/http/testing';
-import {ApplicationBase} from '../../../model/application-base';
-import {Application} from '../../../model/application';
-import {ApplicationDTO} from '../../../model/application-dto';
 import {DialogModule} from '@openng/optimus-ui/dialog';
 import {ConfirmationService} from '@openng/optimus-ui/api';
 import {provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
@@ -47,7 +39,7 @@ class TranslateFakeLoader implements TranslateLoader {
 })
 class RateComponentMockComponent {
     @Input()
-    private pathUrl: string;
+    private readonly pathUrl: string;
     @Input()
     editable = false;
     @Input()
@@ -104,65 +96,6 @@ describe('Component: AppInstance update config form modal', () => {
     let fixture: ComponentFixture<AppInstanceComponent>;
 
     jasmine.DEFAULT_TIMEOUT_INTERVAL = 30000;
-
-    const applicationBase: ApplicationBase = {
-        id: 2,
-        name: 'Oxidized',
-        owner: 'admin',
-        license: null,
-        licenseUrl: null,
-        wwwUrl: null,
-        sourceUrl: null,
-        issuesUrl: null,
-        nmaasDocumentationUrl: null,
-        descriptions: [],
-        tags: [],
-        versions: [{
-            id: null,
-            version: '0.12',
-            state: ApplicationState.ACTIVE,
-            appVersionId: 1,
-        }],
-        rate: null,
-    };
-
-    const application: Application = {
-        id: 1,
-        name: 'Oxidized',
-        version: '1.0.0',
-        configWizardTemplate: null,
-        configUpdateWizardTemplate: null,
-        appDeploymentSpec: new AppDeploymentSpec(),
-        appConfigurationSpec: new AppConfigurationSpec(),
-        state: ApplicationState.ACTIVE,
-    }
-    application.appDeploymentSpec.exposesWebUI = true;
-
-    const dto: ApplicationDTO = {
-        applicationBase, application
-    }
-
-    const domain: Domain = {
-        id: 4,
-        name: 'domain 1',
-        codename: 'dom1',
-        limitUsage: 0,
-        active: true,
-        deleted: false,
-        domainDcnDetails: null,
-        domainTechDetails: null,
-        groups: [],
-        clusters: [],
-        applicationStatePerDomain: [
-            {
-                applicationBaseId: 2,
-                applicationBaseName: 'Oxidized',
-                enabled: true,
-                pvStorageSizeLimit: 20
-            }
-        ],
-        annotations: []
-    } as unknown as Domain;
 
     const updateWizardTemplateJson = `{
         "title": "Update configuration",
@@ -303,11 +236,11 @@ describe('Component: AppInstance update config form modal', () => {
         configWizardTemplate: {
             id: 1,
             template: JSON.parse(deployWizardTemplateJson)
-        } as ConfigWizardTemplate,
+        },
         configUpdateWizardTemplate: {
             id: 2,
             template: JSON.parse(updateWizardTemplateJson)
-        } as ConfigWizardTemplate,
+        },
         state: AppInstanceState.RUNNING,
         tags: null,
         applicationStatePerDomain: {applicationBaseId: 2, applicationBaseName: 'Oxidized', enabled: true, pvStorageSizeLimit: 20} as unknown as DomainApplicationStatePerDomain,
@@ -399,7 +332,6 @@ describe('Component: AppInstance update config form modal', () => {
                 PipesModule,
                 FormioModule,
                 DialogModule,
-                RouterTestingModule,
                 JwtModule.forRoot({}),
                 TranslateModule.forRoot({
                     loader: {
@@ -409,6 +341,7 @@ describe('Component: AppInstance update config form modal', () => {
                 })],
             providers: [
                 ConfirmationService,
+                provideRouter([]),
                 {provide: AppConfigService, useValue: mockAppConfigService},
                 {provide: AppsService, useValue: appsServiceStub},
                 {provide: AuthService, useValue: authServiceSpy},
@@ -564,7 +497,7 @@ describe('Component: AppInstance update config form modal', () => {
                     components: JSON.parse(updateWizardTemplateJson).components
                         .filter(formComponent => formComponent.key !== 'mandatoryParameters')
                 }
-            } as ConfigWizardTemplate
+            }
         });
         appInstanceServiceStub.getDeploymentParameters = () => of({
             'healthchecks.properties.registrationOpen': 'yes'

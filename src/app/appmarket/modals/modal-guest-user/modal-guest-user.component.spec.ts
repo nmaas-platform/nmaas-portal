@@ -4,9 +4,8 @@ import { ModalGuestUserComponent } from './modal-guest-user.component';
 import {Component} from '@angular/core';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {ModalComponent} from '../../../shared/modal';
-import {DialogModule} from '@openng/optimus-ui/dialog';
-import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
-import {of} from 'rxjs';
+  import {DialogModule} from '@openng/optimus-ui/dialog';
+  import {of} from 'rxjs';
 
 class TranslateFakeLoader implements TranslateLoader {
   getTranslation(lang: string) {
@@ -20,12 +19,7 @@ class TranslateFakeLoader implements TranslateLoader {
     standalone: false
 })
 class ModalMock {
-  setModalType(arg: string) {
 
-  }
-  setStatusOfIcons(arg: boolean) {
-
-  }
 }
 
 describe('ModalGuestUserComponent', () => {
@@ -37,7 +31,6 @@ describe('ModalGuestUserComponent', () => {
       declarations: [ ModalGuestUserComponent, ModalComponent ],
       imports: [
         DialogModule,
-        BrowserAnimationsModule,
         TranslateModule.forRoot({
           loader: {
             provide: TranslateLoader,

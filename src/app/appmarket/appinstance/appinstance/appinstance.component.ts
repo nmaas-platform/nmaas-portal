@@ -207,11 +207,11 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
     }
 
     dateFormatChanges(): void {
-        this.sessionService.registerCulture(this.translateService.currentLang);
+        this.sessionService.registerCulture(this.translateService.getCurrentLang());
     }
 
     public getStateAsString(state: any): string {
-        return typeof state === 'string' && isNaN(Number(state.toString())) ? state : ApplicationState[state];
+        return typeof state === 'string' && Number.isNaN(Number(state.toString())) ? state : ApplicationState[state];
     }
 
     public getStateAsEnum(state: string | AppInstanceState): AppInstanceState {
@@ -252,9 +252,9 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
     changeForm() {
         if (!this.wasUpdated) {
             let temp = JSON.stringify(this.configurationTemplate);
-            if (RegExp(this.REPLACE_TEXT).exec(temp)) {
+            if (new RegExp(this.REPLACE_TEXT).exec(temp)) {
                 this.appInstanceService.getRunningAppInstances(this.appInstance.domainId).subscribe(apps => {
-                    temp = temp.replace('"insert-app-instances-here"', JSON.stringify(this.getRunningAppsMap(apps)));
+                    temp = temp.replaceAll('"insert-app-instances-here"', JSON.stringify(this.getRunningAppsMap(apps)));
                     this.refreshForm.emit({
                         property: 'form',
                         value: JSON.parse(temp)
@@ -315,8 +315,6 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
 
                 // TODO refactor scroll
                 const appPropElement: HTMLElement = document.getElementById('app-prop');
-                const stepWizardBtnSuccessListLength: number = document.getElementsByClassName('stepwizard-btn-success').length;
-                const stepWizardBtnDangerListLength: number = document.getElementsByClassName('stepwizard-btn-danger').length;
 
                 if (this.appInstanceStatus.state === this.AppInstanceState.FAILURE) {
                     if (appPropElement) {
@@ -339,9 +337,6 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
                     if (!this.appInstance?.serviceAccessMethods) {
                         this.updateAppInstance();
                     }
-                    // if (this.appInstance?.allowSshAccess && !this.podNames.length) {
-                    //     this.updateAppInstancePodNames();
-                    // }
                 }
             }
         );
@@ -353,13 +348,6 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
             this.appInstance = appInstance;
         });
     }
-
-    // private updateAppInstancePodNames() {
-    //     console.log('update list of available pods');
-    //     this.shellClientService.getPossiblePods(this.appInstanceId).subscribe(pods => {
-    //         this.podNames = pods;
-    //     });
-    // }
 
     ngOnDestroy() {
         if (this.intervalCheckerState) {
@@ -466,7 +454,7 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
 
     public enableAutoUpgrades(): void {
         if (this.appInstanceId) {
-            this.appInstanceService.updateAutoUpgrades(this.appInstanceId, true).subscribe(() => {
+            this.appInstanceService.enableAutoUpgrades(this.appInstanceId).subscribe(() => {
                 console.log('Auto upgrades enabled');
                 this.updateAppInstance();
             });
@@ -475,7 +463,7 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
 
     public disableAutoUpgrades(): void {
         if (this.appInstanceId) {
-            this.appInstanceService.updateAutoUpgrades(this.appInstanceId, false).subscribe(() => {
+            this.appInstanceService.disableAutoUpgrades(this.appInstanceId).subscribe(() => {
                 console.log('Auto upgrades disabled');
                 this.updateAppInstance();
             });
@@ -491,7 +479,7 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
     }
 
     public getPathUrl(id: number): string {
-        if (id != null && !isNaN(id)) {
+        if (id != null && !Number.isNaN(id)) {
             return '/apps/' + id + '/rate/my';
         } else {
             return '';
@@ -612,7 +600,7 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
             return '';
         }
         if (url.startsWith('http://')) {
-            return url.replace('http://', 'https://');
+            return url.replaceAll('http://', 'https://');
         }
         if (url.startsWith('https://')) {
             return url;
@@ -910,9 +898,7 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
             });
         }
 
-        if (appInstance.configUpdateWizardTemplate != null
-            && appInstance.configUpdateWizardTemplate.template != null
-            && appInstance.configUpdateWizardTemplate.template.components?.length > 0) {
+        if (appInstance.configUpdateWizardTemplate?.template?.components?.length > 0) {
             items.push({
                 label: this.translate.instant('APP_INSTANCE.UPDATE_CONFIG_FORM_BUTTON'),
                 command: () => this.getConfigurationFormModal()
@@ -983,7 +969,9 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
     private viewLogsMenuItem(): MenuItem {
         return {
             label: this.translate.instant('APP_INSTANCE.VIEW_LOGS'),
-            command: () => this.router.navigate([this.router.url + '/logs'])
+            command: () => {
+                this.router.navigate([this.router.url + '/logs']);
+            }
         };
     }
 

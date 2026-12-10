@@ -10,9 +10,9 @@ import {catchError, debounceTime} from 'rxjs/operators';
 @Injectable()
 export class RegistrationService {
 
-  static headers = new HttpHeaders({'Content-Type': 'application/json', 'Accept': 'application/json'});
+  static readonly headers = new HttpHeaders({'Content-Type': 'application/json', 'Accept': 'application/json'});
   
-  constructor(private http: HttpClient, private appConfig: AppConfigService) {}
+  constructor(private readonly http: HttpClient, private readonly appConfig: AppConfigService) {}
   
   public register(registration: Registration, captchaToken: string): Observable<any> {
     return this.http.post(this.getUrl()+'?token='+captchaToken, registration, {headers: RegistrationService.headers}).pipe(
@@ -24,8 +24,8 @@ export class RegistrationService {
         debounceTime(this.appConfig.getHttpTimeout()), catchError(this.handleError));
   }
 
-  protected handleError(error: Response | any) {
-    return observableThrowError(error.error);
+  protected handleError(error: any) {
+    return observableThrowError(() => error.error);
   }
 
   protected getUrl(): string {

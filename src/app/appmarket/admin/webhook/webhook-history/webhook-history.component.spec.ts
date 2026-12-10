@@ -1,7 +1,7 @@
-import {ComponentFixture, fakeAsync, TestBed, tick} from '@angular/core/testing';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
 
 import { WebhookHistoryComponent } from './webhook-history.component';
-import {ActivatedRoute, Router} from '@angular/router';
+import {ActivatedRoute} from '@angular/router';
 import {WebhookService} from '../../../../service/webhook.service';
 import {BehaviorSubject, of} from 'rxjs';
 import {NO_ERRORS_SCHEMA} from '@angular/core';
@@ -27,7 +27,6 @@ class MockActivatedRoute {
 describe('WebhookHistoryComponent', () => {
   let component: WebhookHistoryComponent;
   let fixture: ComponentFixture<WebhookHistoryComponent>;
-  let service: MockWebhookService;
 
   beforeEach(async () => {
     const userDataServiceSpy = jasmine.createSpyObj('UserDataService', [], {
@@ -57,7 +56,6 @@ describe('WebhookHistoryComponent', () => {
     .compileComponents();
     fixture = TestBed.createComponent(WebhookHistoryComponent);
     component = fixture.componentInstance;
-    service = TestBed.inject(WebhookService) as any;
     component.filterDate = [null, null] as any;
     fixture.detectChanges();
   });

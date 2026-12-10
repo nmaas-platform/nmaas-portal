@@ -5,7 +5,6 @@ import {TranslateService} from '@ngx-translate/core';
 import {ModalComponent} from '../../../../shared/modal';
 import {Menu} from '@openng/optimus-ui/menu';
 import {MenuItem} from '@openng/optimus-ui/api';
-import {DomainGroup} from '../../../../model/domaingroup';
 
 @Component({
     selector: 'app-languagelist',
@@ -33,11 +32,14 @@ export class LanguageListComponent implements OnInit {
   }
 
   public changeLanguageState(language: Language) {
-    if (language.language !== this.translate.currentLang && language.language !== this.translate.getDefaultLang()) {
+    if (language.language !== this.translate.getCurrentLang() && language.language !== this.translate.getFallbackLang()) {
       language.enabled = !language.enabled;
-      this.languageService.changeSupportedLanguageState(language).subscribe(() => {
-        this.languageService.setUpdateRequiredFlag(true);
-      }, () => this.modal.show())
+      this.languageService.changeSupportedLanguageState(language).subscribe({
+        next: () => {
+          this.languageService.setUpdateRequiredFlag(true);
+        },
+        error: () => this.modal.show()
+      })
     } else {
       this.modal.show();
     }

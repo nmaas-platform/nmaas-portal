@@ -1,5 +1,4 @@
 import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
-import {KeyValue} from '../../model/key-value';
 import { Observable, of } from 'rxjs';
 import { DomainAnnotation } from '../../model/domain-annotation';
 import { ModalComponent } from '../modal';
@@ -115,7 +114,7 @@ export class DomainNamespaceAnnotationsComponent implements OnInit {
     }
 
    public isKeyNotUnique(key: string) {
-        return this.keySetNotUnique.some(val => val === key)
+         return this.keySetNotUnique.includes(key)
     }
 
     public isKeyNotUniqueEdit(annotation: DomainAnnotation) {
@@ -123,21 +122,19 @@ export class DomainNamespaceAnnotationsComponent implements OnInit {
             if(annotation?.key === annotationBefore?.key) {
                 return this.keyValue.filter(val => val.key === annotation.key).length > 1
             } else {
-                return this.keyValue.filter(val => val.key === annotation.key).length > 0
+                return this.keyValue.some(val => val.key === annotation.key)
             }
-        
+
     }
 
     public isEditAnnotationCorrect(annotation: DomainAnnotation) {
         let annotationBefore = this.keyValue.find(val => val.id === annotation.id)
         if(annotation?.key === annotationBefore?.key && annotation?.value === annotationBefore?.value) {
             return true;
+        } else if(annotation?.key === annotationBefore?.key) {
+            return this.keyValue.filter(val => val.key === annotation.key).length > 1
         } else {
-            if(annotation?.key === annotationBefore?.key) {
-                return this.keyValue.filter(val => val.key === annotation.key).length > 1
-            } else {
-                return this.keyValue.filter(val => val.key === annotation.key).length > 0
-            }
+            return this.keyValue.some(val => val.key === annotation.key)
         }
     }
 
@@ -172,7 +169,7 @@ export class DomainNamespaceAnnotationsComponent implements OnInit {
     }
 
     public openEditModal(annotation: DomainAnnotation) {
-        this.editAnnotation = Object.assign({}, annotation) ;
+        this.editAnnotation = { ...annotation };
         this.modalEdit.show();
     }
 
@@ -194,11 +191,11 @@ export class DomainNamespaceAnnotationsComponent implements OnInit {
 
     onKeyChange(value: string) {
         const pattern = /^[A-Za-z0-9_.-/]+$/;
-        if (!pattern.test(value)) {
-            // Wartość nie spełnia wzorca, więc możesz podjąć odpowiednią akcję
-            this.isKeyPatternCorrect = false; // Wyzerowanie wartości
-        } else {
+        if (pattern.test(value)) {
             this.isKeyPatternCorrect = true;
+        } else {
+            // Wartość nie spełnia wzorca, więc możesz podjąć odpowiednią akcję
+            this.isKeyPatternCorrect = false;
         }
         console.log(this.isKeyPatternCorrect)
     }

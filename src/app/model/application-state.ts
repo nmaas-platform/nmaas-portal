@@ -7,10 +7,8 @@ export enum ApplicationState {
 }
 
 export function parseApplicationState(state: string | ApplicationState): ApplicationState {
-    switch (typeof state) {
-        case 'string':
-            return ApplicationState[state];
-        default:
-            return state;
+    if (typeof state === 'string') {
+        return ApplicationState[state];
     }
+    return state;
 }

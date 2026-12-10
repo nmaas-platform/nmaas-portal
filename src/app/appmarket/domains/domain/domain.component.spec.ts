@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {DomainComponent} from './domain.component';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter, RouterLink} from '@angular/router';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {AppsService, DomainService, UserService} from '../../../service';
 import {AuthService} from '../../../auth/auth.service';
@@ -35,7 +35,7 @@ describe('DomainComponent', () => {
             imports: [
                 SharedModule,
                 FormsModule,
-                RouterTestingModule,
+                RouterLink,
                 TranslateModule.forRoot({
                     loader: {
                         provide: TranslateLoader,
@@ -44,6 +44,7 @@ describe('DomainComponent', () => {
                 }),
             ],
             providers: [
+                provideRouter([]),
                 {provide: DomainService, useValue: domainServiceSpy},
                 {provide: UserService, useValue: {}},
                 {provide: AuthService, useValue: authServiceSpy},

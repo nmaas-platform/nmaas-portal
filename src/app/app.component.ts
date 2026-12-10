@@ -1,4 +1,4 @@
-import {Component, ViewEncapsulation} from '@angular/core';
+import {Component, OnInit, ViewEncapsulation} from '@angular/core';
 import {AppConfigService, ConfigurationService} from './service';
 import {TranslateService} from '@ngx-translate/core';
 import {AuthService} from './auth/auth.service';
@@ -21,11 +21,11 @@ export class AppComponent {
     private timer: IdleTimer;
     public isLoggedIn = null;
 
-    constructor(private appConfigService: AppConfigService, private configService: ConfigurationService,
-                public authService: AuthService, private translate: TranslateService,
-                private router: Router, private serviceHealth: ServiceUnavailableService,
-                private optimus: Optimus,
-                private themeModeService: ThemeModeService) {
+    constructor(readonly appConfigService: AppConfigService, private readonly configService: ConfigurationService,
+                public authService: AuthService, readonly translate: TranslateService,
+                readonly router: Router, readonly serviceHealth: ServiceUnavailableService,
+                readonly optimus: Optimus,
+                readonly themeModeService: ThemeModeService) {
     }
 
     async ngOnInit() {
@@ -78,10 +78,13 @@ export class AppComponent {
         if (this.authService.getSelectedLanguage() != null) {
             this.setLanguage(this.authService.getSelectedLanguage());
         } else {
-            this.configService.getConfiguration().subscribe(config => {
-                this.setLanguage(config.defaultLanguage);
-            }, () => {
-                this.setLanguage('en');
+            this.configService.getConfiguration().subscribe({
+                next: config => {
+                    this.setLanguage(config.defaultLanguage);
+                },
+                error: () => {
+                    this.setLanguage('en');
+                }
             });
         }
     }
@@ -99,7 +102,7 @@ export class AppComponent {
 
     private setLanguage(lang: string) {
         this.translate.use(lang);
-        this.translate.setDefaultLang(lang);
+        this.translate.setFallbackLang(lang);
     }
 
     private delay(ms: number) {

@@ -9,14 +9,16 @@ export class Registration {
     public privacyPolicyAccepted: boolean = undefined;
 
 
-    constructor(username: string, password: string, email: string, firstname?: string, lastname?:string, domainId?: number, termsOfUseAccepted?: boolean, privacyPolicyAccepted?: boolean) {
-      this.username = username;
-      this.password = password;
-      this.email = email;
-      this.firstname = firstname;
-      this.lastname = lastname;
-      this.domainId = domainId;
-      this.termsOfUseAccepted = termsOfUseAccepted;
-      this.privacyPolicyAccepted = privacyPolicyAccepted;
+    constructor(values?: Partial<Registration>) {
+      if (values) {
+          this.username = values.username;
+          this.password = values.password;
+          this.email = values.email;
+          this.firstname = values.firstname;
+          this.lastname = values.lastname;
+          this.domainId = values.domainId;
+          this.termsOfUseAccepted = values.termsOfUseAccepted;
+          this.privacyPolicyAccepted = values.privacyPolicyAccepted;
+      }
     }
 }

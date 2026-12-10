@@ -1,7 +1,6 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {NewSshKeyComponent} from './new-ssh-key.component';
-import {RouterTestingModule} from '@angular/router/testing';
 import {ReactiveFormsModule} from '@angular/forms';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import createSpyObj = jasmine.createSpyObj;
@@ -27,7 +26,6 @@ describe('NewSshKeyComponent', () => {
         TestBed.configureTestingModule({
             declarations: [NewSshKeyComponent],
             imports: [
-                RouterTestingModule,
                 ReactiveFormsModule,
                 SharedModule,
                 TranslateModule.forRoot({

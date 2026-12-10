@@ -13,7 +13,7 @@ export class DefaultLogo {
   @Input() defaultLogo: string;
 
 
-  constructor(private el: ElementRef, private ngZone: NgZone) {
+  constructor(private readonly el: ElementRef, private readonly ngZone: NgZone) {
   }
 
   updateUrl() {

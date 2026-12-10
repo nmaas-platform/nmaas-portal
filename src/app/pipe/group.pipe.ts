@@ -14,7 +14,7 @@ export class GroupPipe implements PipeTransform {
             return groups;
 
 
-        for (var i = 0; i < value.length; i += by) {
+        for (let i = 0; i < value.length; i += by) {
             groups.push(value.slice(i, i + by));
         }
         return groups;

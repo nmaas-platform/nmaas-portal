@@ -1,7 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PreferencesComponent } from './preferences.component';
-import {RouterTestingModule} from '@angular/router/testing';
 import {FormsModule} from '@angular/forms';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {DomainService, UserService} from '../../../service';
@@ -36,7 +35,6 @@ describe('PreferencesComponent', () => {
       declarations: [ PreferencesComponent ],
       schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
       imports: [
-        RouterTestingModule,
         FormsModule,
         TranslateModule.forRoot({
           loader: {

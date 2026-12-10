@@ -18,7 +18,7 @@ export class BaseComponent {
   public allowedModes: ComponentMode[] = [ComponentMode.VIEW];
 
   public isModeAllowed(mode: ComponentMode): boolean {
-    return this.allowedModes.indexOf(mode) >= 0;
+    return this.allowedModes.includes(mode);
   }
 
   public isCurrentModeAllowed(): boolean {
@@ -34,7 +34,7 @@ export class BaseComponent {
   }
 
   public getMode(route: ActivatedRoute): ComponentMode {
-    if (route === undefined || route.snapshot.data === undefined || route.snapshot.data.mode === undefined) {
+    if (route?.snapshot?.data?.mode === undefined) {
       return ComponentMode.VIEW;
     } else {
       return route.snapshot.data.mode;

@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {AppVersionCreateWizardComponent} from './app-version-create-wizard.component';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter, RouterLink} from '@angular/router';
 import {of} from 'rxjs';
 import createSpyObj = jasmine.createSpyObj;
 import {AppImagesService, AppsService, TagService} from '../../../service';
@@ -34,7 +34,7 @@ describe('AppVersionCreateWizardComponent', () => {
             imports: [
                 StepsModule,
                 SharedModule,
-                RouterTestingModule,
+                RouterLink,
                 TranslateModule.forRoot({
                     loader: {
                         provide: TranslateLoader,
@@ -44,6 +44,7 @@ describe('AppVersionCreateWizardComponent', () => {
             ],
             schemas: [CUSTOM_ELEMENTS_SCHEMA,NO_ERRORS_SCHEMA],
             providers: [
+                provideRouter([]),
                 {provide: TagService, useValue: tagServiceSpy},
                 {provide: AppsService, useValue: {}},
                 {provide: ConfigTemplateService, useValue: configTemplateServiceSpy},

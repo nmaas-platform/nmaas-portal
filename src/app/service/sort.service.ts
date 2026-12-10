@@ -4,9 +4,7 @@ import { Subject } from 'rxjs';
 @Injectable()
 export class SortService {
 
-    constructor() { }
-
-    private columnSortedSource = new Subject<ColumnSortedEvent>();
+    private readonly columnSortedSource = new Subject<ColumnSortedEvent>();
 
     columnSorted$ = this.columnSortedSource.asObservable();
 

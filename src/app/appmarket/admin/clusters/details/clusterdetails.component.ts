@@ -1,4 +1,4 @@
-import {Component, OnInit, Output} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {BaseComponent} from '../../../../shared/common/basecomponent/base.component';
 import {Cluster} from '../../../../model/cluster';
 import {ClusterService} from '../../../../service/cluster.service';
@@ -14,19 +14,21 @@ import {ComponentMode} from '../../../../shared';
 export class ClusterDetailsComponent extends BaseComponent implements OnInit {
     public cluster: Cluster;
 
-    @Output()
     public error: string;
 
-    constructor(private clusterService: ClusterService, private route: ActivatedRoute, private router: Router) {
+    constructor(readonly clusterService: ClusterService, readonly route: ActivatedRoute, readonly router: Router) {
         super();
     }
 
     ngOnInit() {
-        this.clusterService.getCluster().subscribe(cluster => {
-            this.cluster = cluster;
-        }, () => {
-            this.cluster = new Cluster();
-            this.mode = ComponentMode.CREATE;
+        this.clusterService.getCluster().subscribe({
+            next: cluster => {
+                this.cluster = cluster;
+            },
+            error: () => {
+                this.cluster = new Cluster();
+                this.mode = ComponentMode.CREATE;
+            }
         });
     }
 

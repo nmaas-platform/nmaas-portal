@@ -1,7 +1,7 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {ChangelogComponent} from './changelog.component';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter} from '@angular/router';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {ChangelogService} from '../../service';
 import createSpyObj = jasmine.createSpyObj;
@@ -24,7 +24,6 @@ describe('ChangelogComponent', () => {
         await TestBed.configureTestingModule({
             declarations: [ChangelogComponent],
             imports: [
-                RouterTestingModule,
                 TranslateModule.forRoot({
                     loader: {
                         provide: TranslateLoader,
@@ -33,6 +32,7 @@ describe('ChangelogComponent', () => {
                 }),
             ],
             providers: [
+                provideRouter([]),
                 {provide: ChangelogService, useValue: changelogServiceSpy}
             ]
         })

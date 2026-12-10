@@ -5,18 +5,15 @@
     color: var(--p-text-0);
 }
 .form-control::placeholder { /* Chrome, Firefox, Opera, Safari 10.1+ */
-    /*color: #555555;*/
     color: var(--p-text-0);
     opacity: 1; /* Firefox */
 }
 
 .form-control:-ms-input-placeholder { /* Internet Explorer 10-11 */
-    /*color: #555555;*/
     color: var(--p-text-0);
 }
 
 .form-control::-ms-input-placeholder { /* Microsoft Edge */
-    /*color: #555555;*/
     color: var(--p-text-0);
 }
 

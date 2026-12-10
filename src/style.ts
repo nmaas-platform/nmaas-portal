@@ -1,4 +1,4 @@
-import {definePreset, updatePrimaryPalette} from '@openng/optimus-ui-themes';
+import {definePreset} from '@openng/optimus-ui-themes';
 import Nora from '@openng/optimus-ui-themes/nora';
 
 export const MyPreset = definePreset(Nora, {

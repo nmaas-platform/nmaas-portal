@@ -7,6 +7,6 @@ export class AppInstanceProgressStage {
 
     public isVisible(appInstanceState: AppInstanceState): boolean {
        appInstanceState = parseAppInstanceState(appInstanceState); // ensure that app instance state is properly typed
-       return (!this.visibleWhen || appInstanceState == null || this.visibleWhen.filter(state => state === appInstanceState).length > 0);
+        return (!this.visibleWhen || appInstanceState == null || this.visibleWhen.some(state => state === appInstanceState));
     }
 }

@@ -22,8 +22,8 @@ export class DomainuploadComponent {
     public changeDetector = false;
 
     constructor(private readonly deployService: AppdeploymentService,
-                private router: Router,
-                private domainService: DomainService) {
+                private readonly router: Router,
+                private readonly domainService: DomainService) {
     }
 
     myUploader(event: any) {
@@ -38,7 +38,8 @@ export class DomainuploadComponent {
 
     private upload(file: any) {
         this.showProgressBar = true;
-        this.deployService.uploadUserDomainFile(file).subscribe(val => {
+        this.deployService.uploadUserDomainFile(file).subscribe({
+            next: val => {
                 console.warn('done')
                 this.deployService.bulk = val;
                 this.domainService.setUpdateRequiredFlag(true);
@@ -48,11 +49,12 @@ export class DomainuploadComponent {
                     this.router.navigate(['admin/domains/deploy/summary'])
                 }
             },
-            error => {
+            error: error => {
                 console.error(error);
                 this.showProgressBar = false;
                 this.errorMessage = error.error.message || 'Error with uploading csv file';
-            });
+            }
+        });
     }
 
 }

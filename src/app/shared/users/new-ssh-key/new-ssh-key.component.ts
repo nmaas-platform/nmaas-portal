@@ -28,7 +28,7 @@ export class NewSshKeyComponent implements OnInit {
 
   public requestForm: UntypedFormGroup = undefined;
 
-  constructor(private keyService: SSHKeyService, private formBuilder: UntypedFormBuilder) { }
+  constructor(private readonly keyService: SSHKeyService, private readonly formBuilder: UntypedFormBuilder) { }
 
   ngOnInit() {
     this.modal.setModalType('info');
@@ -36,7 +36,7 @@ export class NewSshKeyComponent implements OnInit {
 
     this.requestForm = this.formBuilder.group({
       name: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(16)]],
-      key: ['', [Validators.required, Validators.pattern(/^(ssh-rsa AAAAB3NzaC1yc2|ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNT|ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzOD|ecdsa-sha2-nistp521 AAAAE2VjZHNhLXNoYTItbmlzdHA1MjEAAAAIbmlzdHA1Mj|ssh-ed25519 AAAAC3NzaC1lZDI1NTE5|ssh-dss AAAAB3NzaC1kc3)[0-9A-Za-z+/]+[=]{0,3}( .*)?\s*$/)]],
+      key: ['', [Validators.required, Validators.pattern(/^(ssh-rsa AAAAB3NzaC1yc2|ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNT|ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzOD|ecdsa-sha2-nistp521 AAAAE2VjZHNhLXNoYTItbmlzdHA1MjEAAAAIbmlzdHA1Mj|ssh-ed25519 AAAAC3NzaC1lZDI1NTE5|ssh-dss AAAAB3NzaC1kc3)[0-9A-Za-z+/]+={0,3}( .*)?\s*$/)]],
     })
   }
 
@@ -47,30 +47,30 @@ export class NewSshKeyComponent implements OnInit {
     request.key = this.requestForm.value.key.trim();
     if(this.userMode) {
       if(this.userId !== null) {
-        this.keyService.createKeyForUser(request, this.userId).subscribe(
-          data => {
+        this.keyService.createKeyForUser(request, this.userId).subscribe({
+          next: data => {
             this.error = undefined;
             this.requestForm.reset();
             this.modal.hide();
             this.out.emit();
           },
-          error => {
+          error: error => {
             this.error = error.message;
           }
-      );
+      });
       }
   } else { // profile view
-    this.keyService.createKey(request).subscribe(
-      data => {
+    this.keyService.createKey(request).subscribe({
+      next: data => {
         this.error = undefined;
         this.requestForm.reset();
         this.modal.hide();
         this.out.emit();
       },
-      error => {
+      error: error => {
         this.error = error.message;
       }
-  );
+  });
   }
     
   }

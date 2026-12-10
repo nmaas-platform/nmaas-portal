@@ -38,7 +38,7 @@ export class AppImagesService extends GenericDataService {
     public getAppScreenshotsUrls(id: number): Observable<FileInfo[]> {
         return this.http.get<FileInfo[]>(this.appConfig.getApiUrl() + '/apps/' + id + '/screenshots').pipe(
             debounceTime(10000),
-            catchError((error: any) => observableThrowError(error.message || 'Server error')));
+            catchError((error: any) => observableThrowError(() => error.message || 'Server error')));
     }
 
     public deleteScreenshots(id: number): Observable<any> {

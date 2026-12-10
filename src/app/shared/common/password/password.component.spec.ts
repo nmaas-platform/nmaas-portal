@@ -2,7 +2,6 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {PasswordComponent} from './password.component';
 import {ReactiveFormsModule} from '@angular/forms';
-import {RouterTestingModule} from '@angular/router/testing';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {UserService} from '../../../service';
 import {SharedModule} from '../../shared.module';
@@ -28,7 +27,6 @@ describe('PasswordComponent', () => {
             declarations: [PasswordComponent],
             imports: [
                 ReactiveFormsModule,
-                RouterTestingModule,
                 SharedModule,
                 PasswordModule,
                 TranslateModule.forRoot({

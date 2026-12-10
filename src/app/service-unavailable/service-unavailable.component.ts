@@ -16,12 +16,12 @@ export class ServiceUnavailableComponent implements OnInit, OnDestroy {
     public languages: string[];
     public currentLanguage;
 
-    constructor(private translateService: TranslateService,
-                private monitorService: MonitorService,
-                private router: Router,
-                private languageService: InternationalizationService,
-                private serviceAvailability: ServiceUnavailableService,
-                private translateLoader: TranslateLoader) {
+    constructor(private readonly translateService: TranslateService,
+                private readonly monitorService: MonitorService,
+                private readonly router: Router,
+                private readonly languageService: InternationalizationService,
+                private readonly serviceAvailability: ServiceUnavailableService,
+                private readonly translateLoader: TranslateLoader) {
     }
 
     useLanguage(language: string) {
@@ -30,7 +30,7 @@ export class ServiceUnavailableComponent implements OnInit, OnDestroy {
     }
 
     getCurrent() {
-        return this.translateService.currentLang;
+        return this.translateService.getCurrentLang();
     }
 
     getPathToCurrent() {
@@ -49,7 +49,11 @@ export class ServiceUnavailableComponent implements OnInit, OnDestroy {
         }
     }
 
-    async ngOnInit() {
+    ngOnInit(): void {
+        void this.initialize();
+    }
+
+    private async initialize(): Promise<void> {
         this.currentLanguage = 'en'
         this.getSupportedLanguages();
         document.getElementById('global-footer').style.display = 'none';
@@ -57,7 +61,7 @@ export class ServiceUnavailableComponent implements OnInit, OnDestroy {
         if (this.serviceAvailability.isServiceAvailable) {
             this.translateLoader.getTranslation(this.getCurrent());
             document.getElementById('global-footer').style.display = 'block';
-            this.router.navigate(['welcome']);
+            void this.router.navigate(['welcome']);
         }
         this.interval = setInterval(() => {
             this.refresh();
@@ -71,10 +75,13 @@ export class ServiceUnavailableComponent implements OnInit, OnDestroy {
     }
 
     public getSupportedLanguages() {
-        this.languageService.getEnabledLanguages().subscribe(langs => {
-            this.translateService.addLangs(langs);
-            this.languages = langs;
-        }, error => console.debug('oops', error));
+        this.languageService.getEnabledLanguages().subscribe({
+            next: langs => {
+                this.translateService.addLangs(langs);
+                this.languages = langs;
+            },
+            error: error => console.debug('oops', error)
+        });
         if (!this.languages) {
             this.languages = [];
             this.languages.push('en', 'de', 'fr', 'pl');

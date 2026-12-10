@@ -9,14 +9,14 @@
               <img alt="GÉANT logo" src="assets/images/geant-logo-small.png">
             </div>
             <div class="dropdown text-right drop-lang-div col-xs-3">
-              <a style="display: inline-block" class="dropdown-toggle" aria-expanded="false" aria-haspopup="true"
-                data-toggle="dropdown" href="#" role="button">
+              <button type="button" style="display: inline-block" class="dropdown-toggle" aria-expanded="false" aria-haspopup="true"
+                data-toggle="dropdown">
                 <img alt="language" class="lang-circle-icon" src="{{[getPathToCurrent()]}}"/>
-              </a>
+              </button>
               <ul class="dropdown-menu pull-right-drop">
                 @for (lang of languages; track lang) {
                   <li [ngClass]="{'active': getCurrent() == lang}">
-                    <a (click)="useLanguage(lang)">
+                    <a (click)="useLanguage(lang)" (keydown)="useLanguage(lang)">
                       <img alt="lang flag" class="lang-circle-icon"
                         src="assets/images/country/{{lang}}_circle.png"/>
                         <span>{{lang.toUpperCase()}}</span>
@@ -55,12 +55,12 @@
 
               <div class="form-group form-group-sm" style="display: none;">
                 <input id="termsOfUseAccepted" type="checkbox" class="checkbox-inline" formControlName="termsOfUseAccepted">
-                <label class="control-label">{{'REGISTRATION.AGREEMENT_MESSAGE' | translate}} <a (click)="modalInfoTerms.show()">{{'REGISTRATION.TERMS' | translate}}</a>*</label>
+                <label class="control-label" for="termsOfUseAccepted">{{'REGISTRATION.AGREEMENT_MESSAGE' | translate}} <a (click)="modalInfoTerms.show()" (keydown)="modalInfoTerms.show()">{{'REGISTRATION.TERMS' | translate}}</a>*</label>
               </div>
 
               <div class="form-group form-group-sm checkbox-inline">
                 <input id="privacyPolicyAccepted" type="checkbox" class="checkbox-inline" formControlName="privacyPolicyAccepted">
-                <label class="control-label">{{'REGISTRATION.AGREEMENT_MESSAGE' | translate}} <a (click)="modalInfoPolicy.show()">{{'REGISTRATION.PRIVACY_POLICY' | translate}}</a>*</label>
+                <label class="control-label" for="privacyPolicyAccepted">{{'REGISTRATION.AGREEMENT_MESSAGE' | translate}} <a (click)="modalInfoPolicy.show()" (keydown)="modalInfoPolicy.show()">{{'REGISTRATION.PRIVACY_POLICY' | translate}}</a>*</label>
               </div>
 
               <div class="form-group form-group-sm">

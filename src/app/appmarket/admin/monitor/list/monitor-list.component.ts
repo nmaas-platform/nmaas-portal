@@ -2,7 +2,6 @@ import {Component, OnInit, ViewChild} from '@angular/core';
 import {MonitorService} from '../../../../service/monitor.service';
 import {MonitorEntry, ServiceType, TimeFormat} from '../../../../model/monitorentry';
 import {TranslateService} from '@ngx-translate/core';
-import {Webhook} from '../../../../model/webhook';
 import {Menu} from '@openng/optimus-ui/menu';
 import {MenuItem} from '@openng/optimus-ui/api';
 
@@ -21,7 +20,7 @@ export class MonitorListComponent implements OnInit {
 
   public services: typeof ServiceType = ServiceType;
 
-  constructor(private monitorService: MonitorService, private translate: TranslateService) {
+  constructor(readonly monitorService: MonitorService, readonly translate: TranslateService) {
   }
 
   ngOnInit() {

@@ -6,7 +6,7 @@ import {AuthService} from '../auth/auth.service';
 })
 export class ThemeModeService {
 
-  constructor(private authService: AuthService) { }
+  constructor(private readonly authService: AuthService) { }
 
   public handleDefaultThemeMode(): void {
     if (this.authService.getSelectedThemeMode() != null) {

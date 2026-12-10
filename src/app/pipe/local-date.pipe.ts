@@ -8,7 +8,7 @@ import { SessionService } from '../service/session.service';
 })
 export class LocalDatePipe implements PipeTransform {
 
-  constructor(private session: SessionService) { }
+  constructor(private readonly session: SessionService) { }
 
   transform(value: any, format: string) {
 

@@ -4,7 +4,7 @@ import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {UserService} from '../../service';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {ModalComponent} from '../../shared/modal';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter} from '@angular/router';
 import {ReCaptchaV3Service} from '../../service/recaptcha-v3.service';
 import createSpyObj = jasmine.createSpyObj;
 import {of} from 'rxjs';
@@ -27,7 +27,6 @@ describe('Password reset component', () => {
         TestBed.configureTestingModule({
             declarations: [PasswordResetComponent, ModalComponent],
             imports: [
-                RouterTestingModule,
                 FormsModule,
                 PasswordModule,
                 ReactiveFormsModule,
@@ -39,6 +38,7 @@ describe('Password reset component', () => {
                 })
             ],
             providers: [
+                provideRouter([]),
                 {provide: UserService, useValue: userServiceSpy},
                 {provide: ReCaptchaV3Service, useValue: {}}
             ]

@@ -52,32 +52,30 @@ export class AppListComponent implements OnInit, OnChanges {
 
 
 
-    constructor(private appSubscriptionService: AppSubscriptionsService,
-                private userDataService: UserDataService,
-                private appConfig: AppConfigService,
-                private translate: TranslateService) {
-        if (this.listType === undefined) {
-            this.listType = ListType.GRID;
-        }
-        if (this.appView === undefined) {
-            this.appView = AppViewType.APPLICATION;
-        }
+    constructor(private readonly appSubscriptionService: AppSubscriptionsService,
+                private readonly userDataService: UserDataService,
+                private readonly appConfig: AppConfigService,
+                private readonly translate: TranslateService) {
+        this.listType ??= ListType.GRID;
+        this.appView ??= AppViewType.APPLICATION;
     }
 
     ngOnInit() {
-        this.domain.subscribe(data => {
-            this.domainObject = data;
-        });
+        this.updateDomainObject();
     }
 
     ngOnChanges(changes: SimpleChanges) {
+        this.updateDomainObject();
+    }
+
+    private updateDomainObject(): void {
         this.domain.subscribe(data => {
             this.domainObject = data;
         });
     }
 
     public getDescription(app: ApplicationBase): AppDescription {
-        return app.descriptions.find(val => val.language === this.translate.currentLang);
+        return app.descriptions.find(val => val.language === this.translate.getCurrentLang());
     }
 
     public getAppTags(app: ApplicationBase): string {

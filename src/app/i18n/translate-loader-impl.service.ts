@@ -10,11 +10,11 @@ export class TranslateLoaderImpl implements TranslateLoader {
     constructor(public http: HttpClient, public appConfig: AppConfigService, public serviceAvailability: ServiceUnavailableService) {}
 
     getTranslation(lang: string): Observable<any> {
-        if (!this.serviceAvailability.isServiceAvailable) {
-            return this.http.get<string>('./assets/i18n/' + lang + '.json').pipe();
-        } else {
+        if (this.serviceAvailability.isServiceAvailable) {
             return this.http.get<string>(this.appConfig.getApiUrl() + '/i18n/content/' + lang).pipe(
               catchError(() => this.http.get<string>('./assets/i18n/' + lang + '.json')));
+        } else {
+            return this.http.get<string>('./assets/i18n/' + lang + '.json').pipe();
         }
     }
 }

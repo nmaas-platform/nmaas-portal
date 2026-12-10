@@ -3,11 +3,11 @@
     <p-carousel [value]="imagesFileInfo" [numVisible]="4">
         <ng-template let-item pTemplate="item">
             <img class="carousel-inner" [src]="(appsService.getAppScreenshotUrl(pathUrl+'/'+ item.id) | secure) || 'assets/images/app-screenshot-example.png'"
-                     alt="Screenshot" (click)="this.selectedImage = item">
+                     alt="Screenshot" role="button" tabindex="0" (click)="this.selectedImage = item" (keydown)="this.selectedImage = item">
         </ng-template>
     </p-carousel>
     @if (selectedImage) {
-        <div class="overlay" (click)="this.selectedImage = null">
+        <div class="overlay" (click)="this.selectedImage = null" (keydown)="this.selectedImage = null">
             <img [src]="(appsService.getAppScreenshotUrl(pathUrl+'/'+ selectedImage.id) | secure)"
                  alt="Screenshot" class="fullscreen-img" >
         </div>

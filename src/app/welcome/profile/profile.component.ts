@@ -18,41 +18,16 @@ import {ComponentMode} from '../../shared';
 export class ProfileComponent extends BaseComponent implements OnInit {
 
   public user: User;
-  // public languages: string[];
   public errorMessage: string;
   public userDetailsMode: ComponentMode = ComponentMode.VIEW;
   public userPreferencesMode: ComponentMode = ComponentMode.VIEW;
 
   constructor(protected profileService: ProfileService,
-              private translate: TranslateService,
-              private contentService: ContentDisplayService,
-              private router: Router,
-              public userService: UserService,
-              private languageService: InternationalizationService) {
+              public userService: UserService) {
       super();
   }
 
-  // setLanguage(language: string) {
-  //   this.userService.setUserLanguage(this.user.id, language).subscribe(() => {
-  //     this.user.selectedLanguage = language;
-  //     localStorage.setItem('lang', language);
-  //     this.translate.use(language);
-  //   });
-  // }
-  //
-  // getPathToCurrent() {
-  //   return 'assets/images/country/' + this.user.selectedLanguage + '_circle.png';
-  // }
-  //
-  // public getSupportedLanguages() {
-  //   this.languageService.getEnabledLanguages().subscribe(langs => {
-  //     this.translate.addLangs(langs);
-  //     this.languages = langs;
-  //   });
-  // }
-
   ngOnInit() {
-    // this.getSupportedLanguages();
     this.profileService.getOne().subscribe((user) => {
       this.user = user
     });
@@ -87,17 +62,17 @@ export class ProfileComponent extends BaseComponent implements OnInit {
   }
 
   public updateUser(userId: number, user: User): void {
-    this.userService.updateUser(userId, user).subscribe(
-        result => {
+    this.userService.updateUser(userId, user).subscribe({
+        next: result => {
           this.userDetailsMode = ComponentMode.VIEW;
           this.userPreferencesMode = ComponentMode.VIEW;
           this.errorMessage = undefined;
         },
-        error => {
+        error: error => {
           this.userDetailsMode = ComponentMode.EDIT;
           this.userPreferencesMode = ComponentMode.EDIT;
           this.errorMessage = error.message;
         }
-    )
+    })
   }
 }

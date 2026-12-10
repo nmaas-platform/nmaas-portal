@@ -31,24 +31,24 @@
             [sortOrder]="paginationSettings.sortOrder === 'asc' ? 1 : -1">
         <ng-template pTemplate="header">
             <tr>
-                <th pSortableColumn="id" id="id"> {{ 'WEBHOOKS.ID' | translate }}
+                <th pSortableColumn="id" scope="col"> {{ 'WEBHOOKS.ID' | translate }}
                     <p-sortIcon field="id"></p-sortIcon>
                 </th>
-                <th pSortableColumn="name" id="name"> {{ 'WEBHOOKS.NAME' | translate }}
+                <th pSortableColumn="name" scope="col"> {{ 'WEBHOOKS.NAME' | translate }}
                     <p-sortIcon field="name"></p-sortIcon>
                 </th>
-                <th pSortableColumn="eventType" id="type"> {{ 'WEBHOOKS.TYPE' | translate }}
+                <th pSortableColumn="eventType" scope="col"> {{ 'WEBHOOKS.TYPE' | translate }}
                     <p-sortIcon field="eventType"></p-sortIcon>
                 </th>
-                <th pSortableColumn="targetUrl" id="url"> {{ 'WEBHOOKS.TARGET_URL' | translate }}
+                <th pSortableColumn="targetUrl" scope="col"> {{ 'WEBHOOKS.TARGET_URL' | translate }}
                     <p-sortIcon field="targetUrl"></p-sortIcon>
                 </th>
                 @if (selectedDomain == domainGlobalId) {
-                    <th pSortableColumn="domain" id="domain"> {{ 'WEBHOOKS.DOMAIN' | translate }}
+                    <th pSortableColumn="domain" scope="col"> {{ 'WEBHOOKS.DOMAIN' | translate }}
                         <p-sortIcon field="domain"></p-sortIcon>
                     </th>
                 }
-                <th></th>
+                <th scope="col"></th>
             </tr>
         </ng-template>
         <ng-template pTemplate="body" let-webhook>
@@ -87,8 +87,8 @@
                 </div>
 
                 <div class="mt-4">
-                    <label for="desc">{{ 'WEBHOOKS.TARGET_URL' | translate }}</label>
-                    <input pInputText id="desc" type="text" class="form-control" [(ngModel)]="addedWebhook.targetUrl"
+                    <label for="targetUrl">{{ 'WEBHOOKS.TARGET_URL' | translate }}</label>
+                    <input pInputText id="targetUrl" type="text" class="form-control" [(ngModel)]="addedWebhook.targetUrl"
                            name="targetUrl" #targetUrl="ngModel" required>
                 </div>
                 <div class="mt-4">
@@ -134,9 +134,9 @@
                 && this.addedWebhook.eventType != `DOMAIN_ACTION`
                 && this.addedWebhook.eventType != `DOMAIN_GROUP_ACTION`) {
                     <div class="mt-4">
-                        <label for="domain">{{ 'WEBHOOKS.DOMAIN' | translate }}</label>
+                        <label for="currentDomain">{{ 'WEBHOOKS.DOMAIN' | translate }}</label>
                         <select style="background: var(--p-surface-300); border: 1px solid var(--p-accent-600); color: var(--p-text-0);"
-                                class="form-control"
+                                id="currentDomain" class="form-control"
                                 [disabled]="true">
                             @for (d of domains; track d) {
                                 @if (d.id == this.selectedDomain) {
@@ -149,7 +149,7 @@
                     </div>
                 }
                 <div class="mt-4">
-                    <label for="assignDomain">{{ 'WEBHOOKS.TEMPLATE_REQUIRED' | translate }}</label>
+                    <label for="templateRequired">{{ 'WEBHOOKS.TEMPLATE_REQUIRED' | translate }}</label>
                     <input class="ml-2"
                            type="checkbox"
                            [(ngModel)]="templateRequired"
@@ -175,15 +175,15 @@
                     </p>
                 }
                 <div class="mt-4">
-                    <label for="assignDomain">{{ 'WEBHOOKS.AUTH_REQUIRED' | translate }}</label>
+                    <label for="authRequired">{{ 'WEBHOOKS.AUTH_REQUIRED' | translate }}</label>
                     <input class="ml-2" type="checkbox" [(ngModel)]="authRequired" name="authRequired"
                            id="authRequired"/>
                 </div>
 
                 @if (authRequired) {
                     <div class="mt-4">
-                        <label for="desc">{{ 'WEBHOOKS.TOKEN' | translate }}</label>
-                        <input pInputText id="desc" type="text" class="form-control"
+                        <label for="tokenValue">{{ 'WEBHOOKS.TOKEN' | translate }}</label>
+                        <input pInputText id="tokenValue" type="text" class="form-control"
                                [(ngModel)]="addedWebhook.tokenValue"
                                name="tokenValue" #tokenValue="ngModel" [required]="authRequired">
                     </div>
@@ -191,9 +191,9 @@
 
                 @if (authRequired) {
                     <div class="mt-4">
-                        <label for="desc">{{ 'WEBHOOKS.AUTH' | translate }}</label>
+                        <label for="authorizationHeader">{{ 'WEBHOOKS.AUTH' | translate }}</label>
                         <input #authorizationHeader="ngModel" pInputText pattern="^(Authorization|X-.*)$"
-                               id="desc" type="text" class="form-control" [(ngModel)]="addedWebhook.authorizationHeader"
+                               id="authorizationHeader" type="text" class="form-control" [(ngModel)]="addedWebhook.authorizationHeader"
                                name="authorizationHeader" [required]="authRequired">
                         @if (authorizationHeader.invalid && (authorizationHeader.dirty || authorizationHeader.touched)) {
                             <div style="margin-top: 5px"

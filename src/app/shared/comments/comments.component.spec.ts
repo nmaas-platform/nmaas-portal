@@ -29,7 +29,6 @@ describe('CommentComponent', () => {
    let fixture: ComponentFixture<CommentsComponent>;
    let appConfigService: AppConfigService;
    let appsService: AppsService;
-   let authService: AuthService;
 
    beforeEach(waitForAsync (() => {
        TestBed.configureTestingModule({
@@ -49,10 +48,9 @@ describe('CommentComponent', () => {
    beforeEach(() => {
        fixture = TestBed.createComponent(CommentsComponent);
        component = fixture.componentInstance;
-       appConfigService = fixture.debugElement.injector.get(AppConfigService);
-       appsService = fixture.debugElement.injector.get(AppsService);
-       authService = fixture.debugElement.injector.get(AuthService);
-       spyOn(appConfigService, 'getApiUrl').and.returnValue('http://localhost/api/');
+        appConfigService = fixture.debugElement.injector.get(AppConfigService);
+        appsService = fixture.debugElement.injector.get(AppsService);
+        spyOn(appConfigService, 'getApiUrl').and.returnValue('http://localhost/api/');
        spyOn(appsService, 'getAppCommentsByUrl').and.returnValue(of([]));
        fixture.detectChanges();
    });

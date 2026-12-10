@@ -18,29 +18,31 @@ import {SSHKeyService} from '../service/sshkey.service';
 })
 export class AppMarketComponent implements OnInit {
 
-    private height = 0;
-    private navHeight = 0;
     @ViewChild(ModalTestInstanceComponent, {static: true})
-    private testInstanceModal: ModalTestInstanceComponent;
+    private readonly testInstanceModal: ModalTestInstanceComponent;
 
     @ViewChild(ModalGuestUserComponent, {static: true})
-    private guestUserModal: ModalGuestUserComponent;
+    private readonly guestUserModal: ModalGuestUserComponent;
 
     @ViewChild(ModalProvideSshKeyComponent, {static: true})
-    private provideSshKeyModal: ModalProvideSshKeyComponent;
+    private readonly provideSshKeyModal: ModalProvideSshKeyComponent;
 
-    constructor(private router: Router,
-                private serviceHealth: ServiceUnavailableService,
-                private configService: ConfigurationService,
-                private appConfig: AppConfigService,
-                private authService: AuthService,
-                private sshKeyService: SSHKeyService) {
+    constructor(private readonly router: Router,
+                private readonly serviceHealth: ServiceUnavailableService,
+                private readonly configService: ConfigurationService,
+                private readonly appConfig: AppConfigService,
+                private readonly authService: AuthService,
+                private readonly sshKeyService: SSHKeyService) {
     }
 
-    async ngOnInit() {
+    ngOnInit(): void {
+        void this.initialize();
+    }
+
+    private async initialize(): Promise<void> {
         await this.serviceHealth.validateServicesAvailability();
         if (!this.serviceHealth.isServiceAvailable) {
-            this.router.navigate(['/service-unavailable']);
+            void this.router.navigate(['/service-unavailable']);
         }
         this.configService.getConfiguration().subscribe(
             config => {
@@ -52,7 +54,7 @@ export class AppMarketComponent implements OnInit {
         );
         const domainRoles = this.authService.getDomainRoles();
         const globalRoles = domainRoles.get(this.appConfig.getNmaasGlobalDomainId());
-        if (domainRoles.size === 1 && globalRoles && globalRoles.getRoles().length === 1 && globalRoles.hasRole(Role[Role.ROLE_GUEST])) {
+        if (domainRoles.size === 1 && globalRoles?.getRoles().length === 1 && globalRoles.hasRole(Role[Role.ROLE_GUEST])) {
             this.guestUserModal.modal.show();
         }
 

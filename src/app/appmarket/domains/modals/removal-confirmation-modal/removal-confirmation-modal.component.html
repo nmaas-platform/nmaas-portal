@@ -9,7 +9,7 @@
     }
   </div>
   <div class="nmaas-modal-footer">
-    <button [disabled]="disableButton" role="button" type="button" class="btn btn-primary" (click)="removeDomain()">{{ 'DOMAIN_DETAILS.MODAL.BUTTONS.CONFIRM' | translate}}</button>
-    <button type="button" class="btn btn-secondary" (click)="modal.hide()">{{ 'DOMAIN_DETAILS.MODAL.BUTTONS.CANCEL' | translate}}</button>
+    <button [disabled]="disableButton" type="button" class="btn btn-primary" (click)="removeDomain()" (keydown)="onConfirmKeydown($event)">{{ 'DOMAIN_DETAILS.MODAL.BUTTONS.CONFIRM' | translate}}</button>
+    <button type="button" class="btn btn-secondary" (click)="modal.hide()" (keydown)="$event.key === 'Enter' && modal.hide()">{{ 'DOMAIN_DETAILS.MODAL.BUTTONS.CANCEL' | translate}}</button>
   </div>
 </nmaas-modal>
