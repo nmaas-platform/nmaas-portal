@@ -15,6 +15,16 @@ export interface UsageResponse {
   dailyLimit: number;
 }
 
+export interface ChatHistoryMessage {
+  role: 'USER' | 'ASSISTANT';
+  content: string;
+  createdAt: string;
+}
+
+export interface ChatHistoryResponse {
+  messages: ChatHistoryMessage[];
+}
+
 @Injectable({ providedIn: 'root' })
 export class ChatService {
 
@@ -31,5 +41,13 @@ export class ChatService {
 
   getUsage(): Observable<UsageResponse> {
     return this.http.get<UsageResponse>(this.getUrl() + '/usage');
+  }
+
+  getHistory(): Observable<ChatHistoryResponse> {
+    return this.http.get<ChatHistoryResponse>(this.getUrl() + '/history');
+  }
+
+  clearHistory(): Observable<void> {
+    return this.http.delete<void>(this.getUrl() + '/history');
   }
 }
