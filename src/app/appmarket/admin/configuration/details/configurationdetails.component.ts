@@ -52,24 +52,27 @@ export class ConfigurationDetailsComponent extends BaseComponent implements OnIn
         font-weight: bold;
         text-decoration: none;
     }
+    .nmaas-landing-hero a:hover {
+        display: inline-block;
+        margin-top: 2rem;
+        padding: 10px 20px;
+        border-radius: 30px;
+        background: #E9A143;
+        color: #ffffff;
+        font-weight: bold;
+        text-decoration: none;
+    }
 </style>
 <div class="nmaas-landing-hero">
     <h1>Welcome to the nmaas Platform</h1>
-    <p>Organization of online hands-on exercises made easy with the nmaas Platform.</p>
-    <a href="https://vlab.docs.nmaas.eu/">Learn more</a>
+    <p>Run your network monitoring application stack in the cloud</p>
+    <a href="https://docs.nmaas.eu/">Learn more</a>
 </div>`;
 
-    public readonly defaultAboutPageContent: string = `<h2>Contact</h2>
-<p>If you have any questions about this nmaas instance, you can reach us through the mailing lists:</p>
-<ul>
-    <li>
-        <p><a href="https://lists.geant.org/sympa/info/nmaas-announce">nmaas-announce</a> - announcements about new features</p>
-    </li>
-    <li>
-        <p><a href="https://lists.geant.org/sympa/info/nmaas-users">nmaas-users</a> - discussions between users</p>
-    </li>
-</ul>
-<span>Replace this section with your own contact details.</span>`;
+    public readonly defaultAboutPageContent: string = `<div class="" style="padding-bottom: 15px;">
+  <h2>Contact us</h2>
+  <span>Contact form offers an easy way to get in touch with the nmaas administrators. Choose the type of form that is most suitable for your request.</span>
+</div>`;
 
     constructor(private router: Router,
                 private configurationService: ConfigurationService,
