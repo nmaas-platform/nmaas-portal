@@ -7,6 +7,7 @@ import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA } from '@angular/core';
 import {   TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { UserDataService } from '../../../../service/userdata.service';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { ActivatedRoute } from '@angular/router';
 
 class TranslateFakeLoader implements TranslateLoader {
   getTranslation(lang: string) {
@@ -94,15 +95,15 @@ describe('ClusterManagerComponent', () => {
     clusterServiceSpy.getAllClusters.and.returnValue(of(mockClusters));
 
     await TestBed.configureTestingModule({
-    declarations: [ClusterManagerComponent],
     schemas: [NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA],
     imports: [TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
+        }), ClusterManagerComponent],
     providers: [
+        { provide: ActivatedRoute, useValue: { snapshot: { params: {}, queryParams: {} } } },
         { provide: ClusterManagerService, useValue: clusterServiceSpy },
         { provide: UserDataService, useValue: userDataServiceSpy },
         provideHttpClient(withInterceptorsFromDi()),

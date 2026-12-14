@@ -1,14 +1,15 @@
 import {Component, Input, OnInit, Output, EventEmitter} from '@angular/core';
 import {AuthService} from '../../../auth/auth.service';
-import {TranslateService} from '@ngx-translate/core';
-import {formatDate} from '@angular/common';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { formatDate, NgClass } from '@angular/common';
 import {AppsService} from '../../../service';
+import { FormsModule } from '@angular/forms';
 
 @Component({
     selector: 'app-single-comment',
     templateUrl: './single-comment.component.html',
     styleUrls: ['./single-comment.component.css'],
-    standalone: false
+    imports: [NgClass, FormsModule, TranslatePipe]
 })
 export class SingleCommentComponent implements OnInit {
 

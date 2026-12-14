@@ -18,8 +18,7 @@ class TranslateFakeLoader implements TranslateLoader {
 
 @Component({
     selector: 'nmaas-applications-view',
-    template: '<p>Mock application view</p>',
-    standalone: false
+    template: '<p>Mock application view</p>'
 })
 class AppViewMock {
     @Input()
@@ -37,16 +36,13 @@ describe('ApplistComponent', () => {
       const mockAuthService = jasmine.createSpyObj('AuthService', ['getDomains']);
       mockAuthService.getDomains.and.returnValue(of([1]));
     TestBed.configureTestingModule({
-    declarations: [
-        AppListComponent,
-        AppViewMock
-    ],
     imports: [TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
+        }), AppListComponent,
+        AppViewMock],
     providers: [
         provideRouter([]),
         UserDataService,

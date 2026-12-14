@@ -1,13 +1,18 @@
 import { Component, OnInit } from '@angular/core';
 import {WebhookService} from '../../../../service/webhook.service';
 import {ActivatedRoute} from '@angular/router';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { FormsModule } from '@angular/forms';
+import { Bind } from '@openng/optimus-ui/bind';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { Textarea } from '@openng/optimus-ui/textarea';
+import { DatePipe } from '@angular/common';
 
 @Component({
-  selector: 'app-webhook-history-details',
-  templateUrl: './webhook-history-details.component.html',
-  styleUrl: './webhook-history-details.component.css',
-  standalone: false
+    selector: 'app-webhook-history-details',
+    templateUrl: './webhook-history-details.component.html',
+    styleUrl: './webhook-history-details.component.css',
+    imports: [FormsModule, Bind, InputText, Textarea, TranslatePipe, DatePipe]
 })
 export class WebhookHistoryDetailsComponent implements OnInit {
   public webhookHistoryId;

@@ -1,5 +1,8 @@
 import {Component, Injectable} from '@angular/core';
-import {MessageService} from "@openng/optimus-ui/api";
+import { MessageService, PrimeTemplate } from "@openng/optimus-ui/api";
+import { Bind } from '@openng/optimus-ui/bind';
+import { Toast as Toast_1 } from '@openng/optimus-ui/toast';
+import { TranslatePipe } from '@ngx-translate/core';
 
 export enum ToastMode {
   SUCCESS = 'success',
@@ -19,7 +22,7 @@ export interface Toast {
     selector: 'app-toast-container',
     templateUrl: './toast-container.component.html',
     styleUrls: ['./toast-container.component.scss'],
-    standalone: false
+    imports: [Bind, Toast_1, PrimeTemplate, TranslatePipe]
 })
 @Injectable( {providedIn: 'root'})
 export class ToastContainerComponent{

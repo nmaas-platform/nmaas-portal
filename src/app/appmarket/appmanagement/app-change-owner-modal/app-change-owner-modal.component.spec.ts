@@ -26,23 +26,22 @@ describe('AppChangeOwnerModalComponent', () => {
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            declarations: [AppChangeOwnerModalComponent],
-            imports: [
-                FormsModule,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                })
-            ],
-            providers: [
-                {provide: AppsService, useValue: appsServiceSpy},
-                {provide: UserService, useValue: userServiceSpy},
-            ],
-            schemas: [NO_ERRORS_SCHEMA],
-
-        })
+    imports: [
+        FormsModule,
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        AppChangeOwnerModalComponent
+    ],
+    providers: [
+        { provide: AppsService, useValue: appsServiceSpy },
+        { provide: UserService, useValue: userServiceSpy },
+    ],
+    schemas: [NO_ERRORS_SCHEMA],
+})
             .compileComponents();
     });
 

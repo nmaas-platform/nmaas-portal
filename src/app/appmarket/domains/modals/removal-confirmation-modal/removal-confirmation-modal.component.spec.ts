@@ -17,17 +17,17 @@ describe('RemovalConfirmationModalComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ RemovalConfirmationModalComponent ],
-      imports: [
+    imports: [
         TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateFakeLoader
-          }
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
         }),
-      ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
-    })
+        RemovalConfirmationModalComponent,
+    ],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA],
+})
     .compileComponents();
   });
 

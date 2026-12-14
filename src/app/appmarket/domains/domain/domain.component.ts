@@ -1,10 +1,10 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
-import {Location} from '@angular/common';
-import {ActivatedRoute, Router} from '@angular/router';
+import { Location, AsyncPipe, SlicePipe, TitleCasePipe, DatePipe } from '@angular/common';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import {Domain} from '../../../model/domain';
 import {AppsService, CacheService, DomainService, UserService} from '../../../service';
 import {BaseComponent} from '../../../shared/common/basecomponent/base.component';
-import {NG_VALIDATORS, PatternValidator} from '@angular/forms';
+import { NG_VALIDATORS, PatternValidator, FormsModule } from '@angular/forms';
 import {User} from '../../../model';
 import {Observable, of} from 'rxjs';
 import {UserRole} from '../../../model/userrole';
@@ -20,6 +20,16 @@ import { ClusterManager } from '../../../model/cluster-manager';
 import {ToastContainerComponent, ToastMode} from '../../../shared/toast-container/toast-container.component';
 import {ResourcesLimitService} from '../../../service/resources-limit.service';
 import {GlobalResourcesLimit} from '../../../model/global-resources-limit';
+import { Bind } from '@openng/optimus-ui/bind';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { RolesDirective } from '../../../directive/roles.directive';
+import { DomainNamespaceAnnotationsComponent } from '../../../shared/domain-namespace-annotations/domain-namespace-annotations.component';
+import { Accordion, AccordionPanel, AccordionHeader, AccordionContent } from '@openng/optimus-ui/accordion';
+import { Ripple } from '@openng/optimus-ui/ripple';
+import { TableModule } from '@openng/optimus-ui/table';
+import { PrimeTemplate } from '@openng/optimus-ui/api';
+import { ModalComponent as ModalComponent_1 } from '../../../shared/modal/modal.component';
+import { TranslatePipe } from '@ngx-translate/core';
 
 
 @Component({
@@ -31,7 +41,7 @@ import {GlobalResourcesLimit} from '../../../model/global-resources-limit';
         { provide: NG_VALIDATORS, useExisting: MinLengthDirective, multi: true },
         { provide: NG_VALIDATORS, useExisting: MaxLengthDirective, multi: true }
     ],
-    standalone: false
+    imports: [FormsModule, Bind, InputText, RolesDirective, DomainNamespaceAnnotationsComponent, Accordion, AccordionPanel, Ripple, AccordionHeader, AccordionContent, MinLengthDirective, MaxLengthDirective, TableModule, PrimeTemplate, RouterLink, ModalComponent_1, AsyncPipe, SlicePipe, TitleCasePipe, DatePipe, TranslatePipe]
 })
 
 

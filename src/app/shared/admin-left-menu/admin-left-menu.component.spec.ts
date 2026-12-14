@@ -10,13 +10,13 @@ describe('AdminLeftMenuComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [AdminLeftMenuComponent],
-      providers: [MessageService],
-      schemas: [
-                            CUSTOM_ELEMENTS_SCHEMA,
-                            NO_ERRORS_SCHEMA
-                        ]
-    })
+    imports: [AdminLeftMenuComponent],
+    providers: [MessageService],
+    schemas: [
+        CUSTOM_ELEMENTS_SCHEMA,
+        NO_ERRORS_SCHEMA
+    ]
+})
     .compileComponents();
     
     fixture = TestBed.createComponent(AdminLeftMenuComponent);

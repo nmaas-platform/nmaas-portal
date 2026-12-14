@@ -8,12 +8,18 @@ import {Domain} from '../../../model/domain';
 import {ApplicationBase} from '../../../model/application-base';
 import {ApplicationState} from '../../../model/application-state';
 import {Configuration} from '../../../model/configuration';
+import { ModalComponent as ModalComponent_1 } from '../modal.component';
+import { FormsModule } from '@angular/forms';
+import { Bind } from '@openng/optimus-ui/bind';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { Checkbox } from '@openng/optimus-ui/checkbox';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'nmaas-modal-app-install',
     templateUrl: './appinstallmodal.component.html',
     styleUrls: [],
-    standalone: false
+    imports: [ModalComponent_1, FormsModule, Bind, InputText, Checkbox, TranslatePipe]
 })
 export class AppInstallModalComponent implements OnInit {
 

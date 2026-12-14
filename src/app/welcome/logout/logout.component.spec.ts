@@ -20,15 +20,15 @@ describe('LogoutComponent', () => {
         }));
 
         TestBed.configureTestingModule({
-            declarations: [LogoutComponent],
-            imports: [
-            ],
-            providers: [
-                provideRouter([{path: 'welcome', redirectTo: ''}]),
-                {provide: AuthService, useValue: authServiceSpy},
-                {provide: ConfigurationService, useValue: configServiceSpy},
-            ]
-        })
+    imports: [
+        LogoutComponent
+    ],
+    providers: [
+        provideRouter([{ path: 'welcome', redirectTo: '' }]),
+        { provide: AuthService, useValue: authServiceSpy },
+        { provide: ConfigurationService, useValue: configServiceSpy },
+    ]
+})
             .compileComponents();
     }));
 

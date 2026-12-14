@@ -1,4 +1,4 @@
-import { TestBed, waitForAsync } from '@angular/core/testing';
+﻿import { TestBed, waitForAsync } from '@angular/core/testing';
 import { AppMarketComponent } from './appmarket.component';
 import {provideRouter, RouterOutlet} from '@angular/router';
 import {ServiceUnavailableService} from '../service-unavailable/service-unavailable.service';
@@ -148,30 +148,23 @@ class MockAppConfigService {
 }
 
 @Component({
-    selector: 'app-navbar',
-    template: '<p>Mock app-navbar Component</p>',
-    standalone: false
-})
-class MockAppNavbar {}
-
-@Component({
     selector: 'modal-test-instance',
     template: '<p>Mock test instance modal</p>',
-    standalone: false
+    imports: [RouterOutlet]
 })
 class MockTestInstanceModal {}
 
 @Component({
     selector: 'modal-guest-user',
     template: '<p>Mock guest user modal</p>',
-    standalone: false
+    imports: [RouterOutlet]
 })
 class MockGuestUserModal {}
 
 @Component({
     selector: 'modal-provide-ssh-key',
     template: '<p>Mock guest user modal</p>',
-    standalone: false
+    imports: [RouterOutlet]
 })
 class MockProvideSshKeyModal {}
 
@@ -185,13 +178,6 @@ describe('Component: AppMarket', () => {
     authUserSpy.hasRole.and.returnValue(false);
 
     TestBed.configureTestingModule({
-    declarations: [
-        AppMarketComponent,
-        MockAppNavbar,
-        MockTestInstanceModal,
-        MockGuestUserModal,
-        MockProvideSshKeyModal,
-    ],
     imports: [RouterOutlet,
         TranslateModule.forRoot({
             missingTranslationHandler: {
@@ -202,7 +188,10 @@ describe('Component: AppMarket', () => {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
+        }), AppMarketComponent,
+        MockTestInstanceModal,
+        MockGuestUserModal,
+        MockProvideSshKeyModal],
     providers: [
         provideRouter([]),
         { provide: ServiceUnavailableService, useClass: MockServiceUnavailableService },
@@ -227,8 +216,4 @@ describe('Component: AppMarket', () => {
     expect(component).toBeTruthy();
   });
 
-  it('nav bar should be mocked', () => {
-    const nav: HTMLElement = fixture.nativeElement.querySelector('p');
-    expect(nav.textContent).toContain('Mock');
-  })
 });

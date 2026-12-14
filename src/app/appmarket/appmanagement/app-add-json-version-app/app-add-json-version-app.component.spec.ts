@@ -26,14 +26,13 @@ describe('AppAddJsonVersionAppComponent', () => {
     mockRouter = jasmine.createSpyObj('Router', ['navigate']);
 
     await TestBed.configureTestingModule({
-    declarations: [AppAddJsonVersionAppComponent, ModalComponent],
     schemas: [NO_ERRORS_SCHEMA],
     imports: [TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
+        }), AppAddJsonVersionAppComponent, ModalComponent],
     providers: [
         { provide: AppsService, useValue: mockAppsService },
         { provide: Router, useValue: mockRouter },

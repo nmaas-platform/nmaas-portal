@@ -1,6 +1,6 @@
 import {Route} from '@angular/router';
-import {AppMarketComponent} from './appmarket.component';
-import {AppDetailsComponent} from './appdetails/index';
+
+
 
 import {AuthGuard} from '../auth/auth.guard';
 
@@ -14,26 +14,26 @@ import {MonitorRoutes} from './admin/monitor/monitor.routes';
 import {AppManagementRoutes} from './appmanagement/app-management.routes';
 import {LanguageManagementRoutes} from './admin/languagemanagement/languagemanagement.routes';
 import {VariableRoutes} from './admin/variables/variable.routes';
-import { AdminLeftMenuComponent } from '../shared/admin-left-menu/admin-left-menu.component';
-import { AdminDashboardComponent } from '../shared/admin-dashboard/admin-dashboard.component';
-import {GroupAdminDashboardComponent} from '../shared/group-admin-dashboard/group-admin-dashboard.component';
+
+
+
 
 export const AppMarketRoutes: Route[] = [
     {
       path: '',
-      component: AppMarketComponent,
+      loadComponent: () => import('./appmarket.component').then(m => m.AppMarketComponent),
       canActivate: [AuthGuard],
       canActivateChild: [AuthGuard],
       children: [
         ...AppListRoutes,
         ...AppInstanceRoutes,
-          { path: 'apps/:id', component: AppDetailsComponent },
+          { path: 'apps/:id', loadComponent: () => import('./appdetails/index').then(m => m.AppDetailsComponent) },
 
       ]
     },
     {
       path: 'admin',
-      component: AdminLeftMenuComponent,
+      loadComponent: () => import('../shared/admin-left-menu/admin-left-menu.component').then(m => m.AdminLeftMenuComponent),
       canActivate: [AuthGuard],
       canActivateChild: [AuthGuard],
       children: [
@@ -44,11 +44,11 @@ export const AppMarketRoutes: Route[] = [
         },
         {
           path: 'dashboard',
-          component: AdminDashboardComponent
+          loadComponent: () => import('../shared/admin-dashboard/admin-dashboard.component').then(m => m.AdminDashboardComponent)
         },
         {
           path: 'group-dashboard',
-          component: GroupAdminDashboardComponent
+          loadComponent: () => import('../shared/group-admin-dashboard/group-admin-dashboard.component').then(m => m.GroupAdminDashboardComponent)
         },
         ...DomainsRoutes,
         ...UsersRoutes,

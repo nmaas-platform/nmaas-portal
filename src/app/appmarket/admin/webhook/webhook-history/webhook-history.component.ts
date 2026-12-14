@@ -2,17 +2,27 @@
 import {WebhookService} from '../../../../service/webhook.service';
 import {WebhookHistory} from '../../../../model/webhook-history';
 import {WebhookType} from '../../../../model/webhook';
-import {ActivatedRoute} from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import {debounceTime} from 'rxjs';
 import {UserDataService} from '../../../../service/userdata.service';
 import {DomainService} from '../../../../service';
 import {PaginationSettings, OptimusLazyLoadEvent} from '../../../../service/page';
+import { FormsModule } from '@angular/forms';
+import { Bind } from '@openng/optimus-ui/bind';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { Select } from '@openng/optimus-ui/select';
+import { PrimeTemplate } from '@openng/optimus-ui/api';
+import { RolesDirective } from '../../../../directive/roles.directive';
+import { DatePicker } from '@openng/optimus-ui/datepicker';
+import { TableModule } from '@openng/optimus-ui/table';
+import { TranslatePipe } from '@ngx-translate/core';
+import { DatePipe } from '@angular/common';
 
 @Component({
-  selector: 'app-webhook-history',
-  templateUrl: './webhook-history.component.html',
-  styleUrl: './webhook-history.component.css',
-  standalone: false
+    selector: 'app-webhook-history',
+    templateUrl: './webhook-history.component.html',
+    styleUrl: './webhook-history.component.css',
+    imports: [FormsModule, Bind, InputText, Select, PrimeTemplate, RolesDirective, DatePicker, TableModule, RouterLink, TranslatePipe, DatePipe]
 })
 export class WebhookHistoryComponent implements OnInit {
 

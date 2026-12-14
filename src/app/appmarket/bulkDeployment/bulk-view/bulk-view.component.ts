@@ -1,19 +1,27 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {BulkDeployment} from '../../../model/bulk-deployment';
 import {AppdeploymentService} from '../appdeployment.service';
-import {ActivatedRoute, Router} from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import {BulkDeploymentState, BulkResponse, BulkType} from '../../../model/bulk-response';
 import {timer} from 'rxjs';
 import {map} from 'rxjs/operators';
 import {AppImagesService, ConfigurationService} from '../../../service';
 import { BulkQueueDetails } from '../../../model/bulk-queue-details';
 import { DatePipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Bind } from '@openng/optimus-ui/bind';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { ProgressBar } from '@openng/optimus-ui/progressbar';
+import { PrimeTemplate } from '@openng/optimus-ui/api';
+import { Tooltip } from '@openng/optimus-ui/tooltip';
+import { TranslatePipe } from '@ngx-translate/core';
+import { SecurePipe } from '../../../pipe/secure.pipe';
 
 @Component({
     selector: 'app-bulk-view',
     templateUrl: './bulk-view.component.html',
     styleUrls: ['./bulk-view.component.css'],
-    standalone: false
+    imports: [FormsModule, Bind, InputText, RouterLink, ProgressBar, PrimeTemplate, Tooltip, TranslatePipe, DatePipe, SecurePipe]
 })
 export class BulkViewComponent implements OnInit, OnDestroy {
 

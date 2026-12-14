@@ -1,9 +1,8 @@
-import {ComponentFixture, TestBed, waitForAsync} from '@angular/core/testing';
+﻿import {ComponentFixture, TestBed, waitForAsync} from '@angular/core/testing';
 
 import {AddMembersModalComponent} from './add-members-modal.component';
 import {AppInstanceService, UserService} from '../../../../service';
 import {  TranslateLoader, TranslateModule} from '@ngx-translate/core';
-import {SharedModule} from '../../../../shared';
 import {MultiSelectModule} from '@openng/optimus-ui/multiselect';
 import {of} from 'rxjs';
 import {FormsModule} from '@angular/forms';
@@ -30,23 +29,23 @@ describe('AddMembersModalComponent', () => {
         userServiceSpy.getAll.and.returnValue(of([]))
 
         TestBed.configureTestingModule({
-            declarations: [AddMembersModalComponent],
-            imports: [
-                SharedModule,
-                MultiSelectModule,
-                FormsModule,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                })
-            ],
-            providers: [
-                {provide: UserService, useValue: userServiceSpy},
-                {provide: AppInstanceService, useValue: appInstanceServiceStub},
-            ]
-        })
+    imports: [
+
+        MultiSelectModule,
+        FormsModule,
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        AddMembersModalComponent
+    ],
+    providers: [
+        { provide: UserService, useValue: userServiceSpy },
+        { provide: AppInstanceService, useValue: appInstanceServiceStub },
+    ]
+})
             .compileComponents();
     }));
 

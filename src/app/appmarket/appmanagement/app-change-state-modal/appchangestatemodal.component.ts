@@ -4,12 +4,17 @@ import {ApplicationState} from '../../../model/application-state';
 import {AppsService} from '../../../service';
 import {AppStateChange} from '../../../model/appstatechange';
 import {ApplicationVersion} from '../../../model/application-version';
+import { ModalComponent as ModalComponent_1 } from '../../../shared/modal/modal.component';
+import { FormsModule } from '@angular/forms';
+import { Bind } from '@openng/optimus-ui/bind';
+import { Textarea } from '@openng/optimus-ui/textarea';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-appchangestatemodal',
     templateUrl: './appchangestatemodal.component.html',
     styleUrls: ['./appchangestatemodal.component.css'],
-    standalone: false
+    imports: [ModalComponent_1, FormsModule, Bind, Textarea, TranslatePipe]
 })
 export class AppChangeStateModalComponent implements OnInit, OnChanges {
 

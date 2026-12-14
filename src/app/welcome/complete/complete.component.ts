@@ -1,7 +1,7 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
 import {ProfileService} from '../../service/profile.service';
 import {User} from '../../model';
-import {UntypedFormBuilder, UntypedFormGroup, Validators} from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {Observable} from 'rxjs';
 import {Domain} from '../../model/domain';
 import {BaseComponent} from '../../shared/common/basecomponent/base.component';
@@ -10,15 +10,17 @@ import {AuthService} from '../../auth/auth.service';
 import {ModalComponent} from '../../shared/modal';
 import {ModalInfoTermsComponent} from '../../shared/modal/modal-info-terms/modal-info-terms.component';
 import {ModalInfoPolicyComponent} from '../../shared/modal/modal-info-policy/modal-info-policy.component';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {UserService} from '../../service';
 import {InternationalizationService} from '../../service/internationalization.service';
+import { NgClass } from '@angular/common';
+import { ModalComponent as ModalComponent_1 } from '../../shared/modal/modal.component';
 
 @Component({
     selector: 'app-complete',
     templateUrl: './complete.component.html',
     styleUrls: ['./complete.component.css'],
-    standalone: false
+    imports: [NgClass, FormsModule, ReactiveFormsModule, ModalComponent_1, ModalInfoTermsComponent, ModalInfoPolicyComponent, TranslatePipe]
 })
 
 export class CompleteComponent extends BaseComponent implements OnInit {

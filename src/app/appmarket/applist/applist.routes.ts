@@ -1,12 +1,12 @@
 import { Route } from '@angular/router';
-import { AppListComponent } from './applist.component';
+
 import { AuthGuard } from '../../auth/auth.guard';
 import { AppViewType } from '../../shared/common/viewtype';
 
 export const AppListRoutes: Route[] = [
     {
       path: '',
-      component: AppListComponent,
+      loadComponent: () => import('./applist.component').then(m => m.AppListComponent),
       canActivate: [AuthGuard],
       data: {
         appView: AppViewType.APPLICATION
@@ -14,7 +14,7 @@ export const AppListRoutes: Route[] = [
     },
     {
       path: 'subscriptions',
-      component: AppListComponent,
+      loadComponent: () => import('./applist.component').then(m => m.AppListComponent),
       canActivate: [AuthGuard],
       data: {
         appView: AppViewType.DOMAIN

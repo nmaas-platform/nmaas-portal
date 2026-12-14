@@ -2,12 +2,13 @@ import { Component, OnInit } from '@angular/core';
 import { DomainService } from '../../../service';
 import { KeyValue } from '../../../model/key-value';
 import { Observable } from 'rxjs';
+import { DomainNamespaceAnnotationsComponent } from '../../../shared/domain-namespace-annotations/domain-namespace-annotations.component';
 
 @Component({
     selector: 'app-domain-annotations',
     templateUrl: './domain-annotations.component.html',
     styleUrls: [],
-    standalone: false
+    imports: [DomainNamespaceAnnotationsComponent]
 })
 export class DomainAnnotationsComponent implements OnInit {
 

@@ -37,25 +37,25 @@ describe('ConfigurationDetailsComponent', () => {
         domainServiceSpy.getAll.and.returnValue(of([]))
 
         TestBed.configureTestingModule({
-            declarations: [ConfigurationDetailsComponent],
-            imports: [
-                FormsModule,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ],
-            providers: [
-                provideRouter([]),
-                {provide: ConfigurationService, useValue: configurationServiceSpy},
-                {provide: InternationalizationService, useValue: internationalizationSpy},
-                { provide: ToastContainerComponent, useValue: mockToast },
-                {provide: DomainService, useValue: domainServiceSpy}
-            ],
-            schemas: [CUSTOM_ELEMENTS_SCHEMA],
-        })
+    imports: [
+        FormsModule,
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        ConfigurationDetailsComponent,
+    ],
+    providers: [
+        provideRouter([]),
+        { provide: ConfigurationService, useValue: configurationServiceSpy },
+        { provide: InternationalizationService, useValue: internationalizationSpy },
+        { provide: ToastContainerComponent, useValue: mockToast },
+        { provide: DomainService, useValue: domainServiceSpy }
+    ],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA],
+})
             .compileComponents();
     }));
 

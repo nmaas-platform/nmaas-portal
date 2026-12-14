@@ -4,12 +4,17 @@ import {User} from '../../../../model';
 import {AppInstanceService, UserService} from '../../../../service';
 import {SelectItem} from '@openng/optimus-ui/api';
 import {AppInstanceExtended} from '../../../../model/app-instance-extended';
+import { ModalComponent as ModalComponent_1 } from '../../../../shared/modal/modal.component';
+import { Bind } from '@openng/optimus-ui/bind';
+import { MultiSelect } from '@openng/optimus-ui/multiselect';
+import { FormsModule } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-add-members-modal',
     templateUrl: './add-members-modal.component.html',
     styleUrls: ['./add-members-modal.component.css'],
-    standalone: false
+    imports: [ModalComponent_1, Bind, MultiSelect, FormsModule, TranslatePipe]
 })
 export class AddMembersModalComponent implements OnInit {
 

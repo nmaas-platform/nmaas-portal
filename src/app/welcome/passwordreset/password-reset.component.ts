@@ -3,17 +3,21 @@ import {UserService} from '../../service';
 import {ActivatedRoute, Router} from '@angular/router';
 import {User} from '../../model';
 import {PasswordReset} from '../../model/passwordreset';
-import {UntypedFormBuilder, UntypedFormGroup, Validators} from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {PasswordValidator} from '../../shared';
 import {ReCaptchaV3Service} from '../../service/recaptcha-v3.service';
 import {catchError} from 'rxjs/operators';
 import {of} from 'rxjs';
+import { NgClass } from '@angular/common';
+import { Bind } from '@openng/optimus-ui/bind';
+import { Password } from '@openng/optimus-ui/password';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-passwordreset',
     templateUrl: './password-reset.component.html',
     styleUrls: ['./password-reset.component.css'],
-    standalone: false
+    imports: [FormsModule, ReactiveFormsModule, NgClass, Bind, Password, TranslatePipe]
 })
 export class PasswordResetComponent implements OnInit {
 

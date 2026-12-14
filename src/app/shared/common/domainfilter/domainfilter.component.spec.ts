@@ -84,28 +84,28 @@ describe('DomainFilterComponent', () => {
         profileSpy.getOne.and.returnValue(of(user))
 
         TestBed.configureTestingModule({
-            declarations: [DomainFilterComponent],
-            imports: [
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ],
-            schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
-            providers: [
-                {provide: DomainService, useValue: domainServiceSpy},
-                {provide: AuthService, useValue: authServiceSpy},
-                {
-                    provide: UserDataService, useValue: {
-                        selectedDomainId: of(1),
-                        selectDomainId: function(data) {console.log('selectDomainId fake', data)},
-                    }
-                },
-                {provide: ProfileService, useValue: profileSpy}
-            ]
-        })
+    imports: [
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        DomainFilterComponent,
+    ],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
+    providers: [
+        { provide: DomainService, useValue: domainServiceSpy },
+        { provide: AuthService, useValue: authServiceSpy },
+        {
+            provide: UserDataService, useValue: {
+                selectedDomainId: of(1),
+                selectDomainId: function (data) { console.log('selectDomainId fake', data); },
+            }
+        },
+        { provide: ProfileService, useValue: profileSpy }
+    ]
+})
             .compileComponents();
     }));
 

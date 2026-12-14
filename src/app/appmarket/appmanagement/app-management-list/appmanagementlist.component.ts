@@ -1,6 +1,6 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
 import {AppsService} from '../../../service';
-import {Router} from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import {ApplicationState, parseApplicationState} from '../../../model/application-state';
 import {AuthService} from '../../../auth/auth.service';
 import {AppChangeStateModalComponent} from '../app-change-state-modal/appchangestatemodal.component';
@@ -11,14 +11,23 @@ import {ModalComponent} from '../../../shared';
 import {RemovalConfirmationModalComponent} from '../../domains/modals/removal-confirmation-modal/removal-confirmation-modal.component';
 import {ApplicationDTO} from '../../../model/application-dto';
 import {Menu} from '@openng/optimus-ui/menu';
-import {MenuItem} from '@openng/optimus-ui/api';
-import {TranslateService} from '@ngx-translate/core';
+import { MenuItem, PrimeTemplate } from '@openng/optimus-ui/api';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { Bind } from '@openng/optimus-ui/bind';
+import { IconField } from '@openng/optimus-ui/iconfield';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { InputIcon } from '@openng/optimus-ui/inputicon';
+import { LoadingComponent } from '../../../shared/loading/loading.component';
+import { TableModule } from '@openng/optimus-ui/table';
+import { AppChangeOwnerModalComponent } from '../app-change-owner-modal/app-change-owner-modal.component';
+import { AppAddJsonAppComponent } from '../app-add-json-app/app-add-json-app.component';
+import { AppAddJsonVersionAppComponent } from '../app-add-json-version-app/app-add-json-version-app.component';
 
 @Component({
     selector: 'nmaas-appmanagementlist',
     templateUrl: './appmanagementlist.component.html',
     styleUrls: ['./appmanagementlist.component.css'],
-    standalone: false
+    imports: [Bind, IconField, InputText, InputIcon, RouterLink, LoadingComponent, TableModule, PrimeTemplate, Menu, AppChangeStateModalComponent, AppChangeOwnerModalComponent, AppAddJsonAppComponent, AppAddJsonVersionAppComponent, RemovalConfirmationModalComponent, TranslatePipe]
 })
 export class AppManagementListComponent implements OnInit {
 

@@ -54,24 +54,24 @@ describe('WebhookListComponent', () => {
     domainServiceSpy.getGlobalDomainId.and.returnValue(1);
     mockToast = jasmine.createSpyObj('ToastContainerComponent', ['show']);
     await TestBed.configureTestingModule({
-      declarations: [WebhookListComponent],
-      imports: [
+    imports: [
         FormsModule,
         TranslateModule.forRoot({
-                            loader: {
-                                provide: TranslateLoader,
-                                useClass: TranslateFakeLoader
-                            }
-                        }),
-      ],
-      schemas: [NO_ERRORS_SCHEMA],
-      providers: [
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        WebhookListComponent,
+    ],
+    schemas: [NO_ERRORS_SCHEMA],
+    providers: [
         { provide: WebhookService, useClass: MockWebhookService },
         { provide: ToastContainerComponent, useValue: mockToast },
         { provide: UserDataService, useValue: userDataServiceSpy },
         { provide: DomainService, useValue: domainServiceSpy },
-      ]
-    })
+    ]
+})
     .overrideComponent(WebhookListComponent, {
       set: {
         providers: [],

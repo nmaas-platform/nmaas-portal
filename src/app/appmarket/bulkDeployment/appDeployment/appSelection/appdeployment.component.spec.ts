@@ -20,7 +20,6 @@ describe('AppdeploymentComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    declarations: [AppdeploymentComponent],
     schemas: [NO_ERRORS_SCHEMA],
     imports: [RouterModule.forRoot([]),
         TranslateModule.forRoot({
@@ -28,7 +27,7 @@ describe('AppdeploymentComponent', () => {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
+        }), AppdeploymentComponent],
     providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
 })
     .compileComponents();

@@ -3,10 +3,10 @@ import {AppConfigService, AppImagesService} from '../../../../service';
 import {RateComponent} from '../../../rate';
 
 import {SecurePipe} from '../../../../pipe';
-import {Router} from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import {AppInstallModalComponent} from '../../../modal/appinstall';
 import {AuthService} from '../../../../auth/auth.service';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {AppDescription} from '../../../../model/app-description';
 import {Domain} from '../../../../model/domain';
 import {ApplicationBase} from '../../../../model/application-base';
@@ -14,6 +14,13 @@ import {BundleService} from '../../../../service/bundle.service';
 import {ModalComponent} from '../../../modal';
 import {Bundle} from '../../../../model/bundle';
 import {BundleDescription} from "../../../../model/bundle-description";
+import { DefaultLogo } from '../../../../directive/defaultlogo.directive';
+import { ModalComponent as ModalComponent_1 } from '../../../modal/modal.component';
+import { Bind } from '@openng/optimus-ui/bind';
+import { Tabs, TabList, Tab, TabPanels, TabPanel } from '@openng/optimus-ui/tabs';
+import { Ripple } from '@openng/optimus-ui/ripple';
+import { MarkdownComponent } from 'ngx-markdown';
+import { SecurePipe as SecurePipe_1 } from '../../../../pipe/secure.pipe';
 
 @Component({
     selector: 'nmaas-applist-element',
@@ -21,7 +28,7 @@ import {BundleDescription} from "../../../../model/bundle-description";
     templateUrl: './appelement.component.html',
     styleUrls: ['./appelement.component.css'],
     encapsulation: ViewEncapsulation.None,
-    standalone: false
+    imports: [RouterLink, DefaultLogo, ModalComponent_1, Bind, Tabs, TabList, Ripple, Tab, TabPanels, TabPanel, MarkdownComponent, TranslatePipe, SecurePipe_1]
 })
 export class AppElementComponent implements OnInit, OnChanges {
 

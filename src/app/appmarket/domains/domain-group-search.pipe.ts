@@ -1,10 +1,7 @@
 import {Pipe, PipeTransform} from '@angular/core';
 import {DomainGroupList} from '../../model/domaingroup';
 
-@Pipe({
-    name: 'searchDomainGroup',
-    standalone: false
-})
+@Pipe({ name: 'searchDomainGroup' })
 export class SearchDomainGroupPipe implements PipeTransform {
 
     transform(value: DomainGroupList[], searchValue: string): any[] {

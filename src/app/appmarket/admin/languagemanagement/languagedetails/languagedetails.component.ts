@@ -5,13 +5,17 @@ import {Language} from '../../../../model/language';
 import {MailTemplateService} from '../../../../service/mailtemplate.service';
 import {MailTemplate} from '../../../../model/mailtemplate';
 import {LanguageMailContent} from '../../../../model/languagemailcontent';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { Bind } from '@openng/optimus-ui/bind';
+import { ToggleSwitch } from '@openng/optimus-ui/toggleswitch';
+import { FormsModule } from '@angular/forms';
+import { Textarea } from '@openng/optimus-ui/textarea';
 
 @Component({
     selector: 'app-languagedetails',
     templateUrl: './languagedetails.component.html',
     styleUrls: ['./languagedetails.component.css'],
-    standalone: false
+    imports: [Bind, ToggleSwitch, FormsModule, Textarea, TranslatePipe]
 })
 export class LanguageDetailsComponent implements OnInit {
 

@@ -4,22 +4,28 @@ import {Registration} from '../../model/registration';
 import {AppConfigService} from '../../service/appconfig.service';
 import {PasswordValidator} from '../common/password/password.component';
 import {Component, OnInit, ViewChild} from '@angular/core';
-import {UntypedFormGroup, UntypedFormBuilder, Validators} from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {Observable, of} from 'rxjs';
 import {ModalInfoTermsComponent} from '../modal/modal-info-terms/modal-info-terms.component';
 import {ModalInfoPolicyComponent} from '../modal/modal-info-policy/modal-info-policy.component';
 import {ModalComponent} from '../modal';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {catchError, map} from 'rxjs/operators';
 import {ReCaptchaV3Service} from '../../service/recaptcha-v3.service';
 import {ConfigurationService} from '../../service';
+import { NgClass, AsyncPipe } from '@angular/common';
+import { Bind } from '@openng/optimus-ui/bind';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { Password } from '@openng/optimus-ui/password';
+import { ModalComponent as ModalComponent_1 } from '../modal/modal.component';
+import { RouterLink } from '@angular/router';
 
 @Component({
     selector: 'nmaas-registration',
     templateUrl: './registration.component.html',
     styleUrls: ['./registration.component.css'],
     providers: [ModalComponent, ModalInfoTermsComponent, ModalInfoPolicyComponent],
-    standalone: false
+    imports: [FormsModule, ReactiveFormsModule, NgClass, Bind, InputText, Password, ModalComponent_1, RouterLink, ModalInfoTermsComponent, ModalInfoPolicyComponent, AsyncPipe, TranslatePipe]
 })
 export class RegistrationComponent implements OnInit {
 

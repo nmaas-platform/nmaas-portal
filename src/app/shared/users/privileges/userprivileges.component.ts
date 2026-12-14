@@ -6,14 +6,15 @@ import {DomainService} from '../../../service/domain.service';
 import {UserService} from '../../../service/user.service';
 import {BaseComponent} from '../../common/basecomponent/base.component';
 import {Component, Input, OnInit} from '@angular/core';
-import {UntypedFormBuilder, UntypedFormGroup, Validators} from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {UserDataService} from '../../../service/userdata.service';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'nmaas-userprivileges',
     templateUrl: './userprivileges.component.html',
     styleUrls: ['./userprivileges.component.css'],
-    standalone: false
+    imports: [FormsModule, ReactiveFormsModule, TranslatePipe]
 })
 @RoleAware
 //TODO: remove domainId dependencies on selector -> allways set to globaldomain at init, only SYSTEM_ADMIN can access this view 

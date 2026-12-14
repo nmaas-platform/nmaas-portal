@@ -21,7 +21,8 @@ class TranslateFakeLoader implements TranslateLoader {
 @Component({
     selector: 'nmaas-modal',
     template: '<p>Nmaas Modal Mock</p>',
-    standalone: false
+    imports: [NgTerminalModule,
+        RouterLink]
 })
 class NmaasModalMockComponent extends ModalComponent {
 }
@@ -35,10 +36,6 @@ describe('SshShellComponent', () => {
 
     beforeEach(waitForAsync(() => {
         TestBed.configureTestingModule({
-    declarations: [
-        SshShellComponent,
-        NmaasModalMockComponent,
-    ],
     imports: [NgTerminalModule,
         RouterLink,
         TranslateModule.forRoot({
@@ -46,7 +43,8 @@ describe('SshShellComponent', () => {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
+        }), SshShellComponent,
+        NmaasModalMockComponent],
     providers: [
         provideRouter([]),
         { provide: ShellClientService, useValue: shellClientServiceSpy },

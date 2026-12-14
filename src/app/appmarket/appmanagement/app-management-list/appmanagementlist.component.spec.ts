@@ -51,12 +51,6 @@ describe('AppManagementListComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-    declarations: [
-        AppManagementListComponent,
-        AppChangeStateModalComponent,
-        ModalComponent,
-        RemovalConfirmationModalComponent
-    ],
     schemas: [CUSTOM_ELEMENTS_SCHEMA],
     imports: [BrowserModule,
         FormsModule,
@@ -66,7 +60,10 @@ describe('AppManagementListComponent', () => {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
+        }), AppManagementListComponent,
+        AppChangeStateModalComponent,
+        ModalComponent,
+        RemovalConfirmationModalComponent],
     providers: [
         provideRouter([]),
         AppsService,

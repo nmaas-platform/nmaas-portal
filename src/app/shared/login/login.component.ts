@@ -1,21 +1,25 @@
 import {Component, OnInit, ViewChild, ViewEncapsulation} from '@angular/core';
 
-import {Router} from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import {AuthService} from '../../auth/auth.service';
 import {AppConfigService, ConfigurationService, UserService} from '../../service';
 import {Configuration} from '../../model/configuration';
 import {SSOConfig} from '../../model/sso';
-import {UntypedFormBuilder, UntypedFormGroup, Validators} from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {ModalComponent} from '../modal';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {ThemeModeService} from '../../service/theme-mode.service';
+import { NgClass } from '@angular/common';
+import { Bind } from '@openng/optimus-ui/bind';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { ModalComponent as ModalComponent_1 } from '../modal/modal.component';
 
 @Component({
     selector: 'nmaas-login',
     templateUrl: './login.component.html',
     styleUrls: ['./login.component.css'],
     encapsulation: ViewEncapsulation.Emulated,
-    standalone: false
+    imports: [FormsModule, NgClass, Bind, InputText, ReactiveFormsModule, ModalComponent_1, RouterLink, TranslatePipe]
 })
 export class LoginComponent implements OnInit {
     model: any = {};

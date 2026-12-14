@@ -3,8 +3,7 @@ import {UntypedFormControl, NG_VALIDATORS, Validator} from "@angular/forms";
 
 @Directive({
     selector: '[minNumLength]',
-    providers: [{ provide: NG_VALIDATORS, useExisting: MinLengthDirective, multi: true }],
-    standalone: false
+    providers: [{ provide: NG_VALIDATORS, useExisting: MinLengthDirective, multi: true }]
 })
 export class MinLengthDirective implements Validator{
 

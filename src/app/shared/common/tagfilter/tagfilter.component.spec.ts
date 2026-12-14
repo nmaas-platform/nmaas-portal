@@ -14,13 +14,13 @@ describe('TagfilterComponent', () => {
     tagSpy = createSpyObj<TagService>(['getTags'])
     tagSpy.getTags.and.returnValue(of(['test']))
     TestBed.configureTestingModule({
-      declarations: [ TagFilterComponent ],
-      imports: [
-      ],
-      providers: [
-        {provide: TagService, useClass: tagSpy}
-      ]
-    })
+    imports: [
+        TagFilterComponent
+    ],
+    providers: [
+        { provide: TagService, useClass: tagSpy }
+    ]
+})
     .compileComponents();
   }));
 

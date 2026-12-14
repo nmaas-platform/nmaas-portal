@@ -22,7 +22,6 @@ describe('Cluster details component', () => {
 
     beforeEach(waitForAsync (() => {
         TestBed.configureTestingModule({
-    declarations: [ClusterDetailsComponent, ClusterSharedDetailsComponent],
     imports: [FormsModule,
         ReactiveFormsModule,
         TranslateModule.forRoot({
@@ -30,7 +29,7 @@ describe('Cluster details component', () => {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
+        }), ClusterDetailsComponent, ClusterSharedDetailsComponent],
     providers: [ClusterService, AppConfigService, provideRouter([]), provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
 }).compileComponents();
     }));

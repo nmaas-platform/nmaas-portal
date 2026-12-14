@@ -3,12 +3,18 @@ import { Observable, of } from 'rxjs';
 import { DomainAnnotation } from '../../model/domain-annotation';
 import { ModalComponent } from '../modal';
 import { DomainService } from '../../service';
+import { FormsModule } from '@angular/forms';
+import { Bind } from '@openng/optimus-ui/bind';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { NgClass } from '@angular/common';
+import { ModalComponent as ModalComponent_1 } from '../modal/modal.component';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-domain-namespace-annotations',
     templateUrl: './domain-namespace-annotations.component.html',
     styleUrls: ['./domain-namespace-annotations.component.css'],
-    standalone: false
+    imports: [FormsModule, Bind, InputText, NgClass, ModalComponent_1, TranslatePipe]
 })
 export class DomainNamespaceAnnotationsComponent implements OnInit {
 

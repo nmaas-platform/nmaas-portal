@@ -9,14 +9,29 @@ import { BulkQueueDetails } from '../../../model/bulk-queue-details';
 import { map, timer } from 'rxjs';
 import { ConfigurationService } from '../../../service';
 import {Menu} from '@openng/optimus-ui/menu';
-import {MenuItem} from '@openng/optimus-ui/api';
-import {TranslateService} from '@ngx-translate/core';
+import { MenuItem, PrimeTemplate } from '@openng/optimus-ui/api';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { Bind } from '@openng/optimus-ui/bind';
+import { IconField } from '@openng/optimus-ui/iconfield';
+import { FormsModule } from '@angular/forms';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { InputIcon } from '@openng/optimus-ui/inputicon';
+import { RouterLink } from '@angular/router';
+import { RolesDirective } from '../../../directive/roles.directive';
+import { Button } from '@openng/optimus-ui/button';
+import { Drawer } from '@openng/optimus-ui/drawer';
+import { ToggleSwitch } from '@openng/optimus-ui/toggleswitch';
+import { TableModule } from '@openng/optimus-ui/table';
+import { ModalComponent as ModalComponent_1 } from '../../../shared/modal/modal.component';
+import { Checkbox } from '@openng/optimus-ui/checkbox';
+import { DatePipe } from '@angular/common';
+import { BulkSearchPipe } from './bulk-search.pipe';
 
 @Component({
     selector: 'app-bulk-list',
     templateUrl: './bulk-list.component.html',
     styleUrls: ['./bulk-list.component.css'],
-    standalone: false
+    imports: [Bind, IconField, FormsModule, InputText, InputIcon, RouterLink, RolesDirective, Button, Drawer, ToggleSwitch, TableModule, PrimeTemplate, Menu, ModalComponent_1, Checkbox, TranslatePipe, DatePipe, BulkSearchPipe]
 })
 export class BulkListComponent implements OnDestroy, OnInit {
 

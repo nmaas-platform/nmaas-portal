@@ -40,26 +40,26 @@ describe('WebhookDetailsComponent', () => {
     const routerSpy = jasmine.createSpyObj('Router', ['navigate']);
     mockToast = jasmine.createSpyObj('ToastContainerComponent', ['show']);
     await TestBed.configureTestingModule({
-      declarations: [WebhookDetailsComponent],
-      imports: [
+    imports: [
         FormsModule,
         TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateFakeLoader
-          }
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
         }),
-      ],
-      providers: [
+        WebhookDetailsComponent,
+    ],
+    providers: [
         { provide: WebhookService, useClass: MockWebhookService },
         { provide: ActivatedRoute, useClass: MockActivatedRoute },
         { provide: Router, useValue: routerSpy },
         { provide: ToastContainerComponent, useValue: mockToast },
         { provide: UserDataService, useValue: userDataServiceSpy },
         { provide: DomainService, useValue: domainServiceSpy }
-      ],
-      schemas: [NO_ERRORS_SCHEMA]
-    }).compileComponents();
+    ],
+    schemas: [NO_ERRORS_SCHEMA]
+}).compileComponents();
 
     fixture = TestBed.createComponent(WebhookDetailsComponent);
     component = fixture.componentInstance;

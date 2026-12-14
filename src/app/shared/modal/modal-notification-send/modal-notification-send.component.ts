@@ -1,14 +1,18 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
 import {ModalComponent} from "../modal.component";
 import {NotificationService} from "../../../service/notification.service";
-import {UntypedFormControl, UntypedFormGroup, Validators} from "@angular/forms";
+import { UntypedFormControl, UntypedFormGroup, Validators, FormsModule, ReactiveFormsModule } from "@angular/forms";
 import {ToastContainerComponent, ToastMode} from '../../toast-container/toast-container.component';
+import { Bind } from '@openng/optimus-ui/bind';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { Textarea } from '@openng/optimus-ui/textarea';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-modal-notification-send',
     templateUrl: './modal-notification-send.component.html',
     styleUrls: ['./modal-notification-send.component.css'],
-    standalone: false
+    imports: [ModalComponent, FormsModule, ReactiveFormsModule, Bind, InputText, Textarea, TranslatePipe]
 })
 export class ModalNotificationSendComponent implements OnInit {
 

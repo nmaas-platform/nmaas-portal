@@ -3,7 +3,10 @@ import {Component, Input, OnChanges, OnInit, SimpleChanges, ViewEncapsulation} f
 import {AppsService} from '../../service';
 import {Comment, Id} from '../../model';
 import {AuthService} from '../../auth/auth.service';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { FormsModule } from '@angular/forms';
+import { SingleCommentComponent } from './single-comment/single-comment.component';
+import { SlicePipe } from '@angular/common';
 
 @Component({
     selector: 'comments',
@@ -11,7 +14,7 @@ import {TranslateService} from '@ngx-translate/core';
     styleUrls: ['./comments.component.css'],
     encapsulation: ViewEncapsulation.None,
     providers: [AppsService],
-    standalone: false
+    imports: [FormsModule, SingleCommentComponent, SlicePipe, TranslatePipe]
 })
 export class CommentsComponent implements OnInit, OnChanges {
 

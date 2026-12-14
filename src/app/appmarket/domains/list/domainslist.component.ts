@@ -5,14 +5,24 @@ import { DomainService } from '../../../service/domain.service';
 import { ChangeDetectorRef, Component, OnInit, QueryList, ViewChild, ViewChildren, OnDestroy } from '@angular/core'; // Added OnDestroy
 import {  Subject } from 'rxjs'; // Added Subject
 import {  debounceTime, distinctUntilChanged } from 'rxjs/operators'; // Added debounceTime, distinctUntilChanged
-import { TranslateService } from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { ModalComponent } from '../../../shared';
 import { SortableHeaderDirective, SortColumn, SortDirection } from '../../../service/sort-domain.directive';
 import { RemovalConfirmationModalComponent } from '../modals/removal-confirmation-modal/removal-confirmation-modal.component';
-import { TableLazyLoadEvent } from '@openng/optimus-ui/table';
+import { TableLazyLoadEvent, TableModule } from '@openng/optimus-ui/table';
 import { Page, PaginationSettings, OptimusLazyLoadEvent } from '../../../service/page';
 import {Menu} from '@openng/optimus-ui/menu';
-import {MenuItem} from '@openng/optimus-ui/api';
+import { MenuItem, PrimeTemplate } from '@openng/optimus-ui/api';
+import { Bind } from '@openng/optimus-ui/bind';
+import { IconField } from '@openng/optimus-ui/iconfield';
+import { FormsModule } from '@angular/forms';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { InputIcon } from '@openng/optimus-ui/inputicon';
+import { RolesDirective } from '../../../directive/roles.directive';
+import { RouterLink } from '@angular/router';
+import { Checkbox } from '@openng/optimus-ui/checkbox';
+import { ProgressBar } from '@openng/optimus-ui/progressbar';
+import { NgClass } from '@angular/common';
 
 
 export interface SortEvent {
@@ -24,7 +34,7 @@ export interface SortEvent {
     selector: 'app-domains-list',
     templateUrl: './domainslist.component.html',
     styleUrls: ['./domainslist.component.css'],
-    standalone: false
+    imports: [Bind, IconField, FormsModule, InputText, InputIcon, RolesDirective, RouterLink, Checkbox, TableModule, PrimeTemplate, ProgressBar, NgClass, Menu, RemovalConfirmationModalComponent, TranslatePipe]
 })
 export class DomainsListComponent implements OnInit, OnDestroy { // Implemented OnDestroy
 

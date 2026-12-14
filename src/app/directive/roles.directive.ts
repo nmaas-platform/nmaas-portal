@@ -4,10 +4,7 @@ import {Directive, Input, TemplateRef, ViewContainerRef} from '@angular/core';
 class RoleState {
     public allowed: Array<string> = new Array<string>();
 }
-@Directive({
-    selector: '[roles]',
-    standalone: false
-})
+@Directive({ selector: '[roles]' })
 export class RolesDirective {
 
     private _allowed: Array<string> = new Array<string>();

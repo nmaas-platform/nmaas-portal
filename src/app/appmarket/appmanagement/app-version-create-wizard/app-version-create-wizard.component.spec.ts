@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+﻿import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {AppVersionCreateWizardComponent} from './app-version-create-wizard.component';
 import {provideRouter, RouterLink} from '@angular/router';
@@ -8,7 +8,6 @@ import {AppImagesService, AppsService, TagService} from '../../../service';
 import {ConfigTemplateService} from '../../../service/configtemplate.service';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {StepsModule} from '@openng/optimus-ui/steps';
-import {SharedModule} from '../../../shared';
 import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA } from '@angular/core';
 
 class TranslateFakeLoader implements TranslateLoader {
@@ -30,27 +29,27 @@ describe('AppVersionCreateWizardComponent', () => {
             ['getConfigTemplate', 'getConfigUpdateTemplate', 'generateConfigUpdateTemplate', 'isTemplateEmpty'])
 
         TestBed.configureTestingModule({
-            declarations: [AppVersionCreateWizardComponent],
-            imports: [
-                StepsModule,
-                SharedModule,
-                RouterLink,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ],
-            schemas: [CUSTOM_ELEMENTS_SCHEMA,NO_ERRORS_SCHEMA],
-            providers: [
-                provideRouter([]),
-                {provide: TagService, useValue: tagServiceSpy},
-                {provide: AppsService, useValue: {}},
-                {provide: ConfigTemplateService, useValue: configTemplateServiceSpy},
-                {provide: AppImagesService, useValue: {}}
-            ]
-        })
+    imports: [
+        StepsModule,
+
+        RouterLink,
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        AppVersionCreateWizardComponent,
+    ],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
+    providers: [
+        provideRouter([]),
+        { provide: TagService, useValue: tagServiceSpy },
+        { provide: AppsService, useValue: {} },
+        { provide: ConfigTemplateService, useValue: configTemplateServiceSpy },
+        { provide: AppImagesService, useValue: {} }
+    ]
+})
             .compileComponents();
     }));
 

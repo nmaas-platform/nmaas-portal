@@ -11,9 +11,8 @@ describe('AppsummaryComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    declarations: [AppsummaryComponent],
     schemas: [NO_ERRORS_SCHEMA],
-    imports: [],
+    imports: [AppsummaryComponent],
     providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
 })
     .compileComponents();

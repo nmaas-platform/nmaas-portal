@@ -1,4 +1,4 @@
-import {CommentsComponent} from './comments.component';
+﻿import {CommentsComponent} from './comments.component';
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {AppConfigService, AppsService} from '../../service';
@@ -8,7 +8,6 @@ import {of} from 'rxjs';
 import {Id} from '../../model';
 import {AuthService} from '../../auth/auth.service';
 import {JwtModule} from '@auth0/angular-jwt';
-import {Component} from '@angular/core';
 import {SingleCommentComponent} from './single-comment/single-comment.component';
 
 class TranslateFakeLoader implements TranslateLoader {
@@ -16,13 +15,6 @@ class TranslateFakeLoader implements TranslateLoader {
         return of({});
     }
 }
-
-@Component({
-    selector: 'app-single-comment',
-    template: '<p> Mock of single comment</p>',
-    standalone: false
-})
-class MockSingleCommentComponent {}
 
 describe('CommentComponent', () => {
    let component: CommentsComponent;
@@ -32,7 +24,6 @@ describe('CommentComponent', () => {
 
    beforeEach(waitForAsync (() => {
        TestBed.configureTestingModule({
-    declarations: [CommentsComponent, SingleCommentComponent],
     imports: [FormsModule,
         JwtModule.forRoot({}),
         TranslateModule.forRoot({
@@ -40,7 +31,7 @@ describe('CommentComponent', () => {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
+        }), CommentsComponent, SingleCommentComponent],
     providers: [AppsService, AuthService, AppConfigService, provideHttpClient(withInterceptorsFromDi())]
 }).compileComponents();
    }));

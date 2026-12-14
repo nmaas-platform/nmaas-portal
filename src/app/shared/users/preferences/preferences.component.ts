@@ -3,9 +3,13 @@ import {User} from '../../../model';
 import {BaseComponent} from '../../common/basecomponent/base.component';
 import {DomainService, UserService} from '../../../service';
 import {Role, UserRole} from '../../../model/userrole';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {InternationalizationService} from '../../../service/internationalization.service';
 import {AuthService} from '../../../auth/auth.service';
+import { FormsModule } from '@angular/forms';
+import { Bind } from '@openng/optimus-ui/bind';
+import { Select } from '@openng/optimus-ui/select';
+import { SelectButton } from '@openng/optimus-ui/selectbutton';
 
 function toEnum(role: string | Role): Role {
   if (typeof role === 'string') {
@@ -18,7 +22,7 @@ function toEnum(role: string | Role): Role {
     selector: 'nmaas-preferences',
     templateUrl: './preferences.component.html',
     styleUrls: ['./preferences.component.css'],
-    standalone: false
+    imports: [FormsModule, Bind, Select, SelectButton, TranslatePipe]
 })
 export class PreferencesComponent extends BaseComponent implements OnInit {
 

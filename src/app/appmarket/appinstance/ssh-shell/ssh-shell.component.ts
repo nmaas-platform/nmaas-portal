@@ -1,8 +1,11 @@
 import {AfterViewInit, Component, Input, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {NgTerminal} from 'ng-terminal';
+import { NgTerminal, NgTerminalModule } from 'ng-terminal';
 import {ShellClientService} from '../../../service/shell-client.service';
 import {ModalComponent} from '../../../shared/modal';
 import { ClipboardAddon } from '@xterm/addon-clipboard';
+import { ModalComponent as ModalComponent_1 } from '../../../shared/modal/modal.component';
+import { RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
 
 
 
@@ -10,7 +13,7 @@ import { ClipboardAddon } from '@xterm/addon-clipboard';
     selector: 'app-ssh-shell',
     templateUrl: './ssh-shell.component.html',
     styleUrls: ['./ssh-shell.component.css'],
-    standalone: false
+    imports: [NgTerminalModule, ModalComponent_1, RouterLink, TranslatePipe]
 })
 export class SshShellComponent implements OnInit, AfterViewInit, OnDestroy {
 

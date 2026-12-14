@@ -1,24 +1,22 @@
-import { Routes, RouterModule } from '@angular/router';
+import { Routes } from '@angular/router';
 
 import { AppMarketRoutes } from './appmarket';
 
 import { WelcomeRoutes } from './welcome/welcome.routes';
 import {ServiceUnavailableRoutes} from './service-unavailable/service-unavailable.routes';
-import {PageNotFoundComponent} from './shared/page-not-found/page-not-found.component';
-import {LoginSuccessComponent} from './auth/login-success/login-success.component';
-import {LinkAccountComponent} from './welcome/link-account/link-account.component';
-import {SsoFirstLoginComponent} from './welcome/sso-first-login/sso-first-login.component';
 
-const appRoutes: Routes = [
+
+
+
+
+export const appRoutes: Routes = [
     ...WelcomeRoutes,
     ...AppMarketRoutes,
     ...ServiceUnavailableRoutes,
-    { path: 'notfound', component: PageNotFoundComponent },
-    { path: 'login-success', component: LoginSuccessComponent },
-    { path: 'login-linking', component: LinkAccountComponent},
-    { path: 'sso-first-login', component: SsoFirstLoginComponent},
+    { path: 'notfound', loadComponent: () => import('./shared/page-not-found/page-not-found.component').then(m => m.PageNotFoundComponent) },
+    { path: 'login-success', loadComponent: () => import('./auth/login-success/login-success.component').then(m => m.LoginSuccessComponent) },
+    { path: 'login-linking', loadComponent: () => import('./welcome/link-account/link-account.component').then(m => m.LinkAccountComponent)},
+    { path: 'sso-first-login', loadComponent: () => import('./welcome/sso-first-login/sso-first-login.component').then(m => m.SsoFirstLoginComponent)},
     { path: '**', redirectTo: '/welcome' },
 
 ];
-
-export const routing = RouterModule.forRoot(appRoutes, { scrollPositionRestoration: 'enabled' });

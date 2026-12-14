@@ -20,7 +20,6 @@ describe('AccessTokensComponent', () => {
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-    declarations: [AccessTokensComponent],
     schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
     imports: [ReactiveFormsModule,
         TranslateModule.forRoot({
@@ -28,7 +27,7 @@ describe('AccessTokensComponent', () => {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
+        }), AccessTokensComponent],
     providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
 })
             .compileComponents();

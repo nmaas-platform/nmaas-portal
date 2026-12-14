@@ -19,14 +19,13 @@ describe('ModalProvideSshKeyComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-    declarations: [ModalProvideSshKeyComponent],
     schemas: [CUSTOM_ELEMENTS_SCHEMA],
     imports: [TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
+        }), ModalProvideSshKeyComponent],
     providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
 })
     .compileComponents();

@@ -21,23 +21,23 @@ describe('TermsAcceptanceComponent', () => {
 
     beforeEach(waitForAsync(() => {
         TestBed.configureTestingModule({
-            declarations: [TermsAcceptanceComponent, ModalComponent],
-            imports: [
-                ReactiveFormsModule,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ],
-            providers: [
-                provideRouter([]),
-                {provide: UserService, useValue: {}},
-                {provide: AuthService, useValue: {}}
-            ],
-            schemas: [CUSTOM_ELEMENTS_SCHEMA],
-        })
+    imports: [
+        ReactiveFormsModule,
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        TermsAcceptanceComponent, ModalComponent,
+    ],
+    providers: [
+        provideRouter([]),
+        { provide: UserService, useValue: {} },
+        { provide: AuthService, useValue: {} }
+    ],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA],
+})
             .compileComponents();
     }));
 

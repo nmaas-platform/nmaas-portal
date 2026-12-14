@@ -9,8 +9,8 @@ describe('BaseComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ BaseComponent ]
-    })
+    imports: [BaseComponent]
+})
     .compileComponents();
   }));
 

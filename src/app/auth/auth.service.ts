@@ -1,4 +1,4 @@
-import {BehaviorSubject, Observable, of, Subject, throwError as observableThrowError} from 'rxjs';
+﻿import {BehaviorSubject, Observable, of, Subject, throwError as observableThrowError} from 'rxjs';
 import {catchError, debounceTime, map} from 'rxjs/operators';
 import {Injectable} from '@angular/core';
 import {AppConfigService, ConfigurationService} from '../service';
@@ -36,7 +36,7 @@ export interface OidcApprovalRequest {
     isPnChecked: boolean;
 }
 
-@Injectable()
+@Injectable({providedIn: 'root'})
 export class AuthService {
 
     private static readonly REFRESH_TOKEN: string = 'refresh-token';

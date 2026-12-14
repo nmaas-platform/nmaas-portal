@@ -25,24 +25,24 @@ describe('Password reset component', () => {
 
 
         TestBed.configureTestingModule({
-            declarations: [PasswordResetComponent, ModalComponent],
-            imports: [
-                FormsModule,
-                PasswordModule,
-                ReactiveFormsModule,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                })
-            ],
-            providers: [
-                provideRouter([]),
-                {provide: UserService, useValue: userServiceSpy},
-                {provide: ReCaptchaV3Service, useValue: {}}
-            ]
-        }).compileComponents();
+    imports: [
+        FormsModule,
+        PasswordModule,
+        ReactiveFormsModule,
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        PasswordResetComponent, ModalComponent
+    ],
+    providers: [
+        provideRouter([]),
+        { provide: UserService, useValue: userServiceSpy },
+        { provide: ReCaptchaV3Service, useValue: {} }
+    ]
+}).compileComponents();
     }));
 
     beforeEach(() => {

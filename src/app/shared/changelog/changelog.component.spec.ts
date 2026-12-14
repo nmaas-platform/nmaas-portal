@@ -22,20 +22,20 @@ describe('ChangelogComponent', () => {
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            declarations: [ChangelogComponent],
-            imports: [
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ],
-            providers: [
-                provideRouter([]),
-                {provide: ChangelogService, useValue: changelogServiceSpy}
-            ]
-        })
+    imports: [
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        ChangelogComponent,
+    ],
+    providers: [
+        provideRouter([]),
+        { provide: ChangelogService, useValue: changelogServiceSpy }
+    ]
+})
             .compileComponents();
     });
 

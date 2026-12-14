@@ -18,38 +18,36 @@ describe('LinkAccountComponent', () => {
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            declarations: [LinkAccountComponent],
-            imports: [TranslateModule.forRoot({
-                loader: {
-                    provide: TranslateLoader,
-                    useClass: TranslateFakeLoader
+    imports: [TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }), LinkAccountComponent],
+    providers: [
+        {
+            provide: ActivatedRoute,
+            useValue: {
+                queryParams: of({
+                    oidc_token: 'mocked.jwt.token'
+                }),
+                snapshot: {
+                    paramMap: {
+                        get: () => null
+                    }
                 }
-            })],
-            providers: [
-                {
-                    provide: ActivatedRoute,
-                    useValue: {
-                        queryParams: of({
-                            oidc_token: 'mocked.jwt.token'
-                        }),
-                        snapshot: {
-                            paramMap: {
-                                get: () => null
-                            }
-                        }
-                    }
-                },
-                {
-                    provide: AuthService,
-                    useValue: {
-                        isLogged: () => true,
-                        oidcLogout: jasmine.createSpy('oidcLogout'),
-                        oidcLinkingLogin: jasmine.createSpy('oidcLinkingLogin').and.returnValue(of({}))
-                    }
-                },
-
-            ]
-        })
+            }
+        },
+        {
+            provide: AuthService,
+            useValue: {
+                isLogged: () => true,
+                oidcLogout: jasmine.createSpy('oidcLogout'),
+                oidcLinkingLogin: jasmine.createSpy('oidcLinkingLogin').and.returnValue(of({}))
+            }
+        },
+    ]
+})
             .compileComponents();
 
         fixture = TestBed.createComponent(LinkAccountComponent);

@@ -29,21 +29,21 @@ describe('WebhookHistoryDetailsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [WebhookHistoryDetailsComponent],
-      imports: [
+    imports: [
         TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateFakeLoader
-          }
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
         }),
-      ],
-      providers: [
+        WebhookHistoryDetailsComponent,
+    ],
+    providers: [
         { provide: WebhookService, useClass: MockWebhookService },
         { provide: ActivatedRoute, useClass: MockActivatedRoute }
-      ],
-      schemas: [NO_ERRORS_SCHEMA]
-    })
+    ],
+    schemas: [NO_ERRORS_SCHEMA]
+})
     .compileComponents();
 
     fixture = TestBed.createComponent(WebhookHistoryDetailsComponent);

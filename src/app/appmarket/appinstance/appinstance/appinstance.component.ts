@@ -1,6 +1,6 @@
 import {Component, EventEmitter, Inject, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {ActivatedRoute, Router} from '@angular/router';
-import {Location} from '@angular/common';
+import { Location, NgClass, TitleCasePipe } from '@angular/common';
 import {AppImagesService, AppInstanceService, AppsService} from '../../../service';
 import {AppInstanceProgressComponent} from '../appinstanceprogress';
 import {AppInstance, AppInstanceProgressStage, AppInstanceState, AppInstanceStatus} from '../../../model';
@@ -13,7 +13,7 @@ import {ModalComponent, RateComponent} from '../../../shared';
 import {AppConfiguration} from '../../../model/app-configuration';
 import {LOCAL_STORAGE, StorageService} from 'ngx-webstorage-service';
 import {BehaviorSubject, interval} from 'rxjs';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {SessionService} from '../../../service/session.service';
 import {ApplicationState} from '../../../model/application-state';
 import {ServiceAccessMethodType} from '../../../model/service-access-method';
@@ -28,12 +28,26 @@ import * as semver from 'semver';
 import {FormioComponent} from '@formio/angular';
 import {ConfirmationService, MenuItem} from '@openng/optimus-ui/api';
 import {Menu} from '@openng/optimus-ui/menu';
+import { Bind } from '@openng/optimus-ui/bind';
+import { ConfirmDialog } from '@openng/optimus-ui/confirmdialog';
+import { Tooltip } from '@openng/optimus-ui/tooltip';
+import { RolesDirective } from '../../../directive/roles.directive';
+import { AppInstanceProgressComponent as AppInstanceProgressComponent_1 } from '../appinstanceprogress/appinstanceprogress.component';
+import { FormsModule } from '@angular/forms';
+import { NgxPaginationModule } from 'ngx-pagination';
+import { ModalComponent as ModalComponent_1 } from '../../../shared/modal/modal.component';
+import { Select } from '@openng/optimus-ui/select';
+import { AppAbortModalComponent as AppAbortModalComponent_1 } from '../modals/app-abort-modal/app-abort-modal.component';
+import { AppRestartModalComponent as AppRestartModalComponent_1 } from '../modals/app-restart-modal/app-restart-modal.component';
+import { AppUpgradeModalComponent as AppUpgradeModalComponent_1 } from '../modals/app-upgrade-modal/app-upgrade-modal.component';
+import { SecurePipe } from '../../../pipe/secure.pipe';
+import { LocalDatePipe } from '../../../pipe/local-date.pipe';
 
 @Component({
     selector: 'nmaas-appinstance',
     templateUrl: './appinstance.component.html',
     styleUrls: ['./appinstance.component.css', '../../appdetails/appdetails.component.css'],
-    standalone: false
+    imports: [Bind, ConfirmDialog, Tooltip, RolesDirective, Menu, NgClass, AppInstanceProgressComponent_1, FormsModule, NgxPaginationModule, ModalComponent_1, Select, FormioComponent, AppAbortModalComponent_1, AppRestartModalComponent_1, AppUpgradeModalComponent_1, AccessMethodsModalComponent, AddMembersModalComponent, SelectPodModalComponent, TitleCasePipe, SecurePipe, LocalDatePipe, TranslatePipe]
 })
 export class AppInstanceComponent implements OnInit, OnDestroy {
 

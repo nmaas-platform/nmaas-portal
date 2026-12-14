@@ -27,21 +27,19 @@ describe('GlobalSettingsComponent', () => {
     mockToast = jasmine.createSpyObj('ToastContainerComponent', ['show']);
 
     await TestBed.configureTestingModule({
-      declarations: [GlobalSettingsComponent],
-      imports: [FormsModule,
+    imports: [FormsModule,
         TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateFakeLoader
-          }
-        }),
-      ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
-      providers: [
-        {provide: ResourcesLimitService, useValue: mockService},
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }), GlobalSettingsComponent,],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA],
+    providers: [
+        { provide: ResourcesLimitService, useValue: mockService },
         { provide: ToastContainerComponent, useValue: mockToast }
-      ]
-    })
+    ]
+})
     .compileComponents();
 
     fixture = TestBed.createComponent(GlobalSettingsComponent);

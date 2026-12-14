@@ -23,20 +23,20 @@ describe('ModalInfoPolicyComponent', () => {
         contentDisplayServiceSpy.getContent.and.returnValue(of({}))
 
         TestBed.configureTestingModule({
-            declarations: [ModalInfoPolicyComponent, ModalComponent],
-            imports: [
-                DialogModule,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ],
-            providers: [
-                {provide: ContentDisplayService, useValue: contentDisplayServiceSpy}
-            ]
-        })
+    imports: [
+        DialogModule,
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        ModalInfoPolicyComponent, ModalComponent,
+    ],
+    providers: [
+        { provide: ContentDisplayService, useValue: contentDisplayServiceSpy }
+    ]
+})
             .compileComponents();
     }));
 

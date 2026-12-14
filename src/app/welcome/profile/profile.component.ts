@@ -2,18 +2,23 @@ import {Component, OnInit} from '@angular/core';
 import {ProfileService} from '../../service/profile.service';
 import {User} from '../../model';
 import {BaseComponent} from '../../shared/common/basecomponent/base.component';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {ContentDisplayService} from '../../service/content-display.service';
 import {InternationalizationService} from '../../service/internationalization.service';
 import {UserService} from '../../service';
 import {Router} from '@angular/router';
 import {ComponentMode} from '../../shared';
+import { UserDetailsComponent } from '../../shared/users/details/userdetails.component';
+import { PreferencesComponent } from '../../shared/users/preferences/preferences.component';
+import { UserPrivilegesComponent } from '../../shared/users/privileges/userprivileges.component';
+import { SshKeysComponent } from '../../shared/users/ssh-keys/ssh-keys.component';
+import { AccessTokensComponent } from '../../shared/users/access-token/access-tokens.component';
 
 @Component({
     selector: 'app-profile',
     templateUrl: './profile.component.html',
     styleUrls: ['./profile.component.css'],
-    standalone: false
+    imports: [UserDetailsComponent, PreferencesComponent, UserPrivilegesComponent, SshKeysComponent, AccessTokensComponent, TranslatePipe]
 })
 export class ProfileComponent extends BaseComponent implements OnInit {
 

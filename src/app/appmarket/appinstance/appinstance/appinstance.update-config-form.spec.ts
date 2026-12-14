@@ -1,4 +1,4 @@
-import {ComponentFixture, TestBed} from '@angular/core/testing';
+﻿import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {AppInstanceComponent} from './appinstance.component';
 import {FormsModule} from '@angular/forms';
 import {JwtModule} from '@auth0/angular-jwt';
@@ -8,7 +8,6 @@ import {AuthService} from '../../../auth/auth.service';
 import {of} from 'rxjs';
 import {FormioModule} from '@formio/angular';
 import {AppInstanceProgressComponent} from '../appinstanceprogress';
-import {PipesModule} from '../../../pipe/pipes.module';
 import {AppInstanceState, User} from '../../../model';
 import {AppConfiguration} from '../../../model/app-configuration';
 import {Role} from '../../../model/userrole';
@@ -35,7 +34,10 @@ class TranslateFakeLoader implements TranslateLoader {
 @Component({
     selector: 'rate',
     template: '<p>Rate Mock</p>',
-    standalone: false
+    imports: [FormsModule,
+
+        FormioModule,
+        DialogModule]
 })
 class RateComponentMockComponent {
     @Input()
@@ -51,7 +53,10 @@ class RateComponentMockComponent {
 @Component({
     selector: 'nmaas-appinstanceprogress',
     template: '<p>App Instance progress Mock</p>',
-    standalone: false
+    imports: [FormsModule,
+
+        FormioModule,
+        DialogModule]
 })
 class AppInstanceProgressMockComponent {
     @Input()
@@ -69,10 +74,7 @@ class AppInstanceProgressMockComponent {
     }
 }
 
-@Directive({
-    selector: '[roles]',
-    standalone: false
-})
+@Directive({ selector: '[roles]' })
 class MockRolesDirective {
     @Input()
     public roles: string[] = []
@@ -81,7 +83,10 @@ class MockRolesDirective {
 @Component({
     selector: 'app-ssh-shell',
     template: '<p>SSH shell mock</p>',
-    standalone: false
+    imports: [FormsModule,
+
+        FormioModule,
+        DialogModule]
 })
 class SshShellMockComponent {
 }
@@ -308,7 +313,7 @@ describe('Component: AppInstance update config form modal', () => {
                 userFriendlyState: 'User friendly state'
             })
         };
-        const domainServiceStub: Partial<DomainService> = {};
+        const domainServiceStub: Partial<DomainService> = { getGlobalDomainId: () => 1 };
         const appImagesServiceStub: Partial<AppImagesService> = {
             getAppLogoUrl: () => ''
         };
@@ -319,41 +324,38 @@ describe('Component: AppInstance update config form modal', () => {
         authServiceSpy.hasDomainRole.and.returnValue(true);
 
         await TestBed.configureTestingModule({
-            declarations: [
-                AppInstanceComponent,
-                AppInstanceProgressMockComponent,
-                RateComponentMockComponent,
-                MockRolesDirective,
-                SshShellMockComponent,
-                ModalComponent,
-            ],
-            schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
-            imports: [FormsModule,
-                PipesModule,
-                FormioModule,
-                DialogModule,
-                JwtModule.forRoot({}),
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                })],
-            providers: [
-                ConfirmationService,
-                provideRouter([]),
-                {provide: AppConfigService, useValue: mockAppConfigService},
-                {provide: AppsService, useValue: appsServiceStub},
-                {provide: AuthService, useValue: authServiceSpy},
-                {provide: AppInstanceService, useValue: appInstanceServiceStub},
-                {provide: DomainService, useValue: domainServiceStub},
-                {provide: AppImagesService, useValue: appImagesServiceStub},
-                {provide: ShellClientService, useValue: mockShellClientService},
-                {provide: ActivatedRoute, useValue: {params: of({id: 1})}},
-                provideHttpClient(withInterceptorsFromDi()),
-                provideHttpClientTesting()
-            ]
-        }).compileComponents();
+    schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
+    imports: [FormsModule,
+
+        FormioModule,
+        DialogModule,
+        JwtModule.forRoot({}),
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }), AppInstanceComponent,
+        AppInstanceProgressMockComponent,
+        RateComponentMockComponent,
+        MockRolesDirective,
+        SshShellMockComponent,
+        ModalComponent],
+    providers: [
+        ConfirmationService,
+        provideRouter([]),
+        { provide: AppConfigService, useValue: mockAppConfigService },
+        { provide: AppsService, useValue: appsServiceStub },
+        { provide: AuthService, useValue: authServiceSpy },
+        { provide: AppInstanceService, useValue: appInstanceServiceStub },
+        { provide: DomainService, useValue: domainServiceStub },
+        { provide: AppImagesService, useValue: appImagesServiceStub },
+        { provide: ShellClientService, useValue: mockShellClientService },
+        { provide: ActivatedRoute, useValue: { params: of({ id: 1 }) } },
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting()
+    ]
+}).compileComponents();
     });
 
     beforeEach(() => {

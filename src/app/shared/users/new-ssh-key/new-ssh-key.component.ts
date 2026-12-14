@@ -1,14 +1,19 @@
 import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {SSHKeyService} from '../../../service/sshkey.service';
 import {SSHKeyRequest} from '../../../model/sshkey-request';
-import {UntypedFormBuilder, UntypedFormGroup, Validators} from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {ModalComponent} from '../../modal';
+import { ModalComponent as ModalComponent_1 } from '../../modal/modal.component';
+import { Bind } from '@openng/optimus-ui/bind';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { Textarea } from '@openng/optimus-ui/textarea';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-new-ssh-key',
     templateUrl: './new-ssh-key.component.html',
     styleUrls: ['./new-ssh-key.component.css'],
-    standalone: false
+    imports: [ModalComponent_1, FormsModule, ReactiveFormsModule, Bind, InputText, Textarea, TranslatePipe]
 })
 export class NewSshKeyComponent implements OnInit {
 

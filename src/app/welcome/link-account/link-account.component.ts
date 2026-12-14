@@ -3,14 +3,15 @@ import {User} from '../../model';
 import {ActivatedRoute, Router} from '@angular/router';
 import {jwtDecode} from 'jwt-decode';
 import {AuthService} from '../../auth/auth.service';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { FormsModule } from '@angular/forms';
 
 
 @Component({
     selector: 'app-link-account',
     templateUrl: './link-account.component.html',
     styleUrl: './link-account.component.css',
-    standalone: false
+    imports: [FormsModule, TranslatePipe]
 })
 export class LinkAccountComponent implements OnInit, OnDestroy {
     public user: User;

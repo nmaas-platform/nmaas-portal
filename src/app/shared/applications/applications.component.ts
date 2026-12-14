@@ -9,6 +9,13 @@ import {Observable, of} from 'rxjs';
 import {Domain} from '../../model/domain';
 import {map} from 'rxjs/operators';
 import {ApplicationBase} from '../../model/application-base';
+import { SearchComponent } from '../common/search/search.component';
+import { TagFilterComponent } from '../common/tagfilter/tagfilter.component';
+import { FormsModule } from '@angular/forms';
+import { Bind } from '@openng/optimus-ui/bind';
+import { Checkbox } from '@openng/optimus-ui/checkbox';
+import { AppListComponent } from './list/applist.component';
+import { TranslatePipe } from '@ngx-translate/core';
 
 function compareAppsName(a: ApplicationBase, b: ApplicationBase): number {
     return a.name.localeCompare(b.name);
@@ -31,7 +38,7 @@ function compareAppsId(a: ApplicationBase, b: ApplicationBase): number {
     selector: 'nmaas-applications-view',
     templateUrl: './applications.component.html',
     styleUrls: [],
-    standalone: false
+    imports: [SearchComponent, TagFilterComponent, FormsModule, Bind, Checkbox, AppListComponent, TranslatePipe]
 })
 
 export class ApplicationsViewComponent implements OnInit, OnChanges {

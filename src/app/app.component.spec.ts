@@ -11,7 +11,6 @@ import {CustomMissingTranslationService} from './i18n/custommissingtranslation.s
 import {AuthService} from './auth/auth.service';
 import {JwtHelperService, JwtModule} from '@auth0/angular-jwt';
 import {ServiceUnavailableService} from './service-unavailable/service-unavailable.service';
-import {SharedModule} from './shared';
 import { LeftMenuComponent } from './shared/left-menu/left-menu.component';
 import { ToastContainerComponent } from './shared/toast-container/toast-container.component';
 import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA } from '@angular/core';
@@ -80,11 +79,6 @@ class MockServiceUnavailableService {
 describe('App: NmaasPortal', () => {
     beforeEach(() => {
         TestBed.configureTestingModule({
-    declarations: [
-        AppComponent,
-        LeftMenuComponent,
-        ToastContainerComponent
-    ],
     schemas: [
         CUSTOM_ELEMENTS_SCHEMA,
         NO_ERRORS_SCHEMA
@@ -103,7 +97,9 @@ describe('App: NmaasPortal', () => {
                 }
             }
         }),
-        SharedModule],
+        LeftMenuComponent,
+        ToastContainerComponent,
+        AppComponent],
     providers: [
         provideRouter([]),
         { provide: AppConfigService, useClass: MockAppConfigService },

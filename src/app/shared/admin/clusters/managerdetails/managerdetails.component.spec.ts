@@ -89,7 +89,6 @@ describe('ClusterManagerDetailsComponent', () => {
     mockToast = jasmine.createSpyObj('ToastContainerComponent', ['show']);
 
     TestBed.configureTestingModule({
-    declarations: [ClusterManagerDetailsComponent],
     schemas: [NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA],
     imports: [FormsModule,
         CommonModule,
@@ -98,7 +97,7 @@ describe('ClusterManagerDetailsComponent', () => {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
+        }), ClusterManagerDetailsComponent],
     providers: [
         { provide: ClusterManagerService, useValue: clusterServiceSpy },
         { provide: Router, useValue: routerSpy },

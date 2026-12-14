@@ -13,18 +13,25 @@ import { Role } from '../../../model/userrole';
 import { UserDataService } from '../../../service/userdata.service';
 import { AuthService } from '../../../auth/auth.service';
 import { Router } from '@angular/router';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { PaginationSettings, OptimusLazyLoadEvent } from '../../../service/page';
 import {Menu} from '@openng/optimus-ui/menu';
-import {MenuItem} from '@openng/optimus-ui/api';
+import { MenuItem, PrimeTemplate } from '@openng/optimus-ui/api';
 import {ComponentMode} from '../../common/componentmode';
+import { Bind } from '@openng/optimus-ui/bind';
+import { IconField } from '@openng/optimus-ui/iconfield';
+import { FormsModule } from '@angular/forms';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { InputIcon } from '@openng/optimus-ui/inputicon';
+import { TableModule } from '@openng/optimus-ui/table';
+import { NgClass, DatePipe } from '@angular/common';
 
 
 @Component({
     selector: 'nmaas-userslist',
     templateUrl: './adminuserslist.component.html',
     styleUrls: ['./adminuserslist.component.css'],
-    standalone: false
+    imports: [Bind, IconField, FormsModule, InputText, InputIcon, TableModule, PrimeTemplate, NgClass, Menu, DatePipe, TranslatePipe]
 })
 export class UsersListAdminComponent extends BaseComponent implements OnInit, OnDestroy {
     public users_item_number_key = 'NUMBER_OF_USERS_ITEM_KEY';

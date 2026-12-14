@@ -23,21 +23,19 @@ describe('RateComponent', () => {
         appsServiceSpy.getAppRateByUrl.and.returnValue(of(new Rate(4, 4.5, new Map([[5, 1], [4, 1]]))))
 
         TestBed.configureTestingModule({
-            declarations: [
-                RateComponent,
-            ],
-            imports: [
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ],
-            providers: [
-                {provide: AppsService, useValue: appsServiceSpy}
-            ]
-        }).compileComponents();
+    imports: [
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        RateComponent,
+    ],
+    providers: [
+        { provide: AppsService, useValue: appsServiceSpy }
+    ]
+}).compileComponents();
     }));
 
     beforeEach(() => {

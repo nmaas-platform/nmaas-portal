@@ -60,7 +60,6 @@ describe('UserDomainListComponent', () => {
     const cdrSpy = jasmine.createSpyObj('ChangeDetectorRef', ['detectChanges']);
 
     TestBed.configureTestingModule({
-    declarations: [UserDomainListComponent, ModalComponent],
     schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
     imports: [FormsModule,
         TranslateModule.forRoot({
@@ -68,7 +67,7 @@ describe('UserDomainListComponent', () => {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
+        }), UserDomainListComponent, ModalComponent],
     providers: [
         { provide: UserService, useValue: userServiceSpy },
         { provide: DomainService, useValue: domainServiceSpy },

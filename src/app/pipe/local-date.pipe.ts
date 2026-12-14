@@ -2,10 +2,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 import { formatDate } from '@angular/common';
 import { SessionService } from '../service/session.service';
 
-@Pipe({
-    name: 'localDate',
-    standalone: false
-})
+@Pipe({ name: 'localDate' })
 export class LocalDatePipe implements PipeTransform {
 
   constructor(private readonly session: SessionService) { }

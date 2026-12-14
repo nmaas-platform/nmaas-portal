@@ -1,4 +1,4 @@
-/* tslint:disable:no-unused-variable */
+﻿/* tslint:disable:no-unused-variable */
 
 import { TestBed, ComponentFixture, waitForAsync } from '@angular/core/testing';
 import {AppDetailsComponent} from './appdetails.component';
@@ -23,10 +23,7 @@ class TranslateFakeLoader implements TranslateLoader {
     }
 }
 
-@Pipe({
-    name: 'secure',
-    standalone: false
-})
+@Pipe({ name: 'secure' })
 class SecurePipeMock implements PipeTransform {
     public name = 'secure';
 
@@ -37,8 +34,7 @@ class SecurePipeMock implements PipeTransform {
 
 @Component({
     selector: 'rate',
-    template: '<p>Rate Mock</p>',
-    standalone: false
+    template: '<p>Rate Mock</p>'
 })
 class MockRateComponent {
     @Input()
@@ -53,8 +49,7 @@ class MockRateComponent {
 
 @Component({
     selector: 'rating-extended',
-    template: '<p>Rate Extended mock</p>',
-    standalone: false
+    template: '<p>Rate Extended mock</p>'
 })
 class MockRateExtendedComponent {
     @Input()
@@ -69,8 +64,7 @@ class MockRateExtendedComponent {
 
 @Component({
     selector: 'comments',
-    template: '<p>Mock comments component</p>',
-    standalone: false
+    template: '<p>Mock comments component</p>'
 })
 class MockCommentsComponent {
     @Input()
@@ -79,8 +73,7 @@ class MockCommentsComponent {
 
 @Component({
     selector: 'nmaas-modal-app-install',
-    template: '<p>Nmaas modal app install mock</p>',
-    standalone: false
+    template: '<p>Nmaas modal app install mock</p>'
 })
 class MockNmassModalAppInstallComponent {
     @Input()
@@ -92,8 +85,7 @@ class MockNmassModalAppInstallComponent {
 
 @Component({
     selector: 'screenshots',
-    template: '<p>Screenchots Mock</p>',
-    standalone: false
+    template: '<p>Screenchots Mock</p>'
 })
 class MockScreenshotsComponent {
     @Input()
@@ -127,8 +119,9 @@ describe('Component: AppDetails', () => {
     };
 
     beforeEach(waitForAsync(() => {
-        const appsServiceSpy = jasmine.createSpyObj('AppsService', ['getApplicationBase']);
+        const appsServiceSpy = jasmine.createSpyObj('AppsService', ['getApplicationBase', 'getAppScreenshotsByUrl']);
         appsServiceSpy.getApplicationBase.and.returnValue(of(application));
+        appsServiceSpy.getAppScreenshotsByUrl.and.returnValue(of([]));
         const appSubsServiceSpy = jasmine.createSpyObj('AppSubscriptionService', ['getAllByApplication', 'getSubscription', 'unsubscribe']);
         appSubsServiceSpy.getAllByApplication.and.returnValue(of([]));
         const appImagesServiceSpy = jasmine.createSpyObj('AppImagesService', ['getAppLogoUrl']);
@@ -140,15 +133,6 @@ describe('Component: AppDetails', () => {
         const domainServiceSpy = jasmine.createSpyObj('DomainService', ['getOne']);
 
         TestBed.configureTestingModule({
-    declarations: [
-        AppDetailsComponent,
-        SecurePipeMock,
-        MockRateComponent,
-        MockCommentsComponent,
-        MockNmassModalAppInstallComponent,
-        MockRateExtendedComponent,
-        MockScreenshotsComponent
-    ],
     schemas: [NO_ERRORS_SCHEMA],
     imports: [MarkdownModule.forRoot(),
         TranslateModule.forRoot({
@@ -156,7 +140,13 @@ describe('Component: AppDetails', () => {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
+        }), AppDetailsComponent,
+        SecurePipeMock,
+        MockRateComponent,
+        MockCommentsComponent,
+        MockNmassModalAppInstallComponent,
+        MockRateExtendedComponent,
+        MockScreenshotsComponent],
     providers: [
         provideRouter([]),
         { provide: AppConfigService, useValue: appConfigSpy },

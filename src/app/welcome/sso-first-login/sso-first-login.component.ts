@@ -1,5 +1,5 @@
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {ModalInfoPolicyComponent} from '../../shared/modal/modal-info-policy/modal-info-policy.component';
 import {User} from '../../model';
 import {ActivatedRoute, Router} from '@angular/router';
@@ -7,14 +7,14 @@ import {AuthService} from '../../auth/auth.service';
 import {ModalInfoTermsComponent} from '../../shared/modal/modal-info-terms/modal-info-terms.component';
 import {ModalComponent} from '../../shared';
 import {jwtDecode} from 'jwt-decode';
+import { FormsModule } from '@angular/forms';
 
 @Component({
     selector: 'app-sso-first-login',
     providers: [ModalComponent, ModalInfoTermsComponent, ModalInfoPolicyComponent],
-
     templateUrl: './sso-first-login.component.html',
     styleUrl: './sso-first-login.component.css',
-    standalone: false
+    imports: [FormsModule, ModalInfoTermsComponent, ModalInfoPolicyComponent, TranslatePipe]
 })
 export class SsoFirstLoginComponent implements OnInit, OnDestroy {
 

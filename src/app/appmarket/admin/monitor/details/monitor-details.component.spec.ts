@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+﻿import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {MonitorDetailsComponent} from './monitor-details.component';
 import {FormsModule} from '@angular/forms';
@@ -7,7 +7,6 @@ import {MonitorService} from '../../../../service/monitor.service';
 import {MonitorEntry} from '../../../../model/monitorentry';
 import {EMPTY, Observable, of} from 'rxjs';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
-import {PipesModule} from '../../../../pipe/pipes.module';
 
 class TranslateFakeLoader implements TranslateLoader {
     getTranslation(lang: string) {
@@ -57,23 +56,23 @@ describe('MonitorDetailsComponent', () => {
 
     beforeEach(waitForAsync(() => {
         TestBed.configureTestingModule({
-            declarations: [MonitorDetailsComponent],
-            imports: [
-                FormsModule,
-                RouterLink,
-                PipesModule,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ],
-            providers: [
-                provideRouter([]),
-                {provide: MonitorService, useClass: MockMonitorService},
-            ],
-        })
+    imports: [
+        FormsModule,
+        RouterLink,
+
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        MonitorDetailsComponent,
+    ],
+    providers: [
+        provideRouter([]),
+        { provide: MonitorService, useClass: MockMonitorService },
+    ],
+})
             .compileComponents();
     }));
 

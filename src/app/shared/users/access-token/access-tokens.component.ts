@@ -4,13 +4,18 @@ import {Observable} from 'rxjs';
 import {AccessToken} from './access-token';
 import {AccessTokenService} from './access-tokens.service';
 import {ModalComponent} from '../../modal';
-import {UntypedFormBuilder, UntypedFormGroup, Validators} from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ModalComponent as ModalComponent_1 } from '../../modal/modal.component';
+import { Bind } from '@openng/optimus-ui/bind';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { InputGroup } from '@openng/optimus-ui/inputgroup';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-access-tokens',
     templateUrl: './access-tokens.component.html',
     styleUrls: [],
-    standalone: false
+    imports: [ModalComponent_1, FormsModule, ReactiveFormsModule, Bind, InputText, InputGroup, TranslatePipe]
 })
 export class AccessTokensComponent implements OnInit {
 

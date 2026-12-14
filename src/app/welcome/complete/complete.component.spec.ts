@@ -34,29 +34,26 @@ describe('CompleteComponent', () => {
         profileServiceSpy.getOne.and.returnValue(of())
 
         TestBed.configureTestingModule({
-            declarations: [
-                CompleteComponent,
-                ModalComponent,
-            ],
-            imports: [
-                ReactiveFormsModule,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ],
-            providers: [
-                provideRouter([]),
-                {provide: UserService, useValue: {}},
-                {provide: ProfileService, useValue: profileServiceSpy},
-                {provide: AuthService, useValue: authServiceSpy},
-                {provide: InternationalizationService, useValue: internationalizationSpy},
-            ],
-            schemas: [CUSTOM_ELEMENTS_SCHEMA],
-
-        })
+    imports: [
+        ReactiveFormsModule,
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        CompleteComponent,
+        ModalComponent,
+    ],
+    providers: [
+        provideRouter([]),
+        { provide: UserService, useValue: {} },
+        { provide: ProfileService, useValue: profileServiceSpy },
+        { provide: AuthService, useValue: authServiceSpy },
+        { provide: InternationalizationService, useValue: internationalizationSpy },
+    ],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA],
+})
             .compileComponents();
     }));
 

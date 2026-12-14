@@ -1,10 +1,14 @@
 import {Component, Input, OnInit} from '@angular/core';
+import { Bind } from '@openng/optimus-ui/bind';
+import { Dialog } from '@openng/optimus-ui/dialog';
+import { PrimeTemplate } from '@openng/optimus-ui/api';
+import { NgClass } from '@angular/common';
 
 @Component({
     selector: 'nmaas-modal',
     templateUrl: './modal.component.html',
     styleUrls: ['./modal.component.css'],
-    standalone: false
+    imports: [Bind, Dialog, PrimeTemplate, NgClass]
 })
 export class ModalComponent implements OnInit {
 

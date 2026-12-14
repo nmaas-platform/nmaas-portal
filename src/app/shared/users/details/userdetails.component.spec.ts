@@ -17,7 +17,7 @@ class TranslateFakeLoader implements TranslateLoader {
 @Component({
     selector: 'nmaas-password',
     template: '<p>Mock Password Component</p>',
-    standalone: false
+    imports: [FormsModule]
 })
 export class MockPasswordComponent {}
 
@@ -30,20 +30,20 @@ describe('UserDetailsComponent', () => {
         authServiceSpy.getUsername.and.returnValue('andrew')
 
         TestBed.configureTestingModule({
-            declarations: [UserDetailsComponent, MockPasswordComponent],
-            imports: [
-                FormsModule,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ],
-            providers: [
-                {provide: AuthService, useValue: authServiceSpy},
-            ]
-        })
+    imports: [
+        FormsModule,
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        UserDetailsComponent, MockPasswordComponent,
+    ],
+    providers: [
+        { provide: AuthService, useValue: authServiceSpy },
+    ]
+})
             .compileComponents();
     }));
 

@@ -1,12 +1,18 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {AppAccessMethod} from '../../../model/app-access-method';
 import {parseServiceAccessMethodType, ServiceAccessMethodType} from '../../../model/service-access-method';
+import { FormsModule } from '@angular/forms';
+import { Bind } from '@openng/optimus-ui/bind';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { Select } from '@openng/optimus-ui/select';
+import { Tooltip } from '@openng/optimus-ui/tooltip';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-access-method-edit',
     templateUrl: './app-access-method-edit.component.html',
     styleUrls: ['./app-access-method-edit.component.css'],
-    standalone: false
+    imports: [FormsModule, Bind, InputText, Select, Tooltip, TranslatePipe]
 })
 export class AppAccessMethodEditComponent implements OnInit {
 

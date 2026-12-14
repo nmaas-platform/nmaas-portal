@@ -8,12 +8,18 @@ import {map} from 'rxjs/operators';
 import {ProfileService} from '../../../service/profile.service';
 import {User} from '../../../model';
 import {Role} from '../../../model/userrole';
+import { Bind } from '@openng/optimus-ui/bind';
+import { Select } from '@openng/optimus-ui/select';
+import { FormsModule } from '@angular/forms';
+import { PrimeTemplate } from '@openng/optimus-ui/api';
+import { AsyncPipe } from '@angular/common';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'nmaas-domain-filter',
     templateUrl: './domainfilter.component.html',
     styleUrls: ['./domainfilter.component.css'],
-    standalone: false
+    imports: [Bind, Select, FormsModule, PrimeTemplate, AsyncPipe, TranslatePipe]
 })
 export class DomainFilterComponent implements OnInit {
 

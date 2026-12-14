@@ -5,11 +5,29 @@ import {AppImagesService, AppInstanceService, CustomerSearchCriteria, CustomPage
 import {AuthService} from '../../../auth/auth.service';
 import {UserDataService} from '../../../service/userdata.service';
 import {BehaviorSubject, map} from 'rxjs';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {SessionService} from '../../../service/session.service';
 import {ClusterManagerService} from '../../../service/cluster-manager.service';
 import {AccessMethodsModalComponent} from '../modals/access-methods-modal/access-methods-modal.component';
 import {AppinstanceSearchPipe} from '../appinstance-search.pipe';
+import { Bind } from '@openng/optimus-ui/bind';
+import { IconField } from '@openng/optimus-ui/iconfield';
+import { FormsModule } from '@angular/forms';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { InputIcon } from '@openng/optimus-ui/inputicon';
+import { Select } from '@openng/optimus-ui/select';
+import { Checkbox } from '@openng/optimus-ui/checkbox';
+import { DomainRolesDirective } from '../../../directive/domain-roles.directive';
+import { SelectButton } from '@openng/optimus-ui/selectbutton';
+import { PrimeTemplate } from '@openng/optimus-ui/api';
+import { TableModule } from '@openng/optimus-ui/table';
+import { NgClass } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { LoadingComponent } from '../../../shared/loading/loading.component';
+import { ProgressBar } from '@openng/optimus-ui/progressbar';
+import { RolesDirective } from '../../../directive/roles.directive';
+import { SecurePipe } from '../../../pipe/secure.pipe';
+import { LocalDatePipe } from '../../../pipe/local-date.pipe';
 
 export enum AppInstanceListSelection {
     ALL, MY,
@@ -19,7 +37,7 @@ export enum AppInstanceListSelection {
     selector: 'nmaas-appinstancelist',
     templateUrl: './appinstancelist.component.html',
     styleUrls: ['./appinstancelist.component.css'],
-    standalone: false
+    imports: [Bind, IconField, FormsModule, InputText, InputIcon, Select, Checkbox, DomainRolesDirective, SelectButton, PrimeTemplate, TableModule, NgClass, RouterLink, LoadingComponent, ProgressBar, RolesDirective, AccessMethodsModalComponent, SecurePipe, LocalDatePipe, TranslatePipe, AppinstanceSearchPipe]
 })
 export class AppInstanceListComponent implements OnInit {
 

@@ -22,29 +22,29 @@ describe('LanguagelistComponent', () => {
 
     beforeEach(waitForAsync(() => {
         TestBed.configureTestingModule({
-            declarations: [LanguageListComponent, ModalComponent],
-            imports: [
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-                FormsModule
-            ],
-            providers: [
-                provideRouter([]),
-                {
-                    provide: InternationalizationService, useValue: {
-                        getAllSupportedLanguages: function () {
-                            return of([])
-                        }
-                    }
-                },
-                {provide: AppConfigService, useValue: {}}
-            ],
-            schemas: [CUSTOM_ELEMENTS_SCHEMA]
-        })
+    imports: [
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        FormsModule,
+        LanguageListComponent, ModalComponent
+    ],
+    providers: [
+        provideRouter([]),
+        {
+            provide: InternationalizationService, useValue: {
+                getAllSupportedLanguages: function () {
+                    return of([]);
+                }
+            }
+        },
+        { provide: AppConfigService, useValue: {} }
+    ],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA]
+})
             .compileComponents();
     }));
 

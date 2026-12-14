@@ -3,20 +3,30 @@ import {Webhook} from '../../../../model/webhook';
 import {ModalComponent} from '../../../../shared';
 import {WebhookService} from '../../../../service/webhook.service';
 import {ToastContainerComponent, ToastMode} from '../../../../shared/toast-container/toast-container.component';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {Menu} from '@openng/optimus-ui/menu';
-import {MenuItem} from '@openng/optimus-ui/api';
+import { MenuItem, PrimeTemplate } from '@openng/optimus-ui/api';
 import {debounceTime, distinctUntilChanged, Subject} from 'rxjs';
 import {UserDataService} from '../../../../service/userdata.service';
 import {DomainService} from '../../../../service';
 import {PaginationSettings, OptimusLazyLoadEvent} from '../../../../service/page';
 import {WebhookTemplatesService} from '../../../../service/webhook-templates.service';
+import { Bind } from '@openng/optimus-ui/bind';
+import { IconField } from '@openng/optimus-ui/iconfield';
+import { FormsModule } from '@angular/forms';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { InputIcon } from '@openng/optimus-ui/inputicon';
+import { TableModule } from '@openng/optimus-ui/table';
+import { RouterLink } from '@angular/router';
+import { ModalComponent as ModalComponent_1 } from '../../../../shared/modal/modal.component';
+import { Textarea } from '@openng/optimus-ui/textarea';
+import { Tooltip } from '@openng/optimus-ui/tooltip';
 
 @Component({
     selector: 'app-webhook-list',
     templateUrl: './webhook-list.component.html',
     styleUrl: './webhook-list.component.css',
-    standalone: false
+    imports: [Bind, IconField, FormsModule, InputText, InputIcon, TableModule, PrimeTemplate, RouterLink, Menu, ModalComponent_1, Textarea, Tooltip, TranslatePipe]
 })
 export class WebhookListComponent implements OnInit, OnDestroy {
 

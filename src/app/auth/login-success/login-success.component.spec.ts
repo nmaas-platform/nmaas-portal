@@ -14,13 +14,13 @@ describe('LoginSuccessComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ LoginSuccessComponent ],
-      providers: [
+    imports: [LoginSuccessComponent],
+    providers: [
         provideRouter([]),
-        {provide: ActivatedRoute, useValue: new ActivatedRouteStub({token: '123'})},
-        {provide: AuthService, useValue: authUserSpy},
-      ]
-    })
+        { provide: ActivatedRoute, useValue: new ActivatedRouteStub({ token: '123' }) },
+        { provide: AuthService, useValue: authUserSpy },
+    ]
+})
     .compileComponents();
 
     fixture = TestBed.createComponent(LoginSuccessComponent);

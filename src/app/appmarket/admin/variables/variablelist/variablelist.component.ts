@@ -1,7 +1,7 @@
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {Menu} from '@openng/optimus-ui/menu';
-import {MenuItem} from '@openng/optimus-ui/api';
+import { MenuItem, PrimeTemplate } from '@openng/optimus-ui/api';
 import {debounceTime} from 'rxjs';
 import {Variable, VariableScope, VariableType} from '../../../../model/variable';
 import {VariableService} from '../../../../service/variable.service';
@@ -9,12 +9,20 @@ import {ModalComponent} from '../../../../shared/modal';
 import {ToastContainerComponent, ToastMode} from '../../../../shared/toast-container/toast-container.component';
 import {UserDataService} from '../../../../service/userdata.service';
 import {DomainService} from '../../../../service';
+import { Bind } from '@openng/optimus-ui/bind';
+import { IconField } from '@openng/optimus-ui/iconfield';
+import { FormsModule } from '@angular/forms';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { InputIcon } from '@openng/optimus-ui/inputicon';
+import { Select } from '@openng/optimus-ui/select';
+import { TableModule } from '@openng/optimus-ui/table';
+import { ModalComponent as ModalComponent_1 } from '../../../../shared/modal/modal.component';
 
 @Component({
     selector: 'app-variable-list',
     templateUrl: './variablelist.component.html',
     styleUrl: './variablelist.component.css',
-    standalone: false
+    imports: [Bind, IconField, FormsModule, InputText, InputIcon, Select, TableModule, PrimeTemplate, Menu, ModalComponent_1, TranslatePipe]
 })
 export class VariableListComponent implements OnInit, OnDestroy {
 

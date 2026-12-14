@@ -1,4 +1,4 @@
-
+﻿
 import {throwError as observableThrowError,  Observable } from 'rxjs';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
@@ -10,7 +10,7 @@ import {catchError} from 'rxjs/operators';
 
 
 
-@Injectable()
+@Injectable({providedIn: 'root'})
 export class TagService {
     
   constructor(private readonly http : HttpClient, private readonly appConfig: AppConfigService) { }

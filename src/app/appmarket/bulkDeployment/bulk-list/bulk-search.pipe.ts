@@ -1,10 +1,7 @@
 import {Pipe, PipeTransform} from '@angular/core';
 import {BulkDeployment} from '../../../model/bulk-deployment';
 
-@Pipe({
-    name: 'searchBulk',
-    standalone: false
-})
+@Pipe({ name: 'searchBulk' })
 export class BulkSearchPipe implements PipeTransform {
 
     transform(value: BulkDeployment[], searchValue: string, appMode: boolean = false): any[] {

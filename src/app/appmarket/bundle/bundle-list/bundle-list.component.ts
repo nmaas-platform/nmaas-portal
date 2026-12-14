@@ -2,21 +2,29 @@
 import {Bundle} from '../../../model/bundle';
 import {Page, PaginationSettings, OptimusLazyLoadEvent} from '../../../service/page';
 import {Subject} from 'rxjs';
-import {MenuItem} from '@openng/optimus-ui/api';
+import { MenuItem, PrimeTemplate } from '@openng/optimus-ui/api';
 import {debounceTime, distinctUntilChanged} from 'rxjs/operators';
 import {AuthService} from '../../../auth/auth.service';
 import {Role} from '../../../model/userrole';
 import {BundleService} from '../../../service/bundle.service';
 import {BundleBasic} from '../../../model/bundle-basic';
 import {BundleDescription} from "../../../model/bundle-description";
-import {TranslateService} from "@ngx-translate/core";
+import { TranslateService, TranslatePipe } from "@ngx-translate/core";
 import {Menu} from "@openng/optimus-ui/menu";
+import { Bind } from '@openng/optimus-ui/bind';
+import { IconField } from '@openng/optimus-ui/iconfield';
+import { FormsModule } from '@angular/forms';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { InputIcon } from '@openng/optimus-ui/inputicon';
+import { RolesDirective } from '../../../directive/roles.directive';
+import { RouterLink } from '@angular/router';
+import { TableModule } from '@openng/optimus-ui/table';
 
 @Component({
     selector: 'app-bundle-list',
     templateUrl: './bundle-list.component.html',
     styleUrl: './bundle-list.component.css',
-    standalone: false
+    imports: [Bind, IconField, FormsModule, InputText, InputIcon, RolesDirective, RouterLink, TableModule, PrimeTemplate, Menu, TranslatePipe]
 })
 export class BundleListComponent implements OnInit, OnDestroy {
 

@@ -69,28 +69,27 @@ describe('DomainGroupViewComponent', () => {
         };
 
         await TestBed.configureTestingModule({
-            declarations: [DomainGroupViewComponent, ModalComponent,ToastContainerComponent],
-            schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
-            imports: [FormsModule,
-                ReactiveFormsModule,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader,
-                    },
-                })],
-            providers: [
-                {provide: DomainService, useValue: mockDomainService},
-                {provide: UserService, useValue: mockUserService},
-                {provide: AuthService, useValue: mockAuthService},
-                {provide: Router, useValue: mockRouter},
-                {provide: ProfileService, useValue: mockProfileService},
-                {provide: ActivatedRoute, useValue: mockActivatedRoute}, // Provide mocked ActivatedRoute
-                provideHttpClient(withInterceptorsFromDi()),
-                provideHttpClientTesting(),
-                MessageService
-            ]
-        }).compileComponents();
+    schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
+    imports: [FormsModule,
+        ReactiveFormsModule,
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader,
+            },
+        }), DomainGroupViewComponent, ModalComponent, ToastContainerComponent],
+    providers: [
+        { provide: DomainService, useValue: mockDomainService },
+        { provide: UserService, useValue: mockUserService },
+        { provide: AuthService, useValue: mockAuthService },
+        { provide: Router, useValue: mockRouter },
+        { provide: ProfileService, useValue: mockProfileService },
+        { provide: ActivatedRoute, useValue: mockActivatedRoute }, // Provide mocked ActivatedRoute
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting(),
+        MessageService
+    ]
+}).compileComponents();
     });
 
     beforeEach(() => {
