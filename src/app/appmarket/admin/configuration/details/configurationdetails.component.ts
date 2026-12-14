@@ -7,6 +7,7 @@ import {InternationalizationService} from '../../../../service/internationalizat
 import {Language} from '../../../../model/language';
 import {ToastContainerComponent, ToastMode} from '../../../../shared/toast-container/toast-container.component';
 import {Domain} from '../../../../model/domain';
+import {TranslateService} from '@ngx-translate/core';
 
 
 
@@ -27,7 +28,8 @@ export class ConfigurationDetailsComponent extends BaseComponent implements OnIn
                 readonly configurationService: ConfigurationService,
                 readonly languageService: InternationalizationService,
                 readonly toast: ToastContainerComponent,
-                readonly domainService: DomainService) {
+                readonly domainService: DomainService,
+                readonly translateService: TranslateService) {
         super();
     }
 
@@ -47,6 +49,13 @@ export class ConfigurationDetailsComponent extends BaseComponent implements OnIn
     }
 
     public save(): void {
+        if (!this.isDeploymentPrefixValid()) {
+            this.translateService.get('PORTAL_CONFIGURATION.DEPLOYMENT_PREFIX_INVALID_FORMAT')
+                .subscribe(res => this.errorMsg = res);
+            this.toast.show('TOAST.ERROR.SETTINGS', ToastMode.DANGER, 'TOAST.ERROR_HEADER');
+            return;
+        }
+        this.errorMsg = null;
 
         this.configurationService.updateConfiguration(this.configuration).subscribe({
             next: () => {
@@ -58,6 +67,11 @@ export class ConfigurationDetailsComponent extends BaseComponent implements OnIn
                 this.toast.show('TOAST.ERROR.SETTINGS', ToastMode.DANGER, 'TOAST.ERROR_HEADER')
             }
         });
+    }
+
+    public isDeploymentPrefixValid(): boolean {
+        const prefix = this.configuration?.deploymentPrefix;
+        return prefix == null || prefix === '' || !/^\d/.test(prefix);
     }
 
     public addEmailEntry(): void {
