@@ -16,7 +16,9 @@ import {ModalComponent} from '../../../shared';
 @Component({
     selector: 'nmaas-modal',
     template: '<p>Nmaas Modal Mock</p>',
-    standalone: false
+    imports: [FormsModule,
+        TabsModule,
+        MultiSelectModule]
 })
 class MockNmaasModalComponent extends ModalComponent {
 }
@@ -36,22 +38,21 @@ describe('BundleDetailsComponent', () => {
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            declarations: [BundleDetailsComponent, MockNmaasModalComponent],
-            imports: [
-                TranslateModule.forRoot(),
-                FormsModule,
-                TabsModule,
-                MultiSelectModule,
-
-            ],
-            providers: [
-  provideRouter([]),
-  {provide: ActivatedRoute, useValue: {params: of({id: '1'}), snapshot: {data: {}}}},
-                {provide: BundleService, useValue: bundleServiceMock},
-                {provide: AppsService, useValue: appsServiceMock},
-                {provide: ToastContainerComponent, useValue: toastMock},
-            ],
-        }).compileComponents();
+    imports: [
+        TranslateModule.forRoot(),
+        FormsModule,
+        TabsModule,
+        MultiSelectModule,
+        BundleDetailsComponent, MockNmaasModalComponent,
+    ],
+    providers: [
+        provideRouter([]),
+        { provide: ActivatedRoute, useValue: { params: of({ id: '1' }), snapshot: { data: {} } } },
+        { provide: BundleService, useValue: bundleServiceMock },
+        { provide: AppsService, useValue: appsServiceMock },
+        { provide: ToastContainerComponent, useValue: toastMock },
+    ],
+}).compileComponents();
 
 
         fixture = TestBed.createComponent(BundleDetailsComponent);

@@ -2,17 +2,25 @@
 import {DomainService} from '../../../service';
 import {DomainGroupList} from '../../../model/domaingroup';
 import {Menu} from '@openng/optimus-ui/menu';
-import {MenuItem} from '@openng/optimus-ui/api';
-import {TranslateService} from '@ngx-translate/core';
+import { MenuItem, PrimeTemplate } from '@openng/optimus-ui/api';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {Page, PaginationSettings, OptimusLazyLoadEvent} from '../../../service/page';
 import {Subject} from 'rxjs';
 import {debounceTime} from 'rxjs/operators';
+import { Bind } from '@openng/optimus-ui/bind';
+import { IconField } from '@openng/optimus-ui/iconfield';
+import { FormsModule } from '@angular/forms';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { InputIcon } from '@openng/optimus-ui/inputicon';
+import { RolesDirective } from '../../../directive/roles.directive';
+import { RouterLink } from '@angular/router';
+import { TableModule } from '@openng/optimus-ui/table';
 
 @Component({
     selector: 'app-domain-groups',
     templateUrl: './domain-groups.component.html',
     styleUrls: ['./domain-groups.component.css'],
-    standalone: false
+    imports: [Bind, IconField, FormsModule, InputText, InputIcon, RolesDirective, RouterLink, TableModule, PrimeTemplate, Menu, TranslatePipe]
 })
 export class DomainGroupsComponent implements OnInit, OnDestroy {
 

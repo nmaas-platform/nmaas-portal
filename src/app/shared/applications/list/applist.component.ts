@@ -5,17 +5,21 @@ import {ListType} from '../../common/listtype';
 import {AppViewType} from '../../common/viewtype';
 import {Component, Input, OnChanges, OnInit, SimpleChanges, ViewEncapsulation} from '@angular/core';
 import {Observable} from 'rxjs';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {AppDescription} from '../../../model/app-description';
 import {Domain} from '../../../model/domain';
 import {ApplicationBase} from '../../../model/application-base';
+import { AppElementComponent } from './element/appelement.component';
+import { RouterLink } from '@angular/router';
+import { RateComponent } from '../../rate/rate.component';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
     selector: 'nmaas-applist',
     templateUrl: './applist.component.html',
     styleUrls: ['./applist.component.css'],
     encapsulation: ViewEncapsulation.None,
-    standalone: false
+    imports: [AppElementComponent, RouterLink, RateComponent, AsyncPipe, TranslatePipe]
 })
 
 export class AppListComponent implements OnInit, OnChanges {

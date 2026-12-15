@@ -25,10 +25,7 @@ class TranslateFakeLoader implements TranslateLoader {
     }
 }
 
-@Pipe({
-    name: 'keys',
-    standalone: false
-})
+@Pipe({ name: 'keys' })
 class KeysPipe implements PipeTransform {
 
     transform(value: any, args?: any): any {
@@ -65,11 +62,6 @@ describe('AppInstanceListComponent', () => {
         const sessionServiceSpy = createSpyObj('SessionService', ['registerCulture'])
 
         TestBed.configureTestingModule({
-    declarations: [
-        AppInstanceListComponent,
-        KeysPipe,
-        AppinstanceSearchPipe
-    ],
     schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
     imports: [FormsModule,
         RouterLink,
@@ -81,7 +73,9 @@ describe('AppInstanceListComponent', () => {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
+        }), AppInstanceListComponent,
+        KeysPipe,
+        AppinstanceSearchPipe],
     providers: [
         provideRouter([]),
         { provide: AppInstanceService, useValue: {} },

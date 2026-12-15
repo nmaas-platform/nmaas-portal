@@ -4,8 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 
 @Component({
     selector: 'nmaas-base',
-    template: '',
-    standalone: false
+    template: ''
 })
 export class BaseComponent {
 

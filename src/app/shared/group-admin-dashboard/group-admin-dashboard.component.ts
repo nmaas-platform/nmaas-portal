@@ -1,14 +1,22 @@
 import {Component, OnInit} from '@angular/core';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {AppImagesService, DomainService} from '../../service';
 import {DashboardService} from '../../service/dashboard.service';
 import {ApplicationDeployedDto, DomainGroupDashboardDto, GroupAppInstanceDto} from './model/domain-group-dashboard-dto';
+import { Bind } from '@openng/optimus-ui/bind';
+import { Select } from '@openng/optimus-ui/select';
+import { FormsModule } from '@angular/forms';
+import { PrimeTemplate } from '@openng/optimus-ui/api';
+import { TableModule } from '@openng/optimus-ui/table';
+import { NgClass } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { SecurePipe } from '../../pipe/secure.pipe';
 
 @Component({
     selector: 'app-group-admin-dashboard',
     templateUrl: './group-admin-dashboard.component.html',
     styleUrl: './group-admin-dashboard.component.css',
-    standalone: false
+    imports: [Bind, Select, FormsModule, PrimeTemplate, TableModule, NgClass, RouterLink, TranslatePipe, SecurePipe]
 })
 export class GroupAdminDashboardComponent implements OnInit {
 

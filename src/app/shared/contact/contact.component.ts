@@ -6,18 +6,20 @@ import {NotificationService} from '../../service/notification.service';
 import {ContactFormService} from '../../service/contact-form.service';
 import {AccessModifier, ContactFormType, parseAccessModifier} from '../../model/contact-form-type';
 import {catchError, map, switchMap, tap} from 'rxjs/operators';
-import {UntypedFormBuilder, UntypedFormGroup} from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {forkJoin, Observable, of, zip} from 'rxjs';
 import {AuthService} from '../../auth/auth.service';
 import {InternationalizationService} from '../../service/internationalization.service';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {ActivatedRoute} from '@angular/router';
+import { FormioComponent } from '@formio/angular';
+import { ModalComponent as ModalComponent_1 } from '../modal/modal.component';
 
 @Component({
     selector: 'app-contact',
     templateUrl: './contact.component.html',
     styleUrls: [],
-    standalone: false
+    imports: [FormsModule, ReactiveFormsModule, FormioComponent, ModalComponent_1, TranslatePipe]
 })
 export class ContactComponent implements OnInit {
 

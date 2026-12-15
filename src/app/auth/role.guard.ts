@@ -1,10 +1,10 @@
-import {Role} from '../model/userrole';
+﻿import {Role} from '../model/userrole';
 import {Injectable} from '@angular/core';
 import { ActivatedRouteSnapshot, Router, RouterStateSnapshot } from '@angular/router';
 import {AuthService} from './auth.service';
 import {Observable} from 'rxjs';
 
-@Injectable()
+@Injectable({providedIn: 'root'})
 export class RoleGuard  {
 
     constructor(protected authService: AuthService, protected router: Router) {

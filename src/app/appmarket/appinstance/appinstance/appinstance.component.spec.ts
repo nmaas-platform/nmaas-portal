@@ -1,4 +1,4 @@
-import {ComponentFixture, TestBed} from '@angular/core/testing';
+﻿import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {AppInstanceComponent} from './appinstance.component';
 import {FormsModule} from '@angular/forms';
 import {JwtModule} from '@auth0/angular-jwt';
@@ -8,7 +8,6 @@ import {AuthService} from '../../../auth/auth.service';
 import {of} from 'rxjs';
 import {FormioModule} from '@formio/angular';
 import {AppInstanceProgressComponent} from '../appinstanceprogress';
-import {PipesModule} from '../../../pipe/pipes.module';
 import {NgxPaginationModule} from 'ngx-pagination';
 import {AppRestartModalComponent} from '../modals/app-restart-modal';
 import {AppAbortModalComponent} from '../modals/app-abort-modal';
@@ -39,10 +38,7 @@ class TranslateFakeLoader implements TranslateLoader {
     }
 }
 
-@Pipe({
-    name: 'secure',
-    standalone: false
-})
+@Pipe({ name: 'secure' })
 class SecurePipeMock implements PipeTransform {
     public name = 'secure';
 
@@ -54,7 +50,11 @@ class SecurePipeMock implements PipeTransform {
 @Component({
     selector: 'rate',
     template: '<p>Rate Mock</p>',
-    standalone: false
+    imports: [ConfirmDialogModule,
+        FormsModule,
+        NgxPaginationModule,
+
+        FormioModule]
 })
 class RateComponentMockComponent {
     @Input()
@@ -70,7 +70,11 @@ class RateComponentMockComponent {
 @Component({
     selector: 'nmaas-appinstanceprogress',
     template: '<p>App Instance progress Mock</p>',
-    standalone: false
+    imports: [ConfirmDialogModule,
+        FormsModule,
+        NgxPaginationModule,
+
+        FormioModule]
 })
 class AppInstanceProgressMockComponent {
     @Input()
@@ -91,15 +95,16 @@ class AppInstanceProgressMockComponent {
 @Component({
     selector: 'nmaas-modal',
     template: '<p>Nmaas Modal Mock</p>',
-    standalone: false
+    imports: [ConfirmDialogModule,
+        FormsModule,
+        NgxPaginationModule,
+
+        FormioModule]
 })
 class MockNmaasModalComponent extends ModalComponent {
 }
 
-@Directive({
-    selector: '[roles]',
-    standalone: false
-})
+@Directive({ selector: '[roles]' })
 class MockRolesDirective {
     @Input()
     public roles: string[] = []
@@ -108,7 +113,11 @@ class MockRolesDirective {
 @Component({
     selector: 'app-ssh-shell',
     template: '<p>SSH shell mock</p>',
-    standalone: false
+    imports: [ConfirmDialogModule,
+        FormsModule,
+        NgxPaginationModule,
+
+        FormioModule]
 })
 class SshShellMockComponent {
 }
@@ -240,7 +249,7 @@ describe('Component: AppInstance', () => {
                 userFriendlyState: 'User friendly state'
             })
         };
-        const domainServiceStub: Partial<DomainService> = {};
+        const domainServiceStub: Partial<DomainService> = { getGlobalDomainId: () => 1 };
         const appImagesServiceStub: Partial<AppImagesService> = {
             getAppLogoUrl: () => ''
         };
@@ -251,46 +260,43 @@ describe('Component: AppInstance', () => {
         authServiceSpy.hasDomainRole.and.returnValue(false);
 
         await TestBed.configureTestingModule({
-            declarations: [
-                AppInstanceComponent,
-                AppRestartModalComponent,
-                AppAbortModalComponent,
-                SecurePipeMock,
-                RateComponentMockComponent,
-                AppInstanceProgressMockComponent,
-                MockNmaasModalComponent,
-                AccessMethodsModalComponent,
-                MockRolesDirective,
-                SshShellMockComponent,
-            ],
-            schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
-            imports: [ConfirmDialogModule,
-                FormsModule,
-                NgxPaginationModule,
-                PipesModule,
-                FormioModule,
-                JwtModule.forRoot({}),
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                })],
-            providers: [
-                ConfirmationService,
-                provideRouter([]),
-                {provide: AppConfigService, useValue: mockAppConfigService},
-                {provide: AppsService, useValue: appsServiceStub},
-                {provide: AuthService, useValue: authServiceSpy},
-                {provide: AppInstanceService, useValue: appInstanceServiceStub},
-                {provide: DomainService, useValue: domainServiceStub},
-                {provide: AppImagesService, useValue: appImagesServiceStub},
-                {provide: ShellClientService, useValue: mockShellClientService},
-                {provide: ActivatedRoute, useValue: {params: of({id: 1})}},
-                provideHttpClient(withInterceptorsFromDi()),
-                provideHttpClientTesting()
-            ]
-        }).compileComponents().then((result) => {
+    schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
+    imports: [ConfirmDialogModule,
+        FormsModule,
+        NgxPaginationModule,
+
+        FormioModule,
+        JwtModule.forRoot({}),
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }), AppInstanceComponent,
+        AppRestartModalComponent,
+        AppAbortModalComponent,
+        SecurePipeMock,
+        RateComponentMockComponent,
+        AppInstanceProgressMockComponent,
+        MockNmaasModalComponent,
+        AccessMethodsModalComponent,
+        MockRolesDirective,
+        SshShellMockComponent],
+    providers: [
+        ConfirmationService,
+        provideRouter([]),
+        { provide: AppConfigService, useValue: mockAppConfigService },
+        { provide: AppsService, useValue: appsServiceStub },
+        { provide: AuthService, useValue: authServiceSpy },
+        { provide: AppInstanceService, useValue: appInstanceServiceStub },
+        { provide: DomainService, useValue: domainServiceStub },
+        { provide: AppImagesService, useValue: appImagesServiceStub },
+        { provide: ShellClientService, useValue: mockShellClientService },
+        { provide: ActivatedRoute, useValue: { params: of({ id: 1 }) } },
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting()
+    ]
+}).compileComponents().then((result) => {
             console.log(result);
         });
     });

@@ -18,23 +18,23 @@ describe('ToastContainerComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ToastContainerComponent ],
-      imports: [
+    imports: [
         TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateFakeLoader,
-          }
-        })
-      ],
-      providers: [
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader,
+            }
+        }),
+        ToastContainerComponent
+    ],
+    providers: [
         MessageService
-      ],
-       schemas: [
-              CUSTOM_ELEMENTS_SCHEMA,
-              NO_ERRORS_SCHEMA
-          ]
-    })
+    ],
+    schemas: [
+        CUSTOM_ELEMENTS_SCHEMA,
+        NO_ERRORS_SCHEMA
+    ]
+})
     .compileComponents();
   });
 

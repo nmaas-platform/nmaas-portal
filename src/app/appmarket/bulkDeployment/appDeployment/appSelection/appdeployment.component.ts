@@ -3,13 +3,17 @@ import {ApplicationBase} from '../../../../model/application-base';
 import {AppsService, ConfigurationService} from '../../../../service';
 import {AppdeploymentService} from '../../appdeployment.service';
 import {ActivatedRoute, Router} from '@angular/router';
-import { FormGroup } from '@angular/forms';
+import { FormGroup, FormsModule } from '@angular/forms';
+import { Bind } from '@openng/optimus-ui/bind';
+import { Select } from '@openng/optimus-ui/select';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-appselection',
     templateUrl: './appdeployment.component.html',
     styleUrls: ['./appdeployment.component.css'],
-    standalone: false
+    imports: [Bind, Select, FormsModule, InputText, TranslatePipe]
 })
 export class AppdeploymentComponent implements OnInit {
 

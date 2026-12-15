@@ -1,6 +1,6 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
 import {ServiceUnavailableService} from '../service-unavailable/service-unavailable.service';
-import {Router} from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 import {AppConfigService, ConfigurationService} from '../service';
 import {ModalTestInstanceComponent} from '../shared/modal/modal-test-instance/modal-test-instance.component';
 import {ModalGuestUserComponent} from './modals/modal-guest-user/modal-guest-user.component';
@@ -14,7 +14,7 @@ import {SSHKeyService} from '../service/sshkey.service';
     templateUrl: './appmarket.component.html',
     styleUrls: ['../../assets/css/main.css', './appmarket.component.css'],
     providers: [ModalTestInstanceComponent],
-    standalone: false
+    imports: [RouterOutlet, ModalTestInstanceComponent, ModalGuestUserComponent, ModalProvideSshKeyComponent]
 })
 export class AppMarketComponent implements OnInit {
 

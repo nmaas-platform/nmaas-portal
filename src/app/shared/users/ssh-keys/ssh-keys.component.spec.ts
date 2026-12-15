@@ -28,20 +28,20 @@ describe('SshKeysComponent', () => {
         ]))
 
         TestBed.configureTestingModule({
-            declarations: [SshKeysComponent],
-            imports: [
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ],
-            providers: [
-                {provide: SSHKeyService, useValue: sshKeyServiceSpy}
-            ],
-            schemas: [NO_ERRORS_SCHEMA],
-        })
+    imports: [
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        SshKeysComponent,
+    ],
+    providers: [
+        { provide: SSHKeyService, useValue: sshKeyServiceSpy }
+    ],
+    schemas: [NO_ERRORS_SCHEMA],
+})
             .compileComponents();
     }));
 

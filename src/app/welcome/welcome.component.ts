@@ -4,12 +4,14 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {ServiceUnavailableService} from '../service-unavailable/service-unavailable.service';
 import { RecaptchaVisibilityService } from '../service/recaptcha-visibility.service';
 import { AuthService } from '../auth/auth.service';
+import { NgClass } from '@angular/common';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-welcome',
     templateUrl: './welcome.component.html',
     styleUrls: ['./welcome.component.css'],
-    standalone: false
+    imports: [NgClass, TranslatePipe]
 })
 export class WelcomeComponent implements OnInit, AfterViewChecked, AfterContentChecked, OnDestroy {
 

@@ -1,4 +1,4 @@
-import {Injectable} from '@angular/core';
+﻿import {Injectable} from '@angular/core';
 import {Observable} from 'rxjs';
 import {GenericDataService} from './genericdata.service';
 
@@ -13,7 +13,7 @@ import {catchError, debounceTime} from 'rxjs/operators';
 import { Page, PaginatorEvent } from './page';
 import { PaginationService } from './pagination.service';
 
-@Injectable()
+@Injectable({providedIn: 'root'})
 export class UserService extends GenericDataService {
 
     constructor(http: HttpClient, appConfig: AppConfigService,

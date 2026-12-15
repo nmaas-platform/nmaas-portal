@@ -1,9 +1,9 @@
-import {Injectable} from '@angular/core';
+﻿import {Injectable} from '@angular/core';
 import { ActivatedRouteSnapshot, Router, RouterStateSnapshot } from '@angular/router';
 import {AuthService} from './auth.service';
 import {ConfigurationService} from '../service';
 
-@Injectable()         
+@Injectable({providedIn: 'root'})         
 export class AuthGuard  {
 
   constructor(private readonly auth: AuthService, private readonly router: Router, private readonly maintenanceService: ConfigurationService) {}

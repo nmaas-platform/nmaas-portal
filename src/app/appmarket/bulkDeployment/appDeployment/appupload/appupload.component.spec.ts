@@ -14,10 +14,7 @@ class TranslateFakeLoader implements TranslateLoader {
     }
 }
 
-@Pipe({
-    name: 'secure',
-    standalone: false
-})
+@Pipe({ name: 'secure' })
 class SecurePipeMock implements PipeTransform {
   public name = 'secure';
 
@@ -32,7 +29,6 @@ describe('AppuploadComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    declarations: [AppuploadComponent, SecurePipeMock],
     schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
     imports: [RouterModule.forRoot([]),
         TranslateModule.forRoot({
@@ -40,7 +36,7 @@ describe('AppuploadComponent', () => {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
+        }), AppuploadComponent, SecurePipeMock],
     providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
 })
     .compileComponents();

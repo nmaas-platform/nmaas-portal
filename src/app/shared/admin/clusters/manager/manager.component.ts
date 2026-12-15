@@ -5,14 +5,21 @@ import { ModalComponent } from '../../../modal';
 import { UserDataService } from '../../../../service/userdata.service';
 import { debounceTime } from 'rxjs';
 import {Menu} from '@openng/optimus-ui/menu';
-import {MenuItem} from '@openng/optimus-ui/api';
-import {TranslateService} from '@ngx-translate/core';
+import { MenuItem, PrimeTemplate } from '@openng/optimus-ui/api';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { Bind } from '@openng/optimus-ui/bind';
+import { IconField } from '@openng/optimus-ui/iconfield';
+import { FormsModule } from '@angular/forms';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { InputIcon } from '@openng/optimus-ui/inputicon';
+import { RouterLink } from '@angular/router';
+import { TableModule } from '@openng/optimus-ui/table';
 
 @Component({
     selector: 'app-manager',
     templateUrl: './manager.component.html',
     styleUrl: './manager.component.css',
-    standalone: false
+    imports: [Bind, IconField, FormsModule, InputText, InputIcon, RouterLink, TableModule, PrimeTemplate, Menu, TranslatePipe]
 })
 export class ClusterManagerComponent implements OnDestroy {
 

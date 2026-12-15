@@ -1,8 +1,7 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-    name: 'group', pure: true,
-    standalone: false
+    name: 'group', pure: true
 })
 export class GroupPipe implements PipeTransform {
     public transform(value: Array<any>, by: number): Array<any> {

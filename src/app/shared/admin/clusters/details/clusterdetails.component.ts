@@ -11,12 +11,17 @@ import { ClusterManagerService } from '../../../../service/cluster-manager.servi
 import {BaseComponent} from '../../../common/basecomponent/base.component';
 import {Component, EventEmitter, Input, Output} from '@angular/core';
 import {Router} from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { Bind } from '@openng/optimus-ui/bind';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { KeyValuePipe } from '@angular/common';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'nmaas-clusterdetails',
     templateUrl: './clusterdetails.component.html',
     styleUrls: ['./clusterdetails.component.css'],
-    standalone: false
+    imports: [FormsModule, Bind, InputText, KeyValuePipe, TranslatePipe]
 })
 export class ClusterDetailsComponent extends BaseComponent {
 

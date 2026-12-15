@@ -2,12 +2,13 @@ import {Component, OnInit, ViewChild} from '@angular/core';
 import {ModalComponent} from '../index';
 import {Content} from '../../../model/content';
 import {ContentDisplayService} from '../../../service/content-display.service';
+import { ModalComponent as ModalComponent_1 } from '../modal.component';
 
 @Component({
     selector: 'modal-info-terms',
     templateUrl: './modal-info-terms.component.html',
     styleUrls: [],
-    standalone: false
+    imports: [ModalComponent_1]
 })
 export class ModalInfoTermsComponent implements OnInit {
 

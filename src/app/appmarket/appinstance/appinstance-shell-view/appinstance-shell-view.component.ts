@@ -1,16 +1,17 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
 import {ActivatedRoute, Router} from '@angular/router';
 import {AppInstanceService} from '../../../service';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {ShellClientService} from '../../../service/shell-client.service';
 import {PodInfo} from '../../../model/podinfo';
 import {SelectPodModalComponent} from '../modals/select-pod-modal/select-pod-modal.component';
+import { SshShellComponent } from '../ssh-shell/ssh-shell.component';
 
 @Component({
     selector: 'app-appinstance-shell-view',
     templateUrl: './appinstance-shell-view.component.html',
     styleUrls: [],
-    standalone: false
+    imports: [SshShellComponent, SelectPodModalComponent, TranslatePipe]
 })
 export class AppInstanceShellViewComponent implements OnInit {
 

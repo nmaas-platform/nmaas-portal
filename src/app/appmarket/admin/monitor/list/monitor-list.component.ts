@@ -1,15 +1,18 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
 import {MonitorService} from '../../../../service/monitor.service';
 import {MonitorEntry, ServiceType, TimeFormat} from '../../../../model/monitorentry';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {Menu} from '@openng/optimus-ui/menu';
 import {MenuItem} from '@openng/optimus-ui/api';
+import { NgClass, DatePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { Bind } from '@openng/optimus-ui/bind';
 
 @Component({
     selector: 'app-montiorlist',
     templateUrl: './monitor-list.component.html',
     styleUrls: ['./monitor-list.component.css'],
-    standalone: false
+    imports: [NgClass, RouterLink, Bind, Menu, DatePipe, TranslatePipe]
 })
 export class MonitorListComponent implements OnInit {
 

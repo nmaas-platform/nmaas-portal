@@ -34,39 +34,39 @@ describe('UserslistComponent', () => {
         domainServiceSpy.getMyDomains.and.returnValue(of([]))
 
         TestBed.configureTestingModule({
-            declarations: [UsersListAdminComponent],
-            imports: [
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    },
-                }),
-                JwtModule.forRoot({
-                    config: {
-                        tokenGetter: () => {
-                            return '';
-                        }
-                    }
-                }),
-                FormsModule,
-                NgxPaginationModule,
-                FormsModule,
-                ReactiveFormsModule
-            ],
-            providers: [
-                provideRouter([]),
-                {provide: DomainService, useValue: domainServiceSpy},
-                {provide: AuthService, useValue: authServiceSpy},
-                {
-                    provide: UserDataService, useValue: {
-                        selectedDomainId: of(1)
-                    }
-                },
-                {provide: UserService, useValue: {}},
-            ],
-            schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
-        })
+    imports: [
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            },
+        }),
+        JwtModule.forRoot({
+            config: {
+                tokenGetter: () => {
+                    return '';
+                }
+            }
+        }),
+        FormsModule,
+        NgxPaginationModule,
+        FormsModule,
+        ReactiveFormsModule,
+        UsersListAdminComponent
+    ],
+    providers: [
+        provideRouter([]),
+        { provide: DomainService, useValue: domainServiceSpy },
+        { provide: AuthService, useValue: authServiceSpy },
+        {
+            provide: UserDataService, useValue: {
+                selectedDomainId: of(1)
+            }
+        },
+        { provide: UserService, useValue: {} },
+    ],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
+})
             .compileComponents();
     }));
 

@@ -2,12 +2,15 @@ import {Component, Input, OnChanges, OnInit, ViewChild} from '@angular/core';
 import {ServiceAccessMethod, ServiceAccessMethodType} from '../../../../model/service-access-method';
 import {ModalComponent} from '../../../../shared';
 import {Observable} from 'rxjs';
+import { ModalComponent as ModalComponent_1 } from '../../../../shared/modal/modal.component';
+import { AsyncPipe, KeyValuePipe } from '@angular/common';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-access-methods-modal',
     templateUrl: './access-methods-modal.component.html',
     styleUrls: ['./access-methods-modal.component.css'],
-    standalone: false
+    imports: [ModalComponent_1, AsyncPipe, KeyValuePipe, TranslatePipe]
 })
 export class AccessMethodsModalComponent implements OnInit, OnChanges {
 

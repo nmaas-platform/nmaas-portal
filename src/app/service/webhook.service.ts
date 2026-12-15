@@ -1,4 +1,4 @@
-import {HttpClient} from '@angular/common/http';
+﻿import {HttpClient} from '@angular/common/http';
 import {Injectable} from '@angular/core';
 import {Observable} from 'rxjs';
 import {AppConfigService} from './appconfig.service';
@@ -9,7 +9,7 @@ import {WebhookHistory} from '../model/webhook-history';
 import {Page, PaginatorEvent} from './page';
 import {PaginationService} from './pagination.service';
 
-@Injectable()
+@Injectable({providedIn: 'root'})
 export class WebhookService extends GenericDataService {
 
 

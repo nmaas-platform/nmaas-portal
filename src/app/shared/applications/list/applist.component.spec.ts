@@ -21,13 +21,12 @@ describe('AppListComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-    declarations: [AppListComponent],
     imports: [TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
+        }), AppListComponent],
     providers: [
         UserDataService,
         provideHttpClient(withInterceptorsFromDi()),

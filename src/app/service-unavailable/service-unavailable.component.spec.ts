@@ -24,22 +24,22 @@ describe('ServiceUnavailableComponent', () => {
         internationalizationServiceSpy.getEnabledLanguages.and.returnValue(of(['en', 'pl']))
 
         TestBed.configureTestingModule({
-            declarations: [ServiceUnavailableComponent],
-            imports: [
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ],
-            providers: [
-                provideRouter([]),
-                {provide: MonitorService, useValue: {}},
-                {provide: InternationalizationService, useValue: internationalizationServiceSpy},
-                {provide: ServiceUnavailableService, useValue: {}}
-            ],
-        })
+    imports: [
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        ServiceUnavailableComponent,
+    ],
+    providers: [
+        provideRouter([]),
+        { provide: MonitorService, useValue: {} },
+        { provide: InternationalizationService, useValue: internationalizationServiceSpy },
+        { provide: ServiceUnavailableService, useValue: {} }
+    ],
+})
             .compileComponents();
     }));
 

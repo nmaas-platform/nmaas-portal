@@ -1,9 +1,6 @@
 import {Pipe, PipeTransform} from '@angular/core';
 
-@Pipe({
-    name: 'searchAppInstance',
-    standalone: false
-})
+@Pipe({ name: 'searchAppInstance' })
 export class AppinstanceSearchPipe implements PipeTransform {
 
     transform(value: any[], searchValue: string, ): any[] {

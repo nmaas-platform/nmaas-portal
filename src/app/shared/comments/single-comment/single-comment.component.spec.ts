@@ -24,7 +24,6 @@ describe('SingleCommentComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-    declarations: [SingleCommentComponent],
     imports: [FormsModule,
         JwtModule.forRoot({}),
         TranslateModule.forRoot({
@@ -32,7 +31,7 @@ describe('SingleCommentComponent', () => {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
+        }), SingleCommentComponent],
     providers: [AppsService, AuthService, AppConfigService, provideHttpClient(withInterceptorsFromDi())]
 })
     .compileComponents();

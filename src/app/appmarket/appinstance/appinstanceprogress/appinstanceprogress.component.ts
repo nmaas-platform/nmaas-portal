@@ -2,12 +2,13 @@ import {Component, Input} from '@angular/core';
 
 import {AppInstanceProgressStage, AppInstanceState} from '../../../model';
 import {TranslateService} from '@ngx-translate/core';
+import { NgClass } from '@angular/common';
 
 @Component({
     selector: 'nmaas-appinstanceprogress',
     templateUrl: './appinstanceprogress.component.html',
     styleUrls: ['./appinstanceprogress.component.css'],
-    standalone: false
+    imports: [NgClass]
 })
 export class AppInstanceProgressComponent {
 

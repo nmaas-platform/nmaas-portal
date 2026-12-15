@@ -31,27 +31,27 @@ describe('RegistrationComponent', () => {
         configurationServiceSpy.updateConfiguration.and.returnValue(of())
 
         TestBed.configureTestingModule({
-            declarations: [RegistrationComponent, ModalComponent],
-            imports: [
-                ReactiveFormsModule,
-                PasswordModule,
-                RouterLink,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ],
-            providers: [
-                provideRouter([]),
-                {provide: RegistrationService, useValue: registrationServiceSpy},
-                {provide: ConfigurationService, useValue: configurationServiceSpy},
-                {provide: AppConfigService, useValue: {}},
-                {provide: ReCaptchaV3Service, useValue: {}},
-            ],
-            schemas: [CUSTOM_ELEMENTS_SCHEMA],
-        })
+    imports: [
+        ReactiveFormsModule,
+        PasswordModule,
+        RouterLink,
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        RegistrationComponent, ModalComponent,
+    ],
+    providers: [
+        provideRouter([]),
+        { provide: RegistrationService, useValue: registrationServiceSpy },
+        { provide: ConfigurationService, useValue: configurationServiceSpy },
+        { provide: AppConfigService, useValue: { getApiUrl: () => '' } },
+        { provide: ReCaptchaV3Service, useValue: {} },
+    ],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA],
+})
             .compileComponents();
     }));
 

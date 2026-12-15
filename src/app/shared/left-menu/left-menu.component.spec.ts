@@ -5,6 +5,8 @@ import { ToastContainerComponent } from '../toast-container/toast-container.comp
 import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA } from '@angular/core';
 import { of, Subject } from 'rxjs';
 import {ProfileService} from '../../service/profile.service';
+import {DomainService} from '../../service';
+import {UserDataService} from '../../service/userdata.service';
 import {AuthService} from '../../auth/auth.service';
 import {  TranslateLoader, TranslateModule} from '@ngx-translate/core';
 
@@ -35,28 +37,38 @@ describe('LeftMenuComponent', () => {
     const profileServiceSpy = jasmine.createSpyObj('ProfileService', ['getOne'])
     profileServiceSpy.getOne.and.returnValue(of())
 
-    const authServiceSpy = jasmine.createSpyObj('AuthService', ['getPreferredUsername']);
+    const authServiceSpy = jasmine.createSpyObj('AuthService', ['getPreferredUsername', 'hasRole']);
     authServiceSpy.getPreferredUsername.and.returnValue(true)
+    authServiceSpy.hasRole.and.returnValue(false)
+
+    const domainServiceSpy = jasmine.createSpyObj('DomainService', ['getGlobalDomainId', 'getMyDomains', 'getAllBase', 'shouldUpdate', 'setUpdateRequiredFlag']);
+    domainServiceSpy.getGlobalDomainId.and.returnValue(1);
+    domainServiceSpy.getMyDomains.and.returnValue(of([]));
+    domainServiceSpy.getAllBase.and.returnValue(of([]));
+
+    const userDataServiceSpy = jasmine.createSpyObj('UserDataService', ['selectDomainId'], {selectedDomainId: of(1)});
 
     await TestBed.configureTestingModule({
-      declarations: [LeftMenuComponent],
-      imports: [
+    imports: [
         TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateFakeLoader
-          }
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
         }),
-      ],
-      providers: [
+        LeftMenuComponent,
+    ],
+    providers: [
         { provide: Router, useValue: mockRouter },
         { provide: ToastContainerComponent, useValue: mockToast },
         { provide: ActivatedRoute, useValue: mockActivatedRoute },
         { provide: ProfileService, useValue: profileServiceSpy },
-        { provide: AuthService, useValue: authServiceSpy }
-      ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA]
-    }).compileComponents();
+        { provide: AuthService, useValue: authServiceSpy },
+        { provide: DomainService, useValue: domainServiceSpy },
+        { provide: UserDataService, useValue: userDataServiceSpy }
+    ],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA]
+}).compileComponents();
 
     fixture = TestBed.createComponent(LeftMenuComponent);
     component = fixture.componentInstance;

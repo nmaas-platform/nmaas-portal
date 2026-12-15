@@ -2,12 +2,13 @@ import {Component, OnInit} from '@angular/core';
 import {AppdeploymentService} from '../appdeployment.service';
 import {BulkDeployment} from '../../../model/bulk-deployment';
 import {BulkType} from '../../../model/bulk-response';
+import { BulkListComponent } from '../bulk-list/bulk-list.component';
 
 @Component({
     selector: 'app-bulk-domain-list',
     templateUrl: './bulk-domain-list.component.html',
     styleUrls: [],
-    standalone: false
+    imports: [BulkListComponent]
 })
 export class BulkDomainListComponent implements OnInit {
 

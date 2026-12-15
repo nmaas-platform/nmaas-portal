@@ -2,15 +2,22 @@ import {Component, Input, OnInit} from '@angular/core';
 import {ActivatedRoute, Router} from '@angular/router';
 import {AppImagesService, AppsService} from '../../../service';
 import {AppDescription} from '../../../model/app-description';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {DomSanitizer} from '@angular/platform-browser';
 import {ApplicationDTO} from '../../../model/application-dto';
+import { MarkdownComponent } from 'ngx-markdown';
+import { ScreenshotsComponent } from '../../../shared/screenshots/screenshots.component';
+import { Bind } from '@openng/optimus-ui/bind';
+import { Carousel } from '@openng/optimus-ui/carousel';
+import { PrimeTemplate } from '@openng/optimus-ui/api';
+import { FormioComponent } from '@formio/angular';
+import { TitleCasePipe } from '@angular/common';
 
 @Component({
     selector: 'app-apppreview',
     templateUrl: './apppreview.component.html',
     styleUrls: ['./apppreview.component.css'],
-    standalone: false
+    imports: [MarkdownComponent, ScreenshotsComponent, Bind, Carousel, PrimeTemplate, FormioComponent, TranslatePipe, TitleCasePipe]
 })
 export class AppPreviewComponent implements OnInit {
 

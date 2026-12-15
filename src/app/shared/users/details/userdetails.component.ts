@@ -10,12 +10,17 @@ import {
 import {AuthService} from '../../../auth/auth.service';
 import {PasswordComponent} from '../../common/password/password.component';
 import {Role} from '../../../model/userrole';
+import { FormsModule } from '@angular/forms';
+import { Bind } from '@openng/optimus-ui/bind';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { NgClass } from '@angular/common';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'nmaas-userdetails',
     templateUrl: './userdetails.component.html',
     styleUrls: ['./userdetails.component.css'],
-    standalone: false
+    imports: [FormsModule, Bind, InputText, NgClass, PasswordComponent, TranslatePipe]
 })
 export class UserDetailsComponent extends BaseComponent {
 

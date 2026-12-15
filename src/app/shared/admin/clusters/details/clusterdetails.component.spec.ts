@@ -24,20 +24,22 @@ describe('ClusterDetailsComponent', () => {
         const clusterServiceSpy = jasmine.createSpyObj('ClusterManagerService', ['sendCluster']);
 
         TestBed.configureTestingModule({
-            declarations: [ ClusterDetailsComponent ],
-            imports: [
-                FormsModule,
-                TranslateModule.forRoot({
-                    missingTranslationHandler: {provide: MissingTranslationHandler, useClass: CustomMissingTranslationService},
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                })],
-                providers: [
-                    provideRouter([]),
-                    { provide: ClusterManagerService, useValue: clusterServiceSpy } ]
-        })
+    imports: [
+        FormsModule,
+        TranslateModule.forRoot({
+            missingTranslationHandler: { provide: MissingTranslationHandler, useClass: CustomMissingTranslationService },
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        ClusterDetailsComponent
+    ],
+    providers: [
+        provideRouter([]),
+        { provide: ClusterManagerService, useValue: clusterServiceSpy }
+    ]
+})
             .compileComponents();
     }));
 

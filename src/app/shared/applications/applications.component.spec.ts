@@ -34,17 +34,6 @@ describe('ApplicationsComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-    declarations: [
-        AppInstallModalComponent,
-        ModalComponent,
-        SearchComponent,
-        AppListComponent,
-        AppElementComponent,
-        ApplicationsViewComponent,
-        RateComponent,
-        SecurePipe,
-        TagFilterComponent
-    ],
     schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
     imports: [FormsModule,
         RouterLink,
@@ -54,7 +43,15 @@ describe('ApplicationsComponent', () => {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
+        }), AppInstallModalComponent,
+        ModalComponent,
+        SearchComponent,
+        AppListComponent,
+        AppElementComponent,
+        ApplicationsViewComponent,
+        RateComponent,
+        SecurePipe,
+        TagFilterComponent],
     providers: [AppsService, AppSubscriptionsService, UserDataService, AppConfigService, TagService, DomainService, AppInstanceService, provideRouter([]), provideHttpClient(withInterceptorsFromDi())]
 })
     .compileComponents();

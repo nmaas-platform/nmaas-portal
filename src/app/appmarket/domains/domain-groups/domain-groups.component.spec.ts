@@ -1,4 +1,6 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+﻿import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {AppConfigService} from '../../../service';
+import {JwtModule} from '@auth0/angular-jwt';
 
 import { DomainGroupsComponent } from './domain-groups.component';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
@@ -19,15 +21,16 @@ describe('DomainGroupsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    declarations: [DomainGroupsComponent, SearchDomainGroupPipe],
     schemas: [NO_ERRORS_SCHEMA],
-    imports: [TranslateModule.forRoot({
+    imports: [JwtModule.forRoot({config: {tokenGetter: () => ''}}),
+TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+        }), DomainGroupsComponent, SearchDomainGroupPipe],
+    providers: [
+        { provide: AppConfigService, useValue: {config: {tokenName: 'token'}, getApiUrl: () => '', getNmaasGlobalDomainId: () => 0, getHttpTimeout: () => 10000} },provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
 })
     .compileComponents();
   });

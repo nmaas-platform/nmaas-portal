@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+﻿import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {AppCreateWizardComponent} from './app-create-wizard.component';
 import {AppImagesService, AppsService, TagService} from '../../../service';
@@ -7,7 +7,6 @@ import {InternationalizationService} from '../../../service/internationalization
 import {ConfigTemplateService} from '../../../service/configtemplate.service';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {StepsModule} from '@openng/optimus-ui/steps';
-import {SharedModule} from '../../../shared';
 import {of} from 'rxjs';
 import createSpyObj = jasmine.createSpyObj;
 import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA } from '@angular/core';
@@ -40,29 +39,29 @@ describe('AppCreateWizardComponent', () => {
         mockToast = jasmine.createSpyObj('ToastContainerComponent', ['show']);
 
         TestBed.configureTestingModule({
-            declarations: [AppCreateWizardComponent],
-            imports: [
-                StepsModule,
-                SharedModule,
-                RouterLink,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ],
-            providers: [
-                provideRouter([]),
-                {provide: TagService, useValue: tagServiceSpy},
-                {provide: AppsService, useValue: {}},
-                {provide: InternationalizationService, useValue: internationalizationSpy},
-                {provide: ConfigTemplateService, useValue: configTemplateServiceSpy},
-                {provide: AppImagesService, useValue: {}},
-                {provide: ToastContainerComponent, useValue: mockToast}
-            ],
-            schemas: [NO_ERRORS_SCHEMA,CUSTOM_ELEMENTS_SCHEMA ]
-        }).compileComponents();
+    imports: [
+        StepsModule,
+
+        RouterLink,
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        AppCreateWizardComponent,
+    ],
+    providers: [
+        provideRouter([]),
+        { provide: TagService, useValue: tagServiceSpy },
+        { provide: AppsService, useValue: {} },
+        { provide: InternationalizationService, useValue: internationalizationSpy },
+        { provide: ConfigTemplateService, useValue: configTemplateServiceSpy },
+        { provide: AppImagesService, useValue: {} },
+        { provide: ToastContainerComponent, useValue: mockToast }
+    ],
+    schemas: [NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA]
+}).compileComponents();
     }));
 
     beforeEach(() => {

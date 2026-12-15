@@ -8,8 +8,8 @@ import {ConfigTemplateService} from '../../../service/configtemplate.service';
 import {ParameterType} from '../../../model/parametertype';
 import {ComponentMode, ModalComponent} from '../../../shared';
 import {BaseComponent} from '../../../shared/common/basecomponent/base.component';
-import {ActivatedRoute, Router} from '@angular/router';
-import {TranslateService} from '@ngx-translate/core';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {DomSanitizer} from '@angular/platform-browser';
 import {MultiSelect} from '@openng/optimus-ui/multiselect';
 import {ConfigFileTemplate} from '../../../model/configfiletemplate';
@@ -17,18 +17,36 @@ import {AppStorageVolume} from '../../../model/app-storage-volume';
 import {parseServiceStorageVolumeType, ServiceStorageVolumeType} from '../../../model/service-storage-volume';
 import {AppAccessMethod} from '../../../model/app-access-method';
 import {parseServiceAccessMethodType, ServiceAccessMethodType} from '../../../model/service-access-method';
-import {ValidatorFn} from '@angular/forms';
+import { ValidatorFn, FormsModule } from '@angular/forms';
 import {noParameterTypeInControlValueValidator} from '../app-version-create-wizard/app-version-create-wizard.component';
 import {ApplicationDTO} from '../../../model/application-dto';
 import {ApplicationBase} from '../../../model/application-base';
 import {ToastContainerComponent, ToastMode} from "../../../shared/toast-container/toast-container.component";
+import { Steps } from '@openng/optimus-ui/steps';
+import { Tooltip } from '@openng/optimus-ui/tooltip';
+import { NgClass } from '@angular/common';
+import { Bind } from '@openng/optimus-ui/bind';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { AutoComplete } from '@openng/optimus-ui/autocomplete';
+import { FileUpload } from '@openng/optimus-ui/fileupload';
+import { Button } from '@openng/optimus-ui/button';
+import { Textarea } from '@openng/optimus-ui/textarea';
+import { AppStaticGlobalDeployParametersEditComponent } from '../app-static-global-deploy-parameters-edit/app-static-global-deploy-parameters-edit.component';
+import { AppStorageVolumeEditComponent } from '../app-storage-volume-edit-component/app-storage-volume-edit.component';
+import { AppAccessMethodEditComponent } from '../app-access-method-edit-component/app-access-method-edit.component';
+import { Tabs, TabList, Tab, TabPanel } from '@openng/optimus-ui/tabs';
+import { Ripple } from '@openng/optimus-ui/ripple';
+import { FormBuilderComponent, FormioComponent } from '@formio/angular';
+import { JsonEditComponent } from '../json-edit/json-edit.component';
+import { AppPreviewComponent } from '../app-preview/apppreview.component';
+import { ModalComponent as ModalComponent_1 } from '../../../shared/modal/modal.component';
 
 @Component({
     encapsulation: ViewEncapsulation.None,
     selector: 'app-appcreatewizard',
     templateUrl: './app-create-wizard.component.html',
     styleUrls: ['./app-create-wizard.component.css'],
-    standalone: false
+    imports: [Steps, Tooltip, FormsModule, NgClass, Bind, InputText, MultiSelect, AutoComplete, FileUpload, Button, Textarea, AppStaticGlobalDeployParametersEditComponent, AppStorageVolumeEditComponent, AppAccessMethodEditComponent, Tabs, TabList, Ripple, Tab, TabPanel, FormBuilderComponent, JsonEditComponent, FormioComponent, AppPreviewComponent, ModalComponent_1, RouterLink, TranslatePipe]
 })
 
 export class AppCreateWizardComponent extends BaseComponent implements OnInit, OnDestroy {

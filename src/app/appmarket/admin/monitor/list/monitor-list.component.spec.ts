@@ -22,13 +22,12 @@ describe('MonitorListComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-    declarations: [MonitorListComponent],
     imports: [TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
+        }), MonitorListComponent],
     providers: [provideRouter([]), MonitorService, AppConfigService, provideHttpClient(withInterceptorsFromDi())]
 })
     .compileComponents();

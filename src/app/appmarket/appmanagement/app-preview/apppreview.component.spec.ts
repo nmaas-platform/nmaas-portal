@@ -21,24 +21,24 @@ describe('AppPreviewComponent', () => {
 
     beforeEach(waitForAsync(() => {
         TestBed.configureTestingModule({
-            declarations: [AppPreviewComponent],
-            imports: [
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-                CarouselModule,
-                MarkdownModule.forRoot()
-            ],
-            providers: [
-                provideRouter([]),
-                {provide: AppsService, useValue: {}},
-                {provide: AppImagesService, useValue: {}},
-            ],
-            schemas: [CUSTOM_ELEMENTS_SCHEMA],
-        })
+    imports: [
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        CarouselModule,
+        MarkdownModule.forRoot(),
+        AppPreviewComponent
+    ],
+    providers: [
+        provideRouter([]),
+        { provide: AppsService, useValue: {} },
+        { provide: AppImagesService, useValue: {} },
+    ],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA],
+})
             .compileComponents();
     }));
 

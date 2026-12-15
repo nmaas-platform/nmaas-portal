@@ -1,10 +1,7 @@
 import { Directive, Input, TemplateRef, ViewContainerRef } from '@angular/core';
 import { AuthService } from '../auth/auth.service';
 
-@Directive({
-    selector: '[rolesExcluded]',
-    standalone: false
-})
+@Directive({ selector: '[rolesExcluded]' })
 export class RolesExcludedDirective {
   private _excluded: Array<string> = [];
 

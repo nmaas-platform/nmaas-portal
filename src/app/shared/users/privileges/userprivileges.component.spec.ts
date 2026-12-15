@@ -29,29 +29,29 @@ describe('UserPrivilegesComponent', () => {
         domainServiceSpy.getMyDomains.and.returnValue(of([]))
 
         TestBed.configureTestingModule({
-            declarations: [UserPrivilegesComponent],
-            imports: [
-                FormsModule,
-                ReactiveFormsModule,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ],
-            providers: [
-                {provide: DomainService, useValue: domainServiceSpy},
-                {provide: UserService, useValue: {}},
-                {provide: AuthService, useValue: authServiceSpy},
-                {
-                    provide: UserDataService,
-                    useValue: {
-                        selectedDomainId: of(1)
-                    }
-                },
-            ]
-        })
+    imports: [
+        FormsModule,
+        ReactiveFormsModule,
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        UserPrivilegesComponent,
+    ],
+    providers: [
+        { provide: DomainService, useValue: domainServiceSpy },
+        { provide: UserService, useValue: {} },
+        { provide: AuthService, useValue: authServiceSpy },
+        {
+            provide: UserDataService,
+            useValue: {
+                selectedDomainId: of(1)
+            }
+        },
+    ]
+})
             .compileComponents();
     }));
 

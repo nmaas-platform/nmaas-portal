@@ -2,12 +2,16 @@ import {Component, OnDestroy, OnInit} from '@angular/core';
 import {AppConfigService, ChangelogService} from '../../service';
 import {GitInfo} from '../../model/gitinfo';
 import { RecaptchaVisibilityService } from '../../service/recaptcha-visibility.service';
+import { FormsModule } from '@angular/forms';
+import { ChangelogComponent } from '../changelog/changelog.component';
+import { ContactComponent } from '../contact/contact.component';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-about',
     templateUrl: './about.component.html',
     styleUrls: ['./about.component.css'],
-    standalone: false
+    imports: [FormsModule, ChangelogComponent, ContactComponent, TranslatePipe]
 })
 export class AboutComponent implements OnInit, OnDestroy {
 

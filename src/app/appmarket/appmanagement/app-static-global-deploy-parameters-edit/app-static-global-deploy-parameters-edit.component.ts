@@ -1,6 +1,9 @@
 import {Component, Input, OnInit} from '@angular/core';
 import {AppDeploymentSpec} from '../../../model/app-deployment-spec';
-import {UntypedFormControl, ValidatorFn} from '@angular/forms';
+import { UntypedFormControl, ValidatorFn, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { Bind } from '@openng/optimus-ui/bind';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { TranslatePipe } from '@ngx-translate/core';
 
 /**
  * This class is used to manage key value properties of `AppDeploymentSpec` class
@@ -14,7 +17,7 @@ import {UntypedFormControl, ValidatorFn} from '@angular/forms';
     selector: 'app-static-global-deploy-parameters-edit',
     templateUrl: './app-static-global-deploy-parameters-edit.component.html',
     styleUrls: ['./app-static-global-deploy-parameters-edit.component.css'],
-    standalone: false
+    imports: [FormsModule, Bind, InputText, ReactiveFormsModule, TranslatePipe]
 })
 export class AppStaticGlobalDeployParametersEditComponent implements OnInit {
 

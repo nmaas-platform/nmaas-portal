@@ -6,7 +6,6 @@ import { SortService } from '../../service/sort.service';
     selector: '[sortable-column]',
     templateUrl: './sortable-column.component.html',
     styleUrls: ['./sortable-column.component.css'],
-    standalone: false
 })
 export class SortableColumnComponent implements OnInit, OnDestroy {
 

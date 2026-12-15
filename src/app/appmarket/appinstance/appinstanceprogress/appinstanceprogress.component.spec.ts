@@ -6,10 +6,7 @@ import {AppInstanceProgressComponent} from './appinstanceprogress.component';
 import {TranslateService} from '@ngx-translate/core';
 import {AppInstanceProgressStage, AppInstanceState} from '../../../model';
 
-@Pipe({
-    name: 'translate',
-    standalone: false
-})
+@Pipe({ name: 'translate' })
 class TranslatePipeMock implements PipeTransform {
   public name = 'translate';
 
@@ -30,11 +27,11 @@ describe('AppInstanceProgressComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ AppInstanceProgressComponent, TranslatePipeMock ],
-      providers: [
-        {provide: TranslateService, useClass: MockTranslateService},
-      ]
-    })
+    imports: [AppInstanceProgressComponent, TranslatePipeMock],
+    providers: [
+        { provide: TranslateService, useClass: MockTranslateService },
+    ]
+})
     .compileComponents();
   }));
 

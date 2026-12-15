@@ -1,14 +1,19 @@
 import {Component, OnInit} from '@angular/core';
 import {MonitorService} from '../../../../service/monitor.service';
-import {ActivatedRoute, Router} from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import {MonitorEntry, ServiceType, TimeFormat} from '../../../../model/monitorentry';
 import {BaseComponent} from '../../../../shared/common/basecomponent/base.component';
+import { FormsModule } from '@angular/forms';
+import { Bind } from '@openng/optimus-ui/bind';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { KeysPipe } from '../../../../pipe/keys.pipe';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'nmaas-monitordetails',
     templateUrl: './monitor-details.component.html',
     styleUrls: ['./monitor-details.component.css'],
-    standalone: false
+    imports: [FormsModule, Bind, InputText, RouterLink, KeysPipe, TranslatePipe]
 })
 export class MonitorDetailsComponent extends BaseComponent implements OnInit {
 

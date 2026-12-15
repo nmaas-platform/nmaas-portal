@@ -11,6 +11,7 @@ import {InternationalizationService} from '../../service/internationalization.se
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import {DatePipe} from '@angular/common';
 import {UserDataService} from '../../service/userdata.service';
+import {MessageService} from '@openng/optimus-ui/api';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 class TranslateFakeLoader implements TranslateLoader {
@@ -22,7 +23,7 @@ class TranslateFakeLoader implements TranslateLoader {
 @Component({
     selector: 'nmaas-domain-filter',
     template: '<p>Mock nmaas-domain-filter Component</p>',
-    standalone: false
+    imports: [RouterLink]
 })
 class MockDomainFilter {
 }
@@ -30,15 +31,12 @@ class MockDomainFilter {
 @Component({
     selector: 'app-modal-notification-send',
     template: '<p>Mock modal</p>',
-    standalone: false
+    imports: [RouterLink]
 })
 class MockNotificationSendModalComponent {
 }
 
-@Directive({
-    selector: '[roles]',
-    standalone: false
-})
+@Directive({ selector: '[roles]' })
 class MockRolesDirective {
     @Input()
     public roles: string[] = []
@@ -66,24 +64,22 @@ describe('NavbarComponent_Shared', () => {
         mockUserDataService.selectedDomainId.and.returnValue(1)
 
         TestBed.configureTestingModule({
-    declarations: [
-        NavbarComponent,
-        MockRolesDirective,
-        MockDomainFilter,
-        MockNotificationSendModalComponent,
-    ],
     imports: [TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
         }),
-        RouterLink],
+        RouterLink, NavbarComponent,
+        MockRolesDirective,
+        MockDomainFilter,
+        MockNotificationSendModalComponent],
     providers: [
         { provide: DomainService, useValue: mockDomainService },
         { provide: InternationalizationService, useValue: mockLanguageService },
         { provide: AuthService, useValue: mockAuthService },
         { provide: UserDataService, useValue: userDataService },
+        { provide: MessageService, useValue: jasmine.createSpyObj('MessageService', ['add', 'clear']) },
         provideRouter([]),
         DatePipe,
         provideHttpClient(withInterceptorsFromDi()),

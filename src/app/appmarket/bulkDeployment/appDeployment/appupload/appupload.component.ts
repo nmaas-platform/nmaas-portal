@@ -2,12 +2,19 @@ import {Component, OnInit} from '@angular/core';
 import {AppdeploymentService} from '../../appdeployment.service';
 import {Router} from '@angular/router';
 import {AppImagesService} from '../../../../service';
+import { Bind } from '@openng/optimus-ui/bind';
+import { FileUpload } from '@openng/optimus-ui/fileupload';
+import { FormsModule } from '@angular/forms';
+import { Textarea } from '@openng/optimus-ui/textarea';
+import { ProgressBar } from '@openng/optimus-ui/progressbar';
+import { TranslatePipe } from '@ngx-translate/core';
+import { SecurePipe } from '../../../../pipe/secure.pipe';
 
 @Component({
     selector: 'app-appupload',
     templateUrl: './appupload.component.html',
     styleUrls: ['./appupload.component.css'],
-    standalone: false
+    imports: [Bind, FileUpload, FormsModule, Textarea, ProgressBar, TranslatePipe, SecurePipe]
 })
 export class AppuploadComponent implements OnInit {
 

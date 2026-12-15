@@ -3,6 +3,10 @@ import {Component, OnInit, Input, ViewEncapsulation, Output, EventEmitter} from 
 
 import { AppsService } from '../../service';
 import { FileInfo } from '../../model';
+import { Bind } from '@openng/optimus-ui/bind';
+import { Carousel } from '@openng/optimus-ui/carousel';
+import { PrimeTemplate } from '@openng/optimus-ui/api';
+import { SecurePipe } from '../../pipe/secure.pipe';
 
 
 @Component({
@@ -10,7 +14,7 @@ import { FileInfo } from '../../model';
     templateUrl: './screenshots.component.html',
     styleUrls: ['./screenshots.component.css'],
     encapsulation: ViewEncapsulation.None,
-    standalone: false
+    imports: [Bind, Carousel, PrimeTemplate, SecurePipe]
 })
 export class ScreenshotsComponent implements OnInit {
 

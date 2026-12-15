@@ -1,6 +1,6 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
 import {User} from '../../model';
-import {UntypedFormBuilder, UntypedFormGroup} from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {Domain} from '../../model/domain';
 import {ModalComponent} from '../../shared/modal';
 import {ModalInfoTermsComponent} from '../../shared/modal/modal-info-terms/modal-info-terms.component';
@@ -9,14 +9,15 @@ import {UserService} from '../../service';
 import {AuthService} from '../../auth/auth.service';
 import {Router} from '@angular/router';
 import {BaseComponent} from '../../shared/common/basecomponent/base.component';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {Observable} from 'rxjs/internal/Observable';
+import { ModalComponent as ModalComponent_1 } from '../../shared/modal/modal.component';
 
 @Component({
     selector: 'app-terms-acceptance',
     templateUrl: './terms-acceptance.component.html',
     styleUrls: [],
-    standalone: false
+    imports: [FormsModule, ReactiveFormsModule, ModalComponent_1, ModalInfoTermsComponent, ModalInfoPolicyComponent, TranslatePipe]
 })
 export class TermsAcceptanceComponent extends BaseComponent implements OnInit {
 

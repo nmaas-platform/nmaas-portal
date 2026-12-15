@@ -17,21 +17,19 @@ describe('PageNotFoundComponent', () => {
 
     beforeEach(waitForAsync(() => {
         TestBed.configureTestingModule({
-            declarations: [
-                PageNotFoundComponent,
-            ],
-            imports: [
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ],
-            providers: [
-                provideRouter([])
-            ]
-        }).compileComponents();
+    imports: [
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        PageNotFoundComponent,
+    ],
+    providers: [
+        provideRouter([])
+    ]
+}).compileComponents();
     }));
 
     beforeEach(() => {

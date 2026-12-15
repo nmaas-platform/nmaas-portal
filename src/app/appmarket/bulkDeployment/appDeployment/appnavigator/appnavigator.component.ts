@@ -1,12 +1,14 @@
 import { Component, OnInit } from '@angular/core';
-import {ActivatedRoute, NavigationEnd, Router} from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { Steps } from '@openng/optimus-ui/steps';
+import { TranslatePipe } from '@ngx-translate/core';
 
 
 @Component({
     selector: 'app-appnavigator',
     templateUrl: './appnavigator.component.html',
     styleUrls: ['./appnavigator.component.css'],
-    standalone: false
+    imports: [Steps, RouterOutlet, TranslatePipe]
 })
 export class AppnavigatorComponent implements OnInit {
 

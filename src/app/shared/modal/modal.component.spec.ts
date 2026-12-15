@@ -12,9 +12,8 @@ describe('ModalComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ ModalComponent ],
-      imports: [ DialogModule ]
-    })
+    imports: [DialogModule, ModalComponent]
+})
     .compileComponents();
   }));
 

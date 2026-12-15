@@ -1,7 +1,6 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+﻿import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { ModalGuestUserComponent } from './modal-guest-user.component';
-import {Component} from '@angular/core';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {ModalComponent} from '../../../shared/modal';
   import {DialogModule} from '@openng/optimus-ui/dialog';
@@ -13,32 +12,23 @@ class TranslateFakeLoader implements TranslateLoader {
   }
 }
 
-@Component({
-    selector: 'nmaas-modal',
-    template: '<p>Modal Mock</p>',
-    standalone: false
-})
-class ModalMock {
-
-}
-
 describe('ModalGuestUserComponent', () => {
   let component: ModalGuestUserComponent;
   let fixture: ComponentFixture<ModalGuestUserComponent>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ ModalGuestUserComponent, ModalComponent ],
-      imports: [
+    imports: [
         DialogModule,
         TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateFakeLoader
-          }
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
         }),
-      ]
-    })
+        ModalGuestUserComponent, ModalComponent,
+    ]
+})
     .compileComponents();
   }));
 

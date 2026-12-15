@@ -22,14 +22,13 @@ describe('ModalNotificationSendComponent', () => {
   beforeEach(waitForAsync(() => {
     mockToast = jasmine.createSpyObj('ToastContainerComponent', ['show']);
     TestBed.configureTestingModule({
-    declarations: [ModalNotificationSendComponent],
     schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
     imports: [TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
+        }), ModalNotificationSendComponent],
     providers: [
         { provide: ToastContainerComponent, useValue: mockToast },
         provideHttpClient(withInterceptorsFromDi()),

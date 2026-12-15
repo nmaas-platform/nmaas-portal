@@ -10,10 +10,7 @@ class InnerState {
     public domainId = -1;
 }
 
-@Directive({
-    selector: '[domainRoles]',
-    standalone: false
-})
+@Directive({ selector: '[domainRoles]' })
 export class DomainRolesDirective {
 
     @Input() set domainRoles(value: string[]) {

@@ -1,10 +1,10 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+﻿import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { AddClusterComponent } from './add-cluster.component';
 import { ClusterManagerService } from '../../../../service/cluster-manager.service';
 import { DomainService } from '../../../../service/domain.service';
 import { UserDataService } from '../../../../service/userdata.service';
 import { AuthService } from '../../../../auth/auth.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { FormsModule } from '@angular/forms';
 import {  TranslateLoader, TranslateModule } from '@ngx-translate/core';
@@ -38,11 +38,10 @@ describe('AddClusterComponent', () => {
     });
     const authServiceSpy = jasmine.createSpyObj('AuthService', ['getGlobalRole']);
     authServiceSpy.getGlobalRole.and.returnValue(['ROLE_SYSTEM_ADMIN']);
-    const routerSpy = jasmine.createSpyObj('Router', ['navigate']);
+    const routerSpy = jasmine.createSpyObj('Router', ['navigate'], {events: of()});
     mockToast = jasmine.createSpyObj('ToastContainerComponent', ['show']);
 
     TestBed.configureTestingModule({
-    declarations: [AddClusterComponent],
     schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
     imports: [FormsModule,
         TranslateModule.forRoot({
@@ -50,13 +49,14 @@ describe('AddClusterComponent', () => {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
+        }), AddClusterComponent],
     providers: [
         { provide: ClusterManagerService, useValue: clusterServiceSpy },
         { provide: DomainService, useValue: domainServiceSpy },
         { provide: UserDataService, useValue: userDataServiceSpy },
         { provide: AuthService, useValue: authServiceSpy },
         { provide: Router, useValue: routerSpy },
+        { provide: ActivatedRoute, useValue: { snapshot: { params: {}, queryParams: {} } } },
         { provide: ToastContainerComponent, useValue: mockToast },
         DatePipe,
         provideHttpClient(withInterceptorsFromDi()),

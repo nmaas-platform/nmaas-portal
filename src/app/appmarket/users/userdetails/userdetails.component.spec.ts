@@ -3,7 +3,8 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import {UserDetailsComponent} from './userdetails.component';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {provideRouter} from '@angular/router';
-import {UserService} from '../../../service';
+import {UserService, DomainService} from '../../../service';
+import {UserDataService} from '../../../service/userdata.service';
 import {AuthService} from '../../../auth/auth.service';
 import createSpyObj = jasmine.createSpyObj;
 import {CUSTOM_ELEMENTS_SCHEMA, Component} from '@angular/core';
@@ -17,15 +18,13 @@ class TranslateFakeLoader implements TranslateLoader {
 
 @Component({
     selector: 'nmaas-userdetails',
-    template: '<p>Nmaas Userdetails Mock</p>',
-    standalone: false
+    template: '<p>Nmaas Userdetails Mock</p>'
 })
 class MockNmaasUserDetailsComponent {}
 
 @Component({
     selector: 'nmaas-userprivileges',
-    template: '<p>Nmaas User Privileges Mock</p>',
-    standalone: false
+    template: '<p>Nmaas User Privileges Mock</p>'
 })
 class MockNmaasUserPrivilegesComponent {}
 
@@ -35,29 +34,34 @@ describe('UserDetailsComponent', () => {
 
     beforeEach(waitForAsync(() => {
         const authServiceSpy = createSpyObj('AuthService', ['hasRole']);
-        authServiceSpy.hasRole.and.returnValue(true)
+        authServiceSpy.hasRole.and.returnValue(false)
+
+        const domainServiceSpy = createSpyObj('DomainService', ['getGlobalDomainId']);
+        domainServiceSpy.getGlobalDomainId.and.returnValue(0);
+
+        const userDataServiceSpy = createSpyObj('UserDataService', [], {selectedDomainId: of(1)});
 
         TestBed.configureTestingModule({
-            declarations: [
-                UserDetailsComponent,
-                MockNmaasUserDetailsComponent,
-                MockNmaasUserPrivilegesComponent
-            ],
-            imports: [
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ],
-            providers: [
-                provideRouter([]),
-                {provide: UserService, useValue: {}},
-                {provide: AuthService, useValue: authServiceSpy},
-            ],
-            schemas: [CUSTOM_ELEMENTS_SCHEMA],
-        })
+    imports: [
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        UserDetailsComponent,
+        MockNmaasUserDetailsComponent,
+        MockNmaasUserPrivilegesComponent,
+    ],
+    providers: [
+        provideRouter([]),
+        { provide: UserService, useValue: {} },
+        { provide: AuthService, useValue: authServiceSpy },
+        { provide: DomainService, useValue: domainServiceSpy },
+        { provide: UserDataService, useValue: userDataServiceSpy },
+    ],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA],
+})
             .compileComponents();
     }));
 

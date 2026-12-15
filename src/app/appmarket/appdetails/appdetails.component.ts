@@ -1,8 +1,8 @@
 // angular
 import {Component, OnInit, ViewChild} from '@angular/core';
-import {ActivatedRoute, Router} from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import {Observable} from 'rxjs';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 // pipes/components
 import {RateComponent} from '../../shared/rate';
 import {CommentsComponent} from '../../shared/comments';
@@ -23,13 +23,22 @@ import {Bundle} from "../../model/bundle";
 import {ModalComponent} from "../../shared";
 import {BundleDescription} from "../../model/bundle-description";
 import {BundleService} from "../../service/bundle.service";
+import { Tooltip } from '@openng/optimus-ui/tooltip';
+import { MarkdownComponent } from 'ngx-markdown';
+import { ScreenshotsComponent } from '../../shared/screenshots/screenshots.component';
+import { AppInstallModalComponent as AppInstallModalComponent_1 } from '../../shared/modal/appinstall/appinstallmodal.component';
+import { ModalComponent as ModalComponent_1 } from '../../shared/modal/modal.component';
+import { Bind } from '@openng/optimus-ui/bind';
+import { Tabs, TabList, Tab, TabPanels, TabPanel } from '@openng/optimus-ui/tabs';
+import { Ripple } from '@openng/optimus-ui/ripple';
+import { SecurePipe } from '../../pipe/secure.pipe';
 
 
 @Component({
     selector: 'nmaas-appdetails',
     templateUrl: './appdetails.component.html',
     styleUrls: ['./appdetails.component.css'],
-    standalone: false
+    imports: [Tooltip, RouterLink, MarkdownComponent, ScreenshotsComponent, AppInstallModalComponent_1, ModalComponent_1, Bind, Tabs, TabList, Ripple, Tab, TabPanels, TabPanel, TranslatePipe, SecurePipe]
 })
 export class AppDetailsComponent implements OnInit {
 

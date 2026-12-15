@@ -32,23 +32,24 @@ describe('PreferencesComponent', () => {
     internationalizationSpy.getEnabledLanguages.and.returnValue(of(['en', 'pl']))
 
     await TestBed.configureTestingModule({
-      declarations: [ PreferencesComponent ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
-      imports: [
+    schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
+    imports: [
         FormsModule,
         TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateFakeLoader
-          }
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
         }),
-      ],
-      providers: [
-        {provide: DomainService, useValue: domainServiceSpy},
-        {provide: UserService, useValue: {}},
-        {provide: InternationalizationService, useValue: internationalizationSpy},
-        {provide: AuthService, useValue: authUserSpy},      ]
-    })
+        PreferencesComponent,
+    ],
+    providers: [
+        { provide: DomainService, useValue: domainServiceSpy },
+        { provide: UserService, useValue: {} },
+        { provide: InternationalizationService, useValue: internationalizationSpy },
+        { provide: AuthService, useValue: authUserSpy },
+    ]
+})
     .compileComponents();
   });
 

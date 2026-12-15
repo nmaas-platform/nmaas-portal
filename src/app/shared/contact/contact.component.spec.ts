@@ -100,28 +100,28 @@ describe('ContactComponent', () => {
     beforeEach(async () => {
 
         await TestBed.configureTestingModule({
-            declarations: [ContactComponent, ModalComponent],
-            imports: [
-                DialogModule,
-                FormioModule,
-                FormsModule,
-                ReactiveFormsModule,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ],
-            providers: [
-                {provide: ReCaptchaV3Service, useValue: recaptchaSpy},
-                {provide: NotificationService, useValue: notificationServiceSpy},
-                {provide: ContactFormService, useValue: contactFormServiceSpy},
-                {provide: AuthService, useValue: authServiceSpy},
-                {provide: InternationalizationService, useValue: langServiceSpy},
-                {provide: ActivatedRoute, useValue: activatedRoute}
-            ]
-        }).compileComponents();
+    imports: [
+        DialogModule,
+        FormioModule,
+        FormsModule,
+        ReactiveFormsModule,
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        ContactComponent, ModalComponent,
+    ],
+    providers: [
+        { provide: ReCaptchaV3Service, useValue: recaptchaSpy },
+        { provide: NotificationService, useValue: notificationServiceSpy },
+        { provide: ContactFormService, useValue: contactFormServiceSpy },
+        { provide: AuthService, useValue: authServiceSpy },
+        { provide: InternationalizationService, useValue: langServiceSpy },
+        { provide: ActivatedRoute, useValue: activatedRoute }
+    ]
+}).compileComponents();
     });
 
     beforeEach(() => {

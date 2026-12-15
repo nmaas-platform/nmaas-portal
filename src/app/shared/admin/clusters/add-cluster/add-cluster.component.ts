@@ -1,5 +1,5 @@
 import {Component, OnInit} from '@angular/core';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {MenuItem} from '@openng/optimus-ui/api';
 import {
     ClusterExtNetwork,
@@ -11,16 +11,22 @@ import {
 import {ClusterManager} from '../../../../model/cluster-manager';
 import {ClusterManagerService} from '../../../../service/cluster-manager.service';
 import {DomainService} from '../../../../service';
-import {DatePipe} from '@angular/common';
+import { DatePipe, KeyValuePipe } from '@angular/common';
 import {Router} from '@angular/router';
 import {AuthService} from '../../../../auth/auth.service';
 import {ToastContainerComponent, ToastMode} from '../../../toast-container/toast-container.component';
+import { Steps } from '@openng/optimus-ui/steps';
+import { FormsModule } from '@angular/forms';
+import { Bind } from '@openng/optimus-ui/bind';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { Textarea } from '@openng/optimus-ui/textarea';
+import { Select } from '@openng/optimus-ui/select';
 
 @Component({
     selector: 'app-add-cluster',
     templateUrl: './add-cluster.component.html',
     styleUrl: './add-cluster.component.css',
-    standalone: false
+    imports: [Steps, FormsModule, Bind, InputText, Textarea, Select, KeyValuePipe, TranslatePipe]
 })
 export class AddClusterComponent implements OnInit {
 

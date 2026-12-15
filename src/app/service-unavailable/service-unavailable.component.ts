@@ -1,15 +1,19 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {TranslateLoader, TranslateService} from '@ngx-translate/core';
+import { TranslateLoader, TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {MonitorService} from '../service/monitor.service';
 import {Router} from '@angular/router';
 import {InternationalizationService} from '../service/internationalization.service';
 import {ServiceUnavailableService} from './service-unavailable.service';
+import { Bind } from '@openng/optimus-ui/bind';
+import { Select } from '@openng/optimus-ui/select';
+import { FormsModule } from '@angular/forms';
+import { PrimeTemplate } from '@openng/optimus-ui/api';
 
 @Component({
     selector: 'app-service-unavailable',
     templateUrl: './service-unavailable.component.html',
     styleUrls: ['./service-unavailable.component.css'],
-    standalone: false
+    imports: [Bind, Select, FormsModule, PrimeTemplate, TranslatePipe]
 })
 export class ServiceUnavailableComponent implements OnInit, OnDestroy {
     private interval;

@@ -4,11 +4,11 @@ import { ModalComponent } from '../../../shared';
 import { ConfigWizardTemplate } from '../../../model';
 import { ConfigFileTemplate } from '../../../model/configfiletemplate';
 import { AppImagesService, AppsService } from '../../../service';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ConfigTemplateService } from '../../../service/configtemplate.service';
 import { ParameterType } from '../../../model/parametertype';
 import { KubernetesTemplate } from '../../../model/kubernetes-template';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ApplicationState } from '../../../model/application-state';
 import { KubernetesChart } from '../../../model/kuberneteschart';
@@ -16,12 +16,28 @@ import { AppStorageVolume } from '../../../model/app-storage-volume';
 import { parseServiceStorageVolumeType, ServiceStorageVolumeType } from '../../../model/service-storage-volume';
 import { AppAccessMethod } from '../../../model/app-access-method';
 import { parseServiceAccessMethodType, ServiceAccessMethodType } from '../../../model/service-access-method';
-import { AbstractControl, ValidatorFn } from '@angular/forms';
+import { AbstractControl, ValidatorFn, FormsModule } from '@angular/forms';
 import { MultiSelect } from '@openng/optimus-ui/multiselect';
-import { MenuItem, SelectItem } from '@openng/optimus-ui/api';
+import { MenuItem, SelectItem, PrimeTemplate } from '@openng/optimus-ui/api';
 import { ApplicationDTO } from '../../../model/application-dto';
 import { ApplicationVersion } from '../../../model/application-version';
 import * as semver from 'semver';
+import { Steps } from '@openng/optimus-ui/steps';
+import { Bind } from '@openng/optimus-ui/bind';
+import { Select } from '@openng/optimus-ui/select';
+import { Tooltip } from '@openng/optimus-ui/tooltip';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { NgClass } from '@angular/common';
+import { AppStaticGlobalDeployParametersEditComponent } from '../app-static-global-deploy-parameters-edit/app-static-global-deploy-parameters-edit.component';
+import { AppStorageVolumeEditComponent } from '../app-storage-volume-edit-component/app-storage-volume-edit.component';
+import { AppAccessMethodEditComponent } from '../app-access-method-edit-component/app-access-method-edit.component';
+import { Textarea } from '@openng/optimus-ui/textarea';
+import { Tabs, TabList, Tab, TabPanels, TabPanel } from '@openng/optimus-ui/tabs';
+import { Ripple } from '@openng/optimus-ui/ripple';
+import { FormBuilderComponent, FormioComponent } from '@formio/angular';
+import { JsonEditComponent } from '../json-edit/json-edit.component';
+import { AppPreviewComponent } from '../app-preview/apppreview.component';
+import { ModalComponent as ModalComponent_1 } from '../../../shared/modal/modal.component';
 
 export function noParameterTypeInControlValueValidator(): ValidatorFn {
 
@@ -41,7 +57,7 @@ export function noParameterTypeInControlValueValidator(): ValidatorFn {
     selector: 'app-appversioncreatewizard',
     templateUrl: './app-version-create-wizard.component.html',
     styleUrls: ['./app-version-create-wizard.component.css'],
-    standalone: false
+    imports: [Steps, Bind, Select, FormsModule, PrimeTemplate, Tooltip, InputText, NgClass, AppStaticGlobalDeployParametersEditComponent, AppStorageVolumeEditComponent, AppAccessMethodEditComponent, Textarea, Tabs, TabList, Ripple, Tab, TabPanels, TabPanel, FormBuilderComponent, JsonEditComponent, FormioComponent, AppPreviewComponent, ModalComponent_1, RouterLink, TranslatePipe]
 })
 export class AppVersionCreateWizardComponent extends BaseComponent implements OnInit, OnDestroy {
 

@@ -1,4 +1,5 @@
 import {Component, OnInit, ViewEncapsulation} from '@angular/core';
+import {RouterOutlet} from '@angular/router';
 import {AppConfigService, ConfigurationService} from './service';
 import {TranslateService} from '@ngx-translate/core';
 import {AuthService} from './auth/auth.service';
@@ -7,13 +8,17 @@ import {ServiceUnavailableService} from './service-unavailable/service-unavailab
 import {IdleTimer} from './auth/idle-timer';
 import {Optimus} from '@openng/optimus-ui/config';
 import {ThemeModeService} from './service/theme-mode.service';
+import {NavbarComponent} from './shared/navbar/navbar.component';
+import {LeftMenuComponent} from './shared/left-menu/left-menu.component';
+import {FooterComponent} from './shared/footer/footer.component';
+import {ToastContainerComponent} from './shared/toast-container/toast-container.component';
 
 @Component({
     selector: 'nmaas-root',
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.css'],
     encapsulation: ViewEncapsulation.None,
-    standalone: false
+    imports: [RouterOutlet, NavbarComponent, LeftMenuComponent, FooterComponent, ToastContainerComponent]
 })
 export class AppComponent {
 

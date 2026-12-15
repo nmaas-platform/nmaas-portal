@@ -1,6 +1,6 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
-import {Router} from '@angular/router';
-import {TranslateService} from '@ngx-translate/core';
+import { Router, RouterLink } from '@angular/router';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {interval, Subscription} from 'rxjs';
 import {AuthService} from '../../auth/auth.service';
 import {DomainService} from '../../service';
@@ -9,12 +9,19 @@ import {ModalNotificationSendComponent} from '../modal/modal-notification-send/m
 import {DatePipe} from '@angular/common';
 import {UserDataService} from '../../service/userdata.service';
 import {ServiceUnavailableService} from '../../service-unavailable/service-unavailable.service';
+import { Bind } from '@openng/optimus-ui/bind';
+import { Popover } from '@openng/optimus-ui/popover';
+import { LoginComponent } from '../login/login.component';
+import { RegistrationComponent } from '../registration/registration.component';
+import { Select } from '@openng/optimus-ui/select';
+import { FormsModule } from '@angular/forms';
+import { PrimeTemplate } from '@openng/optimus-ui/api';
 
 @Component({
     selector: 'app-navbar',
     templateUrl: './navbar.component.html',
     styleUrls: ['./navbar.component.css'],
-    standalone: false
+    imports: [RouterLink, Bind, Popover, LoginComponent, RegistrationComponent, Select, FormsModule, PrimeTemplate, ModalNotificationSendComponent, TranslatePipe]
 })
 export class NavbarComponent implements OnInit {
 

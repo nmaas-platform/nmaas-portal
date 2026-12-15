@@ -6,12 +6,17 @@ import { BaseComponent } from '../../../../shared/common/basecomponent/base.comp
 import {ToastContainerComponent, ToastMode} from '../../../../shared/toast-container/toast-container.component';
 import {UserDataService} from '../../../../service/userdata.service';
 import {DomainService} from '../../../../service';
+import { FormsModule } from '@angular/forms';
+import { Bind } from '@openng/optimus-ui/bind';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { Textarea } from '@openng/optimus-ui/textarea';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-webhook-details',
     templateUrl: './webhook-details.component.html',
     styleUrl: './webhook-details.component.css',
-    standalone: false
+    imports: [FormsModule, Bind, InputText, Textarea, TranslatePipe]
 })
 export class WebhookDetailsComponent extends BaseComponent implements OnInit {
 

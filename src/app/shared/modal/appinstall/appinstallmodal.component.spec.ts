@@ -1,11 +1,10 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+﻿import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {AppInstallModalComponent} from './appinstallmodal.component';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {AppInstanceService, ConfigurationService, DomainService} from '../../../service';
 import {UserDataService} from '../../../service/userdata.service';
 import {of} from 'rxjs';
-import {SharedModule} from '../../shared.module';
 import {ApplicationBase} from '../../../model/application-base';
 import {ApplicationState} from '../../../model/application-state';
 import {Rate} from '../../../model';
@@ -61,27 +60,27 @@ describe('AppInstallmodalComponent', () => {
 
     beforeEach(waitForAsync(() => {
         TestBed.configureTestingModule({
-            declarations: [AppInstallModalComponent],
-            imports: [
-                SharedModule,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ],
-            providers: [
-                {provide: DomainService, useValue: {}},
-                {provide: ConfigurationService, useValue: configurationServiceSpy},
-                {provide: AppInstanceService, useValue: {}},
-                {
-                    provide: UserDataService, useValue: {
-                        selectedDomainId: of(1)
-                    }
-                }
-            ]
-        })
+    imports: [
+
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        AppInstallModalComponent,
+    ],
+    providers: [
+        { provide: DomainService, useValue: {} },
+        { provide: ConfigurationService, useValue: configurationServiceSpy },
+        { provide: AppInstanceService, useValue: {} },
+        {
+            provide: UserDataService, useValue: {
+                selectedDomainId: of(1)
+            }
+        }
+    ]
+})
             .compileComponents();
     }));
 

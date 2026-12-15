@@ -31,7 +31,6 @@ describe('Component: Login', () => {
         }))
 
         TestBed.configureTestingModule({
-    declarations: [LoginComponent, ModalComponent],
     imports: [DialogModule,
         FormsModule,
         ReactiveFormsModule,
@@ -41,7 +40,7 @@ describe('Component: Login', () => {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
+        }), LoginComponent, ModalComponent],
     providers: [
         { provide: AuthService, useValue: {} },
         { provide: ConfigurationService, useValue: configServiceSpy },

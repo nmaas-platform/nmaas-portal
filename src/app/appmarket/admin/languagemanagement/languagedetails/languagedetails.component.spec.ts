@@ -18,8 +18,7 @@ describe('LanguageDetailsComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-    declarations: [LanguageDetailsComponent],
-    imports: [TranslateModule.forRoot(), ToggleSwitchModule,  ReactiveFormsModule, FormsModule, CommonModule],
+    imports: [TranslateModule.forRoot(), ToggleSwitchModule, ReactiveFormsModule, FormsModule, CommonModule, LanguageDetailsComponent],
     providers: [provideRouter([]), InternationalizationService, AppConfigService, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
 })
     .compileComponents();

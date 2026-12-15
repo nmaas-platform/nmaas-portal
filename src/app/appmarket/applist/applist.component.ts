@@ -12,6 +12,7 @@ import {SortableTableDirective} from '../../shared/sortable-column/sortable-tabl
 import {AuthService} from '../../auth/auth.service';
 import {filter, tap} from 'rxjs/operators';
 import {ProfileService} from '../../service/profile.service';
+import { ApplicationsViewComponent } from '../../shared/applications/applications.component';
 
 @Component({
     selector: 'nmaas-applications',
@@ -19,7 +20,7 @@ import {ProfileService} from '../../service/profile.service';
     styleUrls: [],
     encapsulation: ViewEncapsulation.None,
     providers: [AppsService, AppSubscriptionsService, SortService, SortableTableDirective, SortableColumnComponent],
-    standalone: false
+    imports: [ApplicationsViewComponent]
 })
 export class AppListComponent implements OnInit, OnDestroy {
 

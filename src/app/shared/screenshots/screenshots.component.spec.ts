@@ -1,10 +1,9 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+﻿import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {ScreenshotsComponent} from './screenshots.component';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {AppsService} from '../../service';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import {PipesModule} from '../../pipe/pipes.module';
 import createSpyObj = jasmine.createSpyObj;
 import {of} from 'rxjs';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
@@ -27,17 +26,14 @@ describe('ScreenshotsComponent', () => {
         appsServiceSpy.getAppScreenshotsByUrl.and.returnValue(of([]))
 
         TestBed.configureTestingModule({
-    declarations: [
-        ScreenshotsComponent,
-    ],
-    imports: [PipesModule,
+    imports: [
         TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
         }),
-        CarouselModule],
+        CarouselModule, ScreenshotsComponent],
     providers: [
         { provide: AppsService, useValue: appsServiceSpy },
         provideHttpClient(withInterceptorsFromDi()),

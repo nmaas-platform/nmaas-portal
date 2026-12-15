@@ -2,12 +2,14 @@ import {Component, Input, OnChanges, OnInit, SimpleChanges} from '@angular/core'
 import {SSHKeyService} from '../../../service/sshkey.service';
 import {Observable} from 'rxjs';
 import {SSHKeyView} from '../../../model/sshkey-view';
+import { NewSshKeyComponent } from '../new-ssh-key/new-ssh-key.component';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'nmaas-ssh-keys',
     templateUrl: './ssh-keys.component.html',
     styleUrls: ['./ssh-keys.component.css'],
-    standalone: false
+    imports: [NewSshKeyComponent, TranslatePipe]
 })
 export class SshKeysComponent implements OnInit, OnChanges {
 

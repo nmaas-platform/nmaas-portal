@@ -1,4 +1,4 @@
-
+﻿
 import {throwError as observableThrowError,  Observable } from 'rxjs';
 import { Domain } from '../model/domain';
 import { Registration } from '../model/registration';
@@ -7,7 +7,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import {catchError, debounceTime} from 'rxjs/operators';
 
-@Injectable()
+@Injectable({providedIn: 'root'})
 export class RegistrationService {
 
   static readonly headers = new HttpHeaders({'Content-Type': 'application/json', 'Accept': 'application/json'});

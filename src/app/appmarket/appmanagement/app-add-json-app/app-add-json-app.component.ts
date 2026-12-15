@@ -2,12 +2,18 @@ import {Component, ViewChild} from '@angular/core';
 import {ModalComponent} from '../../../shared';
 import {AppsService} from '../../../service';
 import {Router} from '@angular/router';
+import { ModalComponent as ModalComponent_1 } from '../../../shared/modal/modal.component';
+import { Bind } from '@openng/optimus-ui/bind';
+import { FileUpload } from '@openng/optimus-ui/fileupload';
+import { FormsModule } from '@angular/forms';
+import { Textarea } from '@openng/optimus-ui/textarea';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-app-add-json-app',
     templateUrl: './app-add-json-app.component.html',
     styleUrls: ['./app-add-json-app.component.css'],
-    standalone: false
+    imports: [ModalComponent_1, Bind, FileUpload, FormsModule, Textarea, TranslatePipe]
 })
 export class AppAddJsonAppComponent {
 

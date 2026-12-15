@@ -2,13 +2,14 @@ import {Component, EventEmitter, OnInit, Input, Output, ViewEncapsulation, OnCha
 
 import {AppsService} from '../../service';
 import {Rate} from '../../model';
+import { NgClass, DecimalPipe } from '@angular/common';
 
 @Component({
     selector: 'rate',
     templateUrl: './rate.component.html',
     styleUrls: ['../rating-extended/rating-extended.component.css'],
     encapsulation: ViewEncapsulation.None,
-    standalone: false
+    imports: [NgClass, DecimalPipe]
 })
 export class RateComponent implements OnInit, OnChanges {
 

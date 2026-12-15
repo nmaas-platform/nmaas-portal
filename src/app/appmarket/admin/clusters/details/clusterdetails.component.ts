@@ -4,12 +4,13 @@ import {Cluster} from '../../../../model/cluster';
 import {ClusterService} from '../../../../service/cluster.service';
 import {ActivatedRoute, Router} from '@angular/router';
 import {ComponentMode} from '../../../../shared';
+import { ClusterDetailsComponent as ClusterDetailsComponent_1 } from '../../../../shared/admin/clusters/details/clusterdetails.component';
 
 @Component({
     selector: 'app-clusterdetails',
     templateUrl: './clusterdetails.component.html',
     styleUrls: [],
-    standalone: false
+    imports: [ClusterDetailsComponent_1]
 })
 export class ClusterDetailsComponent extends BaseComponent implements OnInit {
     public cluster: Cluster;

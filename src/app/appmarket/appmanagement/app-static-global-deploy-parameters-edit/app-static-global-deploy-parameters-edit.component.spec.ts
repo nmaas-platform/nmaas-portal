@@ -17,18 +17,18 @@ describe('AppStaticGlobalDeployParametersEditComponent', () => {
 
     beforeEach(waitForAsync(() => {
         TestBed.configureTestingModule({
-            declarations: [AppStaticGlobalDeployParametersEditComponent],
-            imports: [
-                FormsModule,
-                ReactiveFormsModule,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                })
-            ]
-        })
+    imports: [
+        FormsModule,
+        ReactiveFormsModule,
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        AppStaticGlobalDeployParametersEditComponent
+    ]
+})
             .compileComponents();
     }));
 

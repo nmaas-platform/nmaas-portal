@@ -1,11 +1,13 @@
 import {Component, EventEmitter, Input, Output, ViewChild} from '@angular/core';
 import {ModalComponent} from '../../../../shared';
+import { ModalComponent as ModalComponent_1 } from '../../../../shared/modal/modal.component';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'nmaas-removal-confirmation-modal',
     templateUrl: './removal-confirmation-modal.component.html',
     styleUrls: [],
-    standalone: false
+    imports: [ModalComponent_1, TranslatePipe]
 })
 export class RemovalConfirmationModalComponent {
 

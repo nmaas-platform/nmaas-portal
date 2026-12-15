@@ -22,21 +22,21 @@ describe('PolicySubpageComponent', () => {
     contentDisplayServiceSpy.getContent.and.returnValue(of({}))
 
     TestBed.configureTestingModule({
-      declarations: [ PolicySubpageComponent ],
-      imports: [
+    imports: [
         RouterLink,
         TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateFakeLoader
-          }
-        })
-      ],
-      providers: [
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        PolicySubpageComponent
+    ],
+    providers: [
         provideRouter([]),
-        {provide: ContentDisplayService, useValue: contentDisplayServiceSpy}
-      ]
-    })
+        { provide: ContentDisplayService, useValue: contentDisplayServiceSpy }
+    ]
+})
         .compileComponents();
   }));
 

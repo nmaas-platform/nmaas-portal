@@ -15,16 +15,28 @@ import { UserDataService } from '../../../service/userdata.service';
 import { AuthService } from '../../../auth/auth.service';
 
 import { Router } from '@angular/router';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { PaginationSettings, OptimusLazyLoadEvent } from '../../../service/page';
 import {ModalComponent} from '../../modal';
+import { Bind } from '@openng/optimus-ui/bind';
+import { IconField } from '@openng/optimus-ui/iconfield';
+import { FormsModule } from '@angular/forms';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { InputIcon } from '@openng/optimus-ui/inputicon';
+import { TableModule } from '@openng/optimus-ui/table';
+import { PrimeTemplate } from '@openng/optimus-ui/api';
+import { RolesDirective } from '../../../directive/roles.directive';
+import { RolesExcludedDirective } from '../../../directive/roles-exluded.directive';
+import { Select } from '@openng/optimus-ui/select';
+import { NgClass } from '@angular/common';
+import { ModalComponent as ModalComponent_1 } from '../../modal/modal.component';
 
 
 @Component({
     selector: 'user-domain-list',
     templateUrl: './user-domain-list.component.html',
     styleUrl: './user-domain-list.component.css',
-    standalone: false
+    imports: [Bind, IconField, FormsModule, InputText, InputIcon, TableModule, PrimeTemplate, RolesDirective, RolesExcludedDirective, Select, NgClass, ModalComponent_1, TranslatePipe]
 })
 export class UserDomainListComponent extends BaseComponent implements OnInit, OnDestroy {
   public users_item_number_key = 'NUMBER_OF_USERS_ITEM_KEY';

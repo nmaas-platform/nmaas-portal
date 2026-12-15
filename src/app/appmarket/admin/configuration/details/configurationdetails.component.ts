@@ -7,7 +7,13 @@ import {InternationalizationService} from '../../../../service/internationalizat
 import {Language} from '../../../../model/language';
 import {ToastContainerComponent, ToastMode} from '../../../../shared/toast-container/toast-container.component';
 import {Domain} from '../../../../model/domain';
-import {TranslateService} from '@ngx-translate/core';
+import { Bind } from '@openng/optimus-ui/bind';
+import { Tabs, TabList, Tab, TabPanels, TabPanel } from '@openng/optimus-ui/tabs';
+import { Ripple } from '@openng/optimus-ui/ripple';
+import { FormsModule } from '@angular/forms';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { ClusterDetailsComponent } from '../../clusters/details/clusterdetails.component';
+import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 
 
 
@@ -15,7 +21,7 @@ import {TranslateService} from '@ngx-translate/core';
     selector: 'app-configurationdetails',
     templateUrl: './configurationdetails.component.html',
     styleUrls: ['./configurationdetails.component.css'],
-    standalone: false
+    imports: [Bind, Tabs, TabList, Ripple, Tab, TabPanels, TabPanel, FormsModule, InputText, ClusterDetailsComponent, TranslatePipe]
 })
 export class ConfigurationDetailsComponent extends BaseComponent implements OnInit {
 
