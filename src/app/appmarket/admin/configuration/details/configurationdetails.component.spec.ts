@@ -87,11 +87,62 @@ describe('ConfigurationDetailsComponent', () => {
         fixture.detectChanges();
         await fixture.whenStable();
         fixture.detectChanges();
-        const toggleEl = fixture.debugElement.query(By.css('p-toggleswitch'));
+        const toggleEl = fixture.debugElement.query(By.css('p-toggleswitch#showChangelog'));
         expect(toggleEl).toBeTruthy();
         expect(component.configuration.showChangelog).toBe(false);
         toggleEl.nativeElement.click();
         fixture.detectChanges();
         expect(component.configuration.showChangelog).toBe(true);
+    });
+
+    it('should not render content textareas when custom pages are not enabled', async () => {
+        fixture.detectChanges();
+        await fixture.whenStable();
+        fixture.detectChanges();
+        expect(fixture.debugElement.query(By.css('textarea#landingPageContent'))).toBeFalsy();
+        expect(fixture.debugElement.query(By.css('textarea#aboutPageContent'))).toBeFalsy();
+    });
+
+    it('should prefill example content when custom landing page is enabled', async () => {
+        fixture.detectChanges();
+        await fixture.whenStable();
+        fixture.detectChanges();
+        expect(component.configuration.landingPageContent).toBeFalsy();
+        const toggleEl = fixture.debugElement.query(By.css('p-toggleswitch#enableCustomLandingPage'));
+        toggleEl.nativeElement.click();
+        fixture.detectChanges();
+        await fixture.whenStable();
+        fixture.detectChanges();
+        expect(component.configuration.enableCustomLandingPage).toBe(true);
+        expect(component.configuration.landingPageContent).toBe(component.defaultLandingPageContent);
+        const landingTextarea = fixture.debugElement.query(By.css('textarea#landingPageContent'));
+        expect(landingTextarea).toBeTruthy();
+    });
+
+    it('should prefill example content when custom about page is enabled', async () => {
+        fixture.detectChanges();
+        await fixture.whenStable();
+        fixture.detectChanges();
+        expect(component.configuration.aboutPageContent).toBeFalsy();
+        const toggleEl = fixture.debugElement.query(By.css('p-toggleswitch#enableCustomAboutPage'));
+        toggleEl.nativeElement.click();
+        fixture.detectChanges();
+        await fixture.whenStable();
+        fixture.detectChanges();
+        expect(component.configuration.enableCustomAboutPage).toBe(true);
+        expect(component.configuration.aboutPageContent).toBe(component.defaultAboutPageContent);
+        const aboutTextarea = fixture.debugElement.query(By.css('textarea#aboutPageContent'));
+        expect(aboutTextarea).toBeTruthy();
+    });
+
+    it('should not overwrite existing content when custom landing page is enabled', async () => {
+        fixture.detectChanges();
+        await fixture.whenStable();
+        fixture.detectChanges();
+        component.configuration.landingPageContent = '<p>existing</p>';
+        const toggleEl = fixture.debugElement.query(By.css('p-toggleswitch#enableCustomLandingPage'));
+        toggleEl.nativeElement.click();
+        fixture.detectChanges();
+        expect(component.configuration.landingPageContent).toBe('<p>existing</p>');
     });
 });

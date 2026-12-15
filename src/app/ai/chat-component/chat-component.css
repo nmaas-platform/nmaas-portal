@@ -15,6 +15,14 @@
     background: var(--p-surface-100, #fafafa);
 }
 
+.chat-empty-state {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+}
+
 .model-info {
     display: flex;
     align-items: center;
@@ -87,7 +95,7 @@
     outline: none;
 }
 
-.chat-input button {
+.chat-input .send-btn {
     padding: 10px 20px;
     border: none;
     border-radius: 20px;
@@ -95,6 +103,78 @@
     color: #fff;
     cursor: pointer;
 }
+
+.chat-input .send-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.chat-input .clear-history {
+    flex-shrink: 0;
+    align-self: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    /* portal .btn-secondary recipe - tokens flip with dark mode */
+    background: var(--p-primary-500);
+    color: var(--p-text-100);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chat-input .clear-history:hover:not(:disabled) {
+    /* portal .btn-danger recipe */
+    background: var(--p-danger-500);
+    color: var(--p-text-100);
+}
+
+.chat-input .clear-history:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.chat-input input:disabled {
+    opacity: 0.7;
+}
+
+.typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 14px 18px;
+}
+
+.typing-indicator .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--p-primary-300, #3767BE);
+    animation: typing-bounce 1.2s infinite ease-in-out;
+}
+
+.typing-indicator .dot:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.typing-indicator .dot:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes typing-bounce {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+    30% {
+        transform: translateY(-6px);
+        opacity: 1;
+    }
+}
+
 .bubble ::ng-deep table {
     border-collapse: collapse;
     width: 100%;

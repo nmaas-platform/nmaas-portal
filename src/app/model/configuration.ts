@@ -20,4 +20,8 @@ export class Configuration {
     public aboutPageContent: string;
     public showChangelog: boolean;
     public chatEnabled: boolean;
+    public chatUserMcpEnabled: boolean;
+    public chatUserMcpServersLimit: number;
+    public enableCustomLandingPage: boolean;
+    public enableCustomAboutPage: boolean;
 }

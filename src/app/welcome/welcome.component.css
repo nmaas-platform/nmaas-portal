@@ -139,9 +139,3 @@ html, body {
 .panel+.panel{
 	margin: 0;
 }
-
-.custom-landing-content{
-	padding: 5% 10%;
-	min-height: 60vh;
-	color: var(--p-text-0);
-}
