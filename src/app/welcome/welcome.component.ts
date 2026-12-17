@@ -35,8 +35,8 @@ export class WelcomeComponent implements OnInit, AfterViewChecked, AfterContentC
                 private readonly route: ActivatedRoute,
                 private readonly recaptcha: RecaptchaVisibilityService,
                 private configurationService: ConfigurationService,
-                private sanitizer: DomSanitizer,) {
-                private readonly authService: AuthService,) {
+                private sanitizer: DomSanitizer,
+                private readonly authService: AuthService) {
         this.route.queryParams.subscribe(params => {
             console.log(params)
             if (params.logout !== undefined) {

@@ -7,7 +7,8 @@ import { ChatComponent } from './chat-component';
 import { ChatService, ChatHistoryResponse, ChatResponse } from '../../service/chat-service';
 import { LlmConfigService, UserLlmConfigStatus } from '../../service/llm-config-service';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
-import { ConfirmationService } from 'primeng/api';
+import { MarkdownModule } from 'ngx-markdown';
+import { ConfirmationService } from '@openng/optimus-ui/api';
 import { of, Subject } from 'rxjs';
 import createSpyObj = jasmine.createSpyObj;
 import { FormsModule } from '@angular/forms';
@@ -24,7 +25,7 @@ describe('ChatComponent', () => {
   let fixture: ComponentFixture<ChatComponent>;
   let chatServiceSpy: jasmine.SpyObj<ChatService>;
   let llmConfigServiceSpy: jasmine.SpyObj<LlmConfigService>;
-  let confirmationServiceSpy: jasmine.SpyObj<ConfirmationService>;
+  let confirmSpy: jasmine.Spy;
 
   const unconfiguredStatus: UserLlmConfigStatus = {
     configured: false,
@@ -60,12 +61,12 @@ describe('ChatComponent', () => {
     chatServiceSpy.clearHistory.and.returnValue(of(undefined));
     llmConfigServiceSpy = createSpyObj('LlmConfigService', ['getStatus']);
     llmConfigServiceSpy.getStatus.and.returnValue(of(unconfiguredStatus));
-    confirmationServiceSpy = createSpyObj('ConfirmationService', ['confirm']);
 
     TestBed.configureTestingModule({
-      declarations: [ChatComponent],
       imports: [
+        ChatComponent,
         FormsModule,
+        MarkdownModule.forRoot(),
         RouterTestingModule,
         TranslateModule.forRoot({
           loader: {
@@ -77,11 +78,13 @@ describe('ChatComponent', () => {
       providers: [
         { provide: ChatService, useValue: chatServiceSpy },
         { provide: LlmConfigService, useValue: llmConfigServiceSpy },
-        { provide: ConfirmationService, useValue: confirmationServiceSpy }
+        ConfirmationService
       ],
       schemas: [NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA]
     })
     .compileComponents();
+
+    confirmSpy = spyOn(TestBed.inject(ConfirmationService), 'confirm');
   }));
 
   beforeEach(() => {
@@ -228,18 +231,18 @@ describe('ChatComponent', () => {
     fixture.detectChanges();
     expect(component.messages.length).toBe(1);
 
-    confirmationServiceSpy.confirm.and.callFake((options: any) => options.accept());
+    confirmSpy.and.callFake((options: any) => options.accept());
 
     component.confirmClearHistory();
     fixture.detectChanges();
 
-    expect(confirmationServiceSpy.confirm).toHaveBeenCalled();
+    expect(confirmSpy).toHaveBeenCalled();
     expect(chatServiceSpy.clearHistory).toHaveBeenCalled();
     expect(component.messages.length).toBe(0);
   });
 
   it('should not clear history when confirmation is rejected', () => {
-    confirmationServiceSpy.confirm.and.callFake((options: any) => options.reject ? options.reject() : undefined);
+    confirmSpy.and.callFake((options: any) => options.reject ? options.reject() : undefined);
 
     component.confirmClearHistory();
 

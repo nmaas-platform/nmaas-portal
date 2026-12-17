@@ -1,6 +1,11 @@
 import {Component, OnInit} from '@angular/core';
-import {ConfirmationService} from 'primeng/api';
-import {TranslateService} from '@ngx-translate/core';
+import {FormsModule} from '@angular/forms';
+import {ConfirmationService} from '@openng/optimus-ui/api';
+import {Checkbox} from '@openng/optimus-ui/checkbox';
+import {ConfirmDialog} from '@openng/optimus-ui/confirmdialog';
+import {InputText} from '@openng/optimus-ui/inputtext';
+import {Select} from '@openng/optimus-ui/select';
+import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 
 import {BaseComponent} from '../../common/basecomponent/base.component';
 import {ComponentMode} from '../../common/componentmode';
@@ -25,7 +30,7 @@ export const AI_MODEL_SETTINGS_ANCHOR_ID = 'ai-model-settings';
     selector: 'app-ai-model-settings',
     templateUrl: './ai-model-settings.component.html',
     styleUrls: ['./ai-model-settings.component.css'],
-    standalone: false
+    imports: [FormsModule, TranslatePipe, Checkbox, ConfirmDialog, InputText, Select]
 })
 export class AiModelSettingsComponent extends BaseComponent implements OnInit {
     private static readonly MODEL_PROBE_VALUE = 'list-models';

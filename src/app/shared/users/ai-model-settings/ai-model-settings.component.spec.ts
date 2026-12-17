@@ -10,11 +10,11 @@ import { of, throwError } from 'rxjs';
 import createSpyObj = jasmine.createSpyObj;
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FormsModule } from '@angular/forms';
-import { SelectModule } from 'primeng/select';
-import { CheckboxModule } from 'primeng/checkbox';
-import { InputTextModule } from 'primeng/inputtext';
-import { ConfirmDialogModule } from 'primeng/confirmdialog';
-import { ConfirmationService, MessageService } from 'primeng/api';
+import { Select } from '@openng/optimus-ui/select';
+import { Checkbox } from '@openng/optimus-ui/checkbox';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { ConfirmDialog } from '@openng/optimus-ui/confirmdialog';
+import { ConfirmationService, MessageService } from '@openng/optimus-ui/api';
 import { ComponentMode } from '../../common/componentmode';
 
 class TranslateFakeLoader implements TranslateLoader {
@@ -89,14 +89,14 @@ describe('AiModelSettingsComponent', () => {
         configurationServiceSpy.getConfiguration.and.returnValue(of({ chatEnabled: true } as Configuration));
 
         TestBed.configureTestingModule({
-            declarations: [AiModelSettingsComponent],
             imports: [
+                AiModelSettingsComponent,
                 FormsModule,
                 BrowserAnimationsModule,
-                SelectModule,
-                CheckboxModule,
-                InputTextModule,
-                ConfirmDialogModule,
+                Select,
+                Checkbox,
+                InputText,
+                ConfirmDialog,
                 TranslateModule.forRoot({
                     loader: {
                         provide: TranslateLoader,

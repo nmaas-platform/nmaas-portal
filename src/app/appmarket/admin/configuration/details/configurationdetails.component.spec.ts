@@ -11,8 +11,8 @@ import {InternationalizationService} from '../../../../service/internationalizat
 import createSpyObj = jasmine.createSpyObj;
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import {ToastContainerComponent} from '../../../../shared/toast-container/toast-container.component';
-import {ToggleSwitchModule} from 'primeng/toggleswitch';
-import {TextareaModule} from 'primeng/textarea';
+import {ToggleSwitch} from '@openng/optimus-ui/toggleswitch';
+import {Textarea} from '@openng/optimus-ui/textarea';
 import {By} from '@angular/platform-browser';
 
 class TranslateFakeLoader implements TranslateLoader {
@@ -51,8 +51,8 @@ describe('ConfigurationDetailsComponent', () => {
         TestBed.configureTestingModule({
     imports: [
         FormsModule,
-        ToggleSwitchModule,
-        TextareaModule,
+        ToggleSwitch,
+        Textarea,
         TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,

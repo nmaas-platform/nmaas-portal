@@ -14,12 +14,14 @@ import { PreferencesComponent } from '../../shared/users/preferences/preferences
 import { UserPrivilegesComponent } from '../../shared/users/privileges/userprivileges.component';
 import { SshKeysComponent } from '../../shared/users/ssh-keys/ssh-keys.component';
 import { AccessTokensComponent } from '../../shared/users/access-token/access-tokens.component';
+import { AiModelSettingsComponent } from '../../shared/users/ai-model-settings/ai-model-settings.component';
+import { McpServersComponent } from '../../shared/users/mcp-servers/mcp-servers.component';
 
 @Component({
     selector: 'app-profile',
     templateUrl: './profile.component.html',
     styleUrls: ['./profile.component.css'],
-    imports: [UserDetailsComponent, PreferencesComponent, UserPrivilegesComponent, SshKeysComponent, AccessTokensComponent, TranslatePipe]
+    imports: [UserDetailsComponent, PreferencesComponent, UserPrivilegesComponent, SshKeysComponent, AccessTokensComponent, AiModelSettingsComponent, McpServersComponent, TranslatePipe]
 })
 export class ProfileComponent extends BaseComponent implements OnInit {
 
@@ -32,7 +34,6 @@ export class ProfileComponent extends BaseComponent implements OnInit {
   public userPreferencesMode: ComponentMode = ComponentMode.VIEW;
 
   constructor(protected profileService: ProfileService,
-              public userService: UserService) {
               private translate: TranslateService,
               private contentService: ContentDisplayService,
               private router: Router,

@@ -1,5 +1,9 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
-import {TranslateService} from '@ngx-translate/core';
+import {NgTemplateOutlet} from '@angular/common';
+import {FormsModule} from '@angular/forms';
+import {Checkbox} from '@openng/optimus-ui/checkbox';
+import {InputText} from '@openng/optimus-ui/inputtext';
+import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 
 import {BaseComponent} from '../../common/basecomponent/base.component';
 import {ModalComponent} from '../../modal';
@@ -24,7 +28,7 @@ export const MCP_SERVERS_ANCHOR_ID = 'mcp-servers';
     selector: 'app-mcp-servers',
     templateUrl: './mcp-servers.component.html',
     styleUrls: ['./mcp-servers.component.css'],
-    standalone: false
+    imports: [NgTemplateOutlet, FormsModule, TranslatePipe, Checkbox, InputText, ModalComponent]
 })
 export class McpServersComponent extends BaseComponent implements OnInit {
 

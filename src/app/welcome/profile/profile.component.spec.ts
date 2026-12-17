@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {ProfileComponent} from './profile.component';
 import {Component} from '@angular/core';
-import {provideRouter} from '@angular/router';
+import {ActivatedRoute, provideRouter} from '@angular/router';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {UserService} from '../../service';
 import {AuthService} from '../../auth/auth.service';
@@ -71,6 +71,7 @@ describe('ProfileComponent', () => {
     ],
     providers: [
         provideRouter([]),
+        { provide: ActivatedRoute, useValue: {fragment: fragmentSubject.asObservable()} },
         { provide: UserService, useValue: {} },
         { provide: AuthService, useValue: authServiceSpy },
         { provide: ProfileService, useValue: profileServiceSpy },

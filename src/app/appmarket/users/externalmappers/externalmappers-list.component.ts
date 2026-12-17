@@ -1,8 +1,13 @@
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {debounceTime, Subscription} from 'rxjs';
-import {TranslateService} from '@ngx-translate/core';
-import {Menu} from 'primeng/menu';
-import {MenuItem} from 'primeng/api';
+import {FormsModule} from '@angular/forms';
+import {TranslatePipe, TranslateService} from '@ngx-translate/core';
+import {MenuItem, PrimeTemplate} from '@openng/optimus-ui/api';
+import {IconField} from '@openng/optimus-ui/iconfield';
+import {InputIcon} from '@openng/optimus-ui/inputicon';
+import {InputText} from '@openng/optimus-ui/inputtext';
+import {Menu} from '@openng/optimus-ui/menu';
+import {TableModule} from '@openng/optimus-ui/table';
 
 import {ModalComponent} from '../../../shared';
 import {ToastContainerComponent, ToastMode} from '../../../shared/toast-container/toast-container.component';
@@ -23,7 +28,7 @@ import {UserDataService} from '../../../service/userdata.service';
     selector: 'app-externalmappers-list',
     templateUrl: './externalmappers-list.component.html',
     styleUrl: './externalmappers-list.component.css',
-    standalone: false
+    imports: [FormsModule, TranslatePipe, PrimeTemplate, IconField, InputIcon, InputText, Menu, TableModule, ModalComponent]
 })
 export class ExternalMappersListComponent implements OnInit, OnDestroy {
 

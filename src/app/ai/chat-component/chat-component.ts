@@ -1,7 +1,13 @@
 import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
-import {Router} from '@angular/router';
-import {TranslateService} from '@ngx-translate/core';
-import {ConfirmationService} from 'primeng/api';
+import {Router, RouterLink} from '@angular/router';
+import {NgForOf, NgIf} from '@angular/common';
+import {FormsModule} from '@angular/forms';
+import {TranslatePipe, TranslateService} from '@ngx-translate/core';
+import {MarkdownComponent} from 'ngx-markdown';
+import {ConfirmationService} from '@openng/optimus-ui/api';
+import {Button} from '@openng/optimus-ui/button';
+import {ConfirmDialog} from '@openng/optimus-ui/confirmdialog';
+import {Tooltip} from '@openng/optimus-ui/tooltip';
 import {ChatService} from '../../service/chat-service';
 import {LlmConfigService, UserLlmConfigStatus} from '../../service/llm-config-service';
 import {AI_MODEL_SETTINGS_ANCHOR_ID} from '../../shared/users/ai-model-settings/ai-model-settings.component';
@@ -10,7 +16,7 @@ import {AI_MODEL_SETTINGS_ANCHOR_ID} from '../../shared/users/ai-model-settings/
     selector: 'app-chat',
     templateUrl: './chat-component.html',
     styleUrls: ['./chat-component.css'],
-    standalone: false
+    imports: [NgForOf, NgIf, FormsModule, RouterLink, TranslatePipe, MarkdownComponent, Button, ConfirmDialog, Tooltip]
 })
 export class ChatComponent implements OnInit {
     messages: { text: string; fromUser: boolean; isError?: boolean }[] = [];

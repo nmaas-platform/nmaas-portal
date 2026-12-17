@@ -1,5 +1,3 @@
-import { Route } from '@angular/router';
-
 import { Route, Router } from '@angular/router';
 import { inject } from '@angular/core';
 import {catchError, map, of} from 'rxjs';

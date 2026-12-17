@@ -12,6 +12,8 @@ import { Tabs, TabList, Tab, TabPanels, TabPanel } from '@openng/optimus-ui/tabs
 import { Ripple } from '@openng/optimus-ui/ripple';
 import { FormsModule } from '@angular/forms';
 import { InputText } from '@openng/optimus-ui/inputtext';
+import { Textarea } from '@openng/optimus-ui/textarea';
+import { ToggleSwitch } from '@openng/optimus-ui/toggleswitch';
 import { ClusterDetailsComponent } from '../../clusters/details/clusterdetails.component';
 import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 
@@ -21,7 +23,7 @@ import {TranslatePipe, TranslateService} from '@ngx-translate/core';
     selector: 'app-configurationdetails',
     templateUrl: './configurationdetails.component.html',
     styleUrls: ['./configurationdetails.component.css'],
-    imports: [Bind, Tabs, TabList, Ripple, Tab, TabPanels, TabPanel, FormsModule, InputText, ClusterDetailsComponent, TranslatePipe]
+    imports: [Bind, Tabs, TabList, Ripple, Tab, TabPanels, TabPanel, FormsModule, InputText, Textarea, ToggleSwitch, ClusterDetailsComponent, TranslatePipe]
 })
 export class ConfigurationDetailsComponent extends BaseComponent implements OnInit {
 

@@ -10,10 +10,9 @@ import { of, throwError } from 'rxjs';
 import createSpyObj = jasmine.createSpyObj;
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FormsModule } from '@angular/forms';
-import { CheckboxModule } from 'primeng/checkbox';
-import { InputTextModule } from 'primeng/inputtext';
-import { DialogModule } from 'primeng/dialog';
-import { MessageService } from 'primeng/api';
+import { Checkbox } from '@openng/optimus-ui/checkbox';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { MessageService } from '@openng/optimus-ui/api';
 import { ModalComponent } from '../../modal';
 import { ToastMode } from '../../toast-container/toast-container.component';
 
@@ -76,13 +75,13 @@ describe('McpServersComponent', () => {
         configurationServiceSpy.getConfiguration.and.returnValue(of({ chatEnabled: true } as Configuration));
 
         TestBed.configureTestingModule({
-            declarations: [McpServersComponent, ModalComponent],
             imports: [
+                McpServersComponent,
+                ModalComponent,
                 FormsModule,
                 BrowserAnimationsModule,
-                CheckboxModule,
-                InputTextModule,
-                DialogModule,
+                Checkbox,
+                InputText,
                 TranslateModule.forRoot({
                     loader: {
                         provide: TranslateLoader,

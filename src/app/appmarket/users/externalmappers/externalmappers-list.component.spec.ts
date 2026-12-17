@@ -52,8 +52,8 @@ describe('ExternalMappersListComponent', () => {
     domainServiceSpy.getGlobalDomainId.and.returnValue(1);
     mockToast = jasmine.createSpyObj('ToastContainerComponent', ['show']);
     await TestBed.configureTestingModule({
-      declarations: [ExternalMappersListComponent],
       imports: [
+        ExternalMappersListComponent,
         FormsModule,
         TranslateModule.forRoot({
           loader: {
@@ -70,11 +70,6 @@ describe('ExternalMappersListComponent', () => {
         {provide: DomainService, useValue: domainServiceSpy},
       ]
     })
-      .overrideComponent(ExternalMappersListComponent, {
-        set: {
-          providers: [],
-        }
-      })
       .compileComponents();
 
     fixture = TestBed.createComponent(ExternalMappersListComponent);
