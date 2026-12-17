@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 
 import { AppnavigatorComponent } from './appnavigator.component';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
@@ -41,5 +42,10 @@ describe('AppnavigatorComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should apply full width to the steps host element', () => {
+    const stepsHost = fixture.debugElement.query(By.css('p-steps')).nativeElement as HTMLElement;
+    expect(stepsHost.style.width).toBe('100%');
   });
 });
