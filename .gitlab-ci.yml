@@ -46,7 +46,7 @@ build_and_push_latest_image:
 
 build_and_push_develop_image:
   stage: build
-  image: docker:29.9.3
+  image: docker:29.10.2
   only:
     - /-develop$/
   before_script:
