@@ -3,13 +3,17 @@ import {PodLogs} from '../../../model/pod-logs';
 import {AppLogsService} from '../../../service/app-logs.service';
 import {PodInfo} from '../../../model/podinfo';
 import {ActivatedRoute} from '@angular/router';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { Bind } from '@openng/optimus-ui/bind';
+import { Select } from '@openng/optimus-ui/select';
+import { FormsModule } from '@angular/forms';
+import { PrimeTemplate } from '@openng/optimus-ui/api';
 
 @Component({
     selector: 'app-log-access',
     templateUrl: './app-log-access.component.html',
     styleUrls: ['./app-log-access.component.css'],
-    standalone: false
+    imports: [Bind, Select, FormsModule, PrimeTemplate, TranslatePipe]
 })
 export class AppLogAccessComponent implements OnInit, AfterViewChecked {
     public appInstanceId: number;
@@ -27,11 +31,11 @@ export class AppLogAccessComponent implements OnInit, AfterViewChecked {
 
     public blobUrl;
 
-    @ViewChild('terminal', {static: false}) private terminalElement: ElementRef;
+    @ViewChild('terminal', {static: false}) private readonly terminalElement: ElementRef;
 
-    constructor(private logService: AppLogsService,
-                private route: ActivatedRoute,
-                private  translate: TranslateService) {
+    constructor(private readonly logService: AppLogsService,
+                private readonly route: ActivatedRoute,
+                private readonly translate: TranslateService) {
     }
 
     ngOnInit(): void {
@@ -62,14 +66,14 @@ export class AppLogAccessComponent implements OnInit, AfterViewChecked {
     downloadLogs(podName: string, lines: string[]): void {
         const content = lines.join('\n');
         const blob = new Blob([content], {type: 'text/plain'})
-        this.blobUrl = window.URL.createObjectURL(blob);
+        this.blobUrl = globalThis.URL.createObjectURL(blob);
         const a = document.createElement('a');
         document.body.appendChild(a);
         a.setAttribute('style', 'display: none');
         a.href = this.blobUrl;
         a.download = `${podName}.txt`
         a.click();
-        window.URL.revokeObjectURL(this.blobUrl);
+        globalThis.URL.revokeObjectURL(this.blobUrl);
         a.remove();
     }
 
@@ -99,12 +103,10 @@ export class AppLogAccessComponent implements OnInit, AfterViewChecked {
     }
 
     scrollToBottom(): void {
-        try {
-            if (!this.scrolledToBottom) {
-                this.terminalElement.nativeElement.scrollTop = this.terminalElement.nativeElement.scrollHeight;
-                this.scrolledToBottom = true;
-            }
-        } catch (_) {}
+        if (!this.scrolledToBottom && this.terminalElement) {
+            this.terminalElement.nativeElement.scrollTop = this.terminalElement.nativeElement.scrollHeight;
+            this.scrolledToBottom = true;
+        }
     }
 
     selectLimit(event: any): void {

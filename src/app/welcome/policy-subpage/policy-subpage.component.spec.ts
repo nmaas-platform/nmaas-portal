@@ -2,7 +2,7 @@ import {ComponentFixture, TestBed, waitForAsync} from '@angular/core/testing';
 
 import {ContentDisplayService} from '../../service/content-display.service';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
-import {RouterTestingModule} from '@angular/router/testing';
+import {RouterLink, provideRouter} from '@angular/router';
 import {of} from 'rxjs';
 import {PolicySubpageComponent} from './policy-subpage.component';
 import createSpyObj = jasmine.createSpyObj;
@@ -22,20 +22,21 @@ describe('PolicySubpageComponent', () => {
     contentDisplayServiceSpy.getContent.and.returnValue(of({}))
 
     TestBed.configureTestingModule({
-      declarations: [ PolicySubpageComponent ],
-      imports: [
-        RouterTestingModule,
+    imports: [
+        RouterLink,
         TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateFakeLoader
-          }
-        })
-      ],
-      providers: [
-        {provide: ContentDisplayService, useValue: contentDisplayServiceSpy}
-      ]
-    })
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        PolicySubpageComponent
+    ],
+    providers: [
+        provideRouter([]),
+        { provide: ContentDisplayService, useValue: contentDisplayServiceSpy }
+    ]
+})
         .compileComponents();
   }));
 

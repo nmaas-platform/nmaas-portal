@@ -1,6 +1,6 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
 import {AppsService} from '../../../service';
-import {Router} from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import {ApplicationState, parseApplicationState} from '../../../model/application-state';
 import {AuthService} from '../../../auth/auth.service';
 import {AppChangeStateModalComponent} from '../app-change-state-modal/appchangestatemodal.component';
@@ -10,15 +10,24 @@ import {ApplicationBase} from '../../../model/application-base';
 import {ModalComponent} from '../../../shared';
 import {RemovalConfirmationModalComponent} from '../../domains/modals/removal-confirmation-modal/removal-confirmation-modal.component';
 import {ApplicationDTO} from '../../../model/application-dto';
-import {Menu} from 'primeng/menu';
-import {MenuItem} from 'primeng/api';
-import {TranslateService} from '@ngx-translate/core';
+import {Menu} from '@openng/optimus-ui/menu';
+import { MenuItem, PrimeTemplate } from '@openng/optimus-ui/api';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { Bind } from '@openng/optimus-ui/bind';
+import { IconField } from '@openng/optimus-ui/iconfield';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { InputIcon } from '@openng/optimus-ui/inputicon';
+import { LoadingComponent } from '../../../shared/loading/loading.component';
+import { TableModule } from '@openng/optimus-ui/table';
+import { AppChangeOwnerModalComponent } from '../app-change-owner-modal/app-change-owner-modal.component';
+import { AppAddJsonAppComponent } from '../app-add-json-app/app-add-json-app.component';
+import { AppAddJsonVersionAppComponent } from '../app-add-json-version-app/app-add-json-version-app.component';
 
 @Component({
     selector: 'nmaas-appmanagementlist',
     templateUrl: './appmanagementlist.component.html',
     styleUrls: ['./appmanagementlist.component.css'],
-    standalone: false
+    imports: [Bind, IconField, InputText, InputIcon, RouterLink, LoadingComponent, TableModule, PrimeTemplate, Menu, AppChangeStateModalComponent, AppChangeOwnerModalComponent, AppAddJsonAppComponent, AppAddJsonVersionAppComponent, RemovalConfirmationModalComponent, TranslatePipe]
 })
 export class AppManagementListComponent implements OnInit {
 
@@ -69,16 +78,17 @@ export class AppManagementListComponent implements OnInit {
 
     public getVisibleVersions(app: ApplicationBase, i: number): ApplicationVersion[] {
         const sorted = [...app.versions].sort(this.appVersionCompare).reverse();
+        const newVersions = sorted.filter(v => this.getStateAsString(v.state) === 'NEW');
         const active = sorted.filter(v => this.getStateAsString(v.state) === 'ACTIVE');
-        const nonActive = sorted.filter(v => this.getStateAsString(v.state) !== 'ACTIVE');
-        const ordered = [...active, ...nonActive];
+        const rest = sorted.filter(v => this.getStateAsString(v.state) !== 'NEW' && this.getStateAsString(v.state) !== 'ACTIVE');
+        const ordered = [...newVersions, ...active, ...rest];
         return this.showAllVersions[i]
             ? ordered
             : ordered.slice(0, 5);
     }
 
     public getStateAsString(state: any): string {
-        return typeof state === 'string' && isNaN(Number(state.toString())) ? state : ApplicationState[state];
+        return typeof state === 'string' && Number.isNaN(Number(state.toString())) ? state : ApplicationState[state];
     }
 
     public showModal(event, app: ApplicationBase, appVersion: ApplicationVersion): void {
@@ -96,13 +106,12 @@ export class AppManagementListComponent implements OnInit {
         if (this.versionRowVisible.length === 0) {
             return false;
         }
-        return this.versionRowVisible.reduce((prev: boolean, curr: boolean, i: number, array: boolean[]) => prev && curr);
+        return this.versionRowVisible.reduce((prev: boolean, curr: boolean, i: number, array: boolean[]) => prev && curr, true);
     }
 
     public appVersionCompare(a: ApplicationVersion, b: ApplicationVersion): number {
-        const normalize = (v?: string) => {
-            v = v || '0.0.0';
-            return v.split(/[.\-]/).map(n => parseInt(n, 10) || 0);
+        const normalize = (v: string = '0.0.0') => {
+            return v.split(/[.-]/).map(n => Number.parseInt(n, 10) || 0);
         }
 
         const [a1, a2, a3, a4 = 0] = normalize(a.version);
@@ -158,7 +167,7 @@ export class AppManagementListComponent implements OnInit {
     }
 
     public openRemovalModal(app: ApplicationBase): void {
-        if (app.versions.find(version => version.state !== ApplicationState.DELETED)) {
+        if (app.versions.some(version => version.state !== ApplicationState.DELETED)) {
             this.hasRunningInstances = true;
         }
         this.appToRemove = app;
@@ -168,14 +177,14 @@ export class AppManagementListComponent implements OnInit {
     public getApplicationInfoJSONWithBase(id: number) {
         this.appsService.getApplicationBaseWithVersion(id).subscribe(appDTO => {
             let blob = new Blob([JSON.stringify(appDTO, null, 4)], {type: 'application/json'})
-            this.blobUrl = window.URL.createObjectURL(blob);
+            this.blobUrl = globalThis.URL.createObjectURL(blob);
             let a = document.createElement('a');
             document.body.appendChild(a);
             a.setAttribute('style', 'display: none');
             a.href = this.blobUrl;
             a.download = `${appDTO.applicationBase.name}.json`
             a.click();
-            window.URL.revokeObjectURL(this.blobUrl);
+            globalThis.URL.revokeObjectURL(this.blobUrl);
             a.remove();
         })
     }
@@ -186,14 +195,14 @@ export class AppManagementListComponent implements OnInit {
             delete appDTO.applicationBase;
             console.log(appDTO);
             let blob = new Blob([JSON.stringify(appDTO.application, null, 4)], {type: 'application/json'})
-            this.blobUrl = window.URL.createObjectURL(blob);
+            this.blobUrl = globalThis.URL.createObjectURL(blob);
             let a = document.createElement('a');
             document.body.appendChild(a);
             a.setAttribute('style', 'display: none');
             a.href = this.blobUrl;
             a.download = `${appDTO.application.name}-${appDTO.application.version}.json`
             a.click();
-            window.URL.revokeObjectURL(this.blobUrl);
+            globalThis.URL.revokeObjectURL(this.blobUrl);
             a.remove();
         })
     }

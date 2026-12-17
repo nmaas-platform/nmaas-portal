@@ -1,13 +1,15 @@
 import {Component, Input, ViewChild} from '@angular/core';
 import {ModalComponent} from '../../../../shared';
 import {AppInstanceService} from '../../../../service';
+import { ModalComponent as ModalComponent_1 } from '../../../../shared/modal/modal.component';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'nmaas-modal-app-abort',
     templateUrl: './app-abort-modal.component.html',
     styleUrls: [],
     providers: [ModalComponent],
-    standalone: false
+    imports: [ModalComponent_1, TranslatePipe]
 })
 export class AppAbortModalComponent {
 
@@ -18,9 +20,9 @@ export class AppAbortModalComponent {
     appInstanceId: number;
 
     @Input()
-    private domainId: number;
+    private readonly domainId: number;
 
-    constructor(private appInstanceService: AppInstanceService) {
+    constructor(private readonly appInstanceService: AppInstanceService) {
     }
 
     public show() {

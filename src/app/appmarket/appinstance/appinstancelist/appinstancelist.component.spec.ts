@@ -2,25 +2,22 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {AppInstanceListComponent} from './appinstancelist.component';
 import {FormsModule} from '@angular/forms';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter, RouterLink} from '@angular/router';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
-import {AppConfigService, AppImagesService, AppInstanceService, DomainService, UserService} from '../../../service';
+import {AppConfigService, AppInstanceService, DomainService} from '../../../service';
 import {AuthService} from '../../../auth/auth.service';
 import {UserDataService} from '../../../service/userdata.service';
 import {of} from 'rxjs';
 import createSpyObj = jasmine.createSpyObj;
 import {SessionService} from '../../../service/session.service';
-import {PipesModule} from '../../../pipe/pipes.module';
 import {SortService} from '../../../service/sort.service';
 import {NgxPaginationModule} from 'ngx-pagination';
-import {TranslateStateModule} from '../../../shared/translate-state/translate-state.module';
-import {RolesDirective} from '../../../directive/roles.directive';
 import {JwtModule} from '@auth0/angular-jwt';
 import {CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA, Pipe, PipeTransform} from '@angular/core';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import {AppinstanceSearchPipe} from '../appinstance-search.pipe';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
-import { SelectModule } from "primeng/select";
+import { SelectModule } from "@openng/optimus-ui/select";
 
 class TranslateFakeLoader implements TranslateLoader {
     getTranslation(lang: string) {
@@ -28,16 +25,13 @@ class TranslateFakeLoader implements TranslateLoader {
     }
 }
 
-@Pipe({
-    name: 'keys',
-    standalone: false
-})
+@Pipe({ name: 'keys' })
 class KeysPipe implements PipeTransform {
 
     transform(value: any, args?: any): any {
         const keys = [];
         for (const enumMember in value) {
-            if (parseInt(enumMember, 10) >= 0) {
+            if (Number.parseInt(enumMember, 10) >= 0) {
                 keys.push({key: enumMember, value: value[enumMember]});
                 console.log('enum member: ', value[enumMember]);
             }
@@ -68,14 +62,9 @@ describe('AppInstanceListComponent', () => {
         const sessionServiceSpy = createSpyObj('SessionService', ['registerCulture'])
 
         TestBed.configureTestingModule({
-    declarations: [
-        AppInstanceListComponent,
-        KeysPipe,
-        AppinstanceSearchPipe
-    ],
     schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
     imports: [FormsModule,
-        RouterTestingModule,
+        RouterLink,
         NgxPaginationModule,
         SelectModule,
         JwtModule.forRoot({}),
@@ -84,8 +73,11 @@ describe('AppInstanceListComponent', () => {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
+        }), AppInstanceListComponent,
+        KeysPipe,
+        AppinstanceSearchPipe],
     providers: [
+        provideRouter([]),
         { provide: AppInstanceService, useValue: {} },
         { provide: DomainService, useValue: domainServiceSpy },
         { provide: AppConfigService, useValue: appConfigSpy },

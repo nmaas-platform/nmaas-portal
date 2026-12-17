@@ -6,7 +6,6 @@ import {DomainService, UserService} from '../../../service';
 import {AuthService} from '../../../auth/auth.service';
 import {UserDataService} from '../../../service/userdata.service';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
-import {RouterTestingModule} from '@angular/router/testing';
 import {of} from 'rxjs';
 import createSpyObj = jasmine.createSpyObj;
 
@@ -30,30 +29,29 @@ describe('UserPrivilegesComponent', () => {
         domainServiceSpy.getMyDomains.and.returnValue(of([]))
 
         TestBed.configureTestingModule({
-            declarations: [UserPrivilegesComponent],
-            imports: [
-                FormsModule,
-                ReactiveFormsModule,
-                RouterTestingModule,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ],
-            providers: [
-                {provide: DomainService, useValue: domainServiceSpy},
-                {provide: UserService, useValue: {}},
-                {provide: AuthService, useValue: authServiceSpy},
-                {
-                    provide: UserDataService,
-                    useValue: {
-                        selectedDomainId: of(1)
-                    }
-                },
-            ]
-        })
+    imports: [
+        FormsModule,
+        ReactiveFormsModule,
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        UserPrivilegesComponent,
+    ],
+    providers: [
+        { provide: DomainService, useValue: domainServiceSpy },
+        { provide: UserService, useValue: {} },
+        { provide: AuthService, useValue: authServiceSpy },
+        {
+            provide: UserDataService,
+            useValue: {
+                selectedDomainId: of(1)
+            }
+        },
+    ]
+})
             .compileComponents();
     }));
 

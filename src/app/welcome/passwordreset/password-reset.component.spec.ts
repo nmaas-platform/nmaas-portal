@@ -4,11 +4,11 @@ import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {UserService} from '../../service';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {ModalComponent} from '../../shared/modal';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter} from '@angular/router';
 import {ReCaptchaV3Service} from '../../service/recaptcha-v3.service';
 import createSpyObj = jasmine.createSpyObj;
 import {of} from 'rxjs';
-import { PasswordModule } from 'primeng/password';
+import { PasswordModule } from '@openng/optimus-ui/password';
 class TranslateFakeLoader implements TranslateLoader {
     getTranslation(lang: string) {
         return of({});
@@ -25,24 +25,24 @@ describe('Password reset component', () => {
 
 
         TestBed.configureTestingModule({
-            declarations: [PasswordResetComponent, ModalComponent],
-            imports: [
-                RouterTestingModule,
-                FormsModule,
-                PasswordModule,
-                ReactiveFormsModule,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                })
-            ],
-            providers: [
-                {provide: UserService, useValue: userServiceSpy},
-                {provide: ReCaptchaV3Service, useValue: {}}
-            ]
-        }).compileComponents();
+    imports: [
+        FormsModule,
+        PasswordModule,
+        ReactiveFormsModule,
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        PasswordResetComponent, ModalComponent
+    ],
+    providers: [
+        provideRouter([]),
+        { provide: UserService, useValue: userServiceSpy },
+        { provide: ReCaptchaV3Service, useValue: {} }
+    ]
+}).compileComponents();
     }));
 
     beforeEach(() => {

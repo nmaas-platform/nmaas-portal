@@ -13,7 +13,15 @@ const rotate: { [key: string]: SortDirection } = {
 export const compare = (
     v1: string | number | boolean | Date,
     v2: string | number | boolean | Date
-) => (v1 < v2 ? -1 : v1 > v2 ? 1 : 0);
+): number => {
+    if (v1 < v2) {
+        return -1;
+    }
+    if (v1 > v2) {
+        return 1;
+    }
+    return 0;
+};
 
 export interface SortEvent {
     column: SortColumn;
@@ -26,8 +34,7 @@ export interface SortEvent {
         '[class.asc]': 'direction === "asc"',
         '[class.desc]': 'direction === "desc"',
         '(click)': 'rotate()',
-    },
-    standalone: false
+    }
 })
 export class SortableHeaderDirective {
     @Input() sortable: SortColumn = '';

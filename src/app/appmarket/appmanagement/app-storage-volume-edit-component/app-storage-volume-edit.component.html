@@ -35,7 +35,7 @@
             <input pInputText class="form-control" type="text" id="{{id}}-{{i}}-param" [(ngModel)]="storageVolume.deployParameters[k]">
           </div>
           <div class="col-sm-1">
-            <button class="btn btn-danger" role="button" (click)="removeDeployParam(k)">{{'APP_STORAGE_VOLUME_EDIT.REMOVE_PARAM' | translate}}</button>
+            <button class="btn btn-danger" (click)="removeDeployParam(k)" (keydown)="$event.key === 'Enter' && removeDeployParam(k)">{{'APP_STORAGE_VOLUME_EDIT.REMOVE_PARAM' | translate}}</button>
           </div>
         </li>
       }
@@ -54,7 +54,7 @@
           </div>
         </div>
         <div class="col-sm-1">
-          <button class="btn btn-secondary" role="button" (click)="addNewDeployParam()" [disabled]="!isNewDeployParamValid()">{{'APP_STORAGE_VOLUME_EDIT.ADD_PARAM' | translate}}</button>
+          <button class="btn btn-secondary" (click)="addNewDeployParam()" (keydown)="$event.key === 'Enter' && addNewDeployParam()" [disabled]="!isNewDeployParamValid()">{{'APP_STORAGE_VOLUME_EDIT.ADD_PARAM' | translate}}</button>
         </div>
       </li>
     </ul>

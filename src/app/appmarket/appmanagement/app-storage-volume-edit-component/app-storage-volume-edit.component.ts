@@ -1,12 +1,17 @@
 import {Component, EventEmitter, Input, Output} from '@angular/core';
 import {AppStorageVolume} from '../../../model/app-storage-volume';
 import {parseServiceStorageVolumeType, ServiceStorageVolumeType} from '../../../model/service-storage-volume';
+import { FormsModule } from '@angular/forms';
+import { Bind } from '@openng/optimus-ui/bind';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { Tooltip } from '@openng/optimus-ui/tooltip';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-storage-volume-edit',
     templateUrl: './app-storage-volume-edit.component.html',
     styleUrls: ['./app-storage-volume-edit.component.css'],
-    standalone: false
+    imports: [FormsModule, Bind, InputText, Tooltip, TranslatePipe]
 })
 export class AppStorageVolumeEditComponent {
 

@@ -6,6 +6,10 @@ import {Observable} from 'rxjs';
 import {catchError, map} from 'rxjs/operators';
 import {Role} from '../../../model/userrole';
 import {ModalComponent} from '../../../shared';
+import { ModalComponent as ModalComponent_1 } from '../../../shared/modal/modal.component';
+import { FormsModule } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
+import { AsyncPipe } from '@angular/common';
 
 function roleConvert(role: string | Role): Role {
   if (typeof role === 'string') {
@@ -15,16 +19,14 @@ function roleConvert(role: string | Role): Role {
 }
 
 function userHasRequiredRoles(user: User, roles: Role[]): boolean {
-  return user.roles
-      .map(role => roleConvert(role.role))
-      .find(role => roles.find(r => r === role) !== undefined) !== undefined
+  return user.roles.some(role => roles.includes(roleConvert(role.role)))
 }
 
 @Component({
     selector: 'app-app-change-owner-modal',
     templateUrl: './app-change-owner-modal.component.html',
     styleUrls: [],
-    standalone: false
+    imports: [ModalComponent_1, FormsModule, TranslatePipe, AsyncPipe]
 })
 export class AppChangeOwnerModalComponent {
 

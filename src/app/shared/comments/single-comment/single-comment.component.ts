@@ -1,19 +1,20 @@
 import {Component, Input, OnInit, Output, EventEmitter} from '@angular/core';
 import {AuthService} from '../../../auth/auth.service';
-import {TranslateService} from '@ngx-translate/core';
-import {formatDate} from '@angular/common';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { formatDate, NgClass } from '@angular/common';
 import {AppsService} from '../../../service';
+import { FormsModule } from '@angular/forms';
 
 @Component({
     selector: 'app-single-comment',
     templateUrl: './single-comment.component.html',
     styleUrls: ['./single-comment.component.css'],
-    standalone: false
+    imports: [NgClass, FormsModule, TranslatePipe]
 })
 export class SingleCommentComponent implements OnInit {
 
   @Input()
-  private pathUrl: string;
+  private readonly pathUrl: string;
 
   @Input()
   public commentText: string;
@@ -46,9 +47,9 @@ export class SingleCommentComponent implements OnInit {
 
   public translateCommentText() {
     if (this.commentText != null) {
-      const startPosition = this.commentText.toString().indexOf("@@@\'");
+      const startPosition = this.commentText.toString().indexOf("@@@'");
       if (startPosition > -1) {
-        const endPosition = this.commentText.toString().indexOf("\'", startPosition + 4);
+        const endPosition = this.commentText.toString().indexOf("'", startPosition + 4);
         const key = this.commentText.slice(startPosition, endPosition).replace('@@@\'', '');
         let translation = '';
         this.translate.get(key).subscribe((str: string) => {
@@ -71,15 +72,13 @@ export class SingleCommentComponent implements OnInit {
         x = res + formatDate(comment_date, 'h:mm a', 'en-GB');
       });
       return x;
+    } else if (days < 2) {
+      this.translate.get('COMMENTS.COMMENTS_YESTERDAY').subscribe((res: string)=> {
+        x = res + formatDate(comment_date, 'h:mm a', 'en-GB');
+      });
+      return x;
     } else {
-      if (days < 2) {
-        this.translate.get('COMMENTS.COMMENTS_YESTERDAY').subscribe((res: string)=> {
-          x = res + formatDate(comment_date, 'h:mm a', 'en-GB');
-        });
-        return x;
-      } else {
-        return formatDate(comment_date, 'MMMM d, y, h:mm:ss a z', 'en-GB');
-      }
+      return formatDate(comment_date, 'MMMM d, y, h:mm:ss a z', 'en-GB');
     }
   }
 
@@ -89,7 +88,7 @@ export class SingleCommentComponent implements OnInit {
 
   public addReplyToComment(id: number, text: string) {
     if (this.parentId != null) {
-      text = "<span class='text-muted'><em>@@@\'COMMENTS.RESPONSE_TO\' \@" + this.commentAuthor + " </em></span></br>" + text;
+      text = "<span class='text-muted'><em>@@@'COMMENTS.RESPONSE_TO' @" + this.commentAuthor + " </em></span></br>" + text;
       id = this.parentId;
     }
     this.addReplyEvent.emit({'id': id, 'text': text});

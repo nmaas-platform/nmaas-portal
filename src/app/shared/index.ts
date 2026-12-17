@@ -1,4 +1,4 @@
-export * from './comments/comments.component';
+﻿export * from './comments/comments.component';
 export * from './footer/footer.component';
 export * from './modal/modal.component';
 export * from './navbar/navbar.component';
@@ -8,4 +8,3 @@ export * from './common/componentmode';
 export * from './common/password/password.component';
 export * from './users/details/userdetails.component';
 export * from './users/list/adminuserslist.component';
-export * from './shared.module';

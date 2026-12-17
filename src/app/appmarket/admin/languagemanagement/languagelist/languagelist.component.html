@@ -4,9 +4,9 @@
     <p-table [value]="languages" class="p-datatable-hover " >
       <ng-template pTemplate="header">
         <tr>
-          <th></th>
-          <th>{{'LANGUAGE_MANAGEMENT.LANGUAGE' | translate }}</th>
-          <th></th>
+          <th scope="col"></th>
+          <th scope="col">{{'LANGUAGE_MANAGEMENT.LANGUAGE' | translate }}</th>
+          <th scope="col"></th>
         </tr>
       </ng-template>
 
@@ -16,30 +16,6 @@
             <img alt="language" src="assets/images/country/{{lang.language}}_circle.png" style="height: 22px;">
           </td>
           <td [routerLink]="['/admin/languages/' + lang.language]">{{'LANGUAGE.' + lang.language.toUpperCase() + '_LABEL' | translate}}</td>
-<!--          <td class="text-right">-->
-<!--            <span class="dropdown">-->
-<!--              <a style="display: inline-block" class="dropdown-toggle " aria-expanded="false" aria-haspopup="true" data-toggle="dropdown" href="#" role="button">-->
-<!--                <em class="pi pi-cog" style="font-size: 1.4rem; color: var(&#45;&#45;p-text-0)"></em>-->
-<!--              </a>-->
-<!--              <ul class="dropdown-menu pull-right-drop">-->
-<!--                <li>-->
-<!--                  <a [routerLink]="['/admin/languages/' + lang.language]">-->
-<!--                    {{ 'LANGUAGE_MANAGEMENT.EDIT_BUTTON' | translate }}-->
-<!--                  </a>-->
-<!--                </li>-->
-<!--                <li>-->
-<!--                  <a *ngIf="lang.enabled" (click)="changeLanguageState(lang)">-->
-<!--                    {{ 'LANGUAGE_MANAGEMENT.LANGUAGE_DISABLED' | translate }}-->
-<!--                  </a>-->
-<!--                </li>-->
-<!--                <li>-->
-<!--                  <a *ngIf="!lang.enabled" (click)="changeLanguageState(lang)">-->
-<!--                    {{ 'LANGUAGE_MANAGEMENT.LANGUAGE_ENABLED' | translate }}-->
-<!--                  </a>-->
-<!--                </li>-->
-<!--              </ul>-->
-<!--            </span>-->
-<!--          </td>-->
             <td class="text-right">
                 <button type="button"
                         class="dropdown-button"
@@ -55,7 +31,7 @@
 
 </div>
 
-<nmaas-modal (click)="modal.hide()">
+<nmaas-modal (click)="modal.hide()" (keydown.escape)="modal.hide()">
   <div class="nmaas-modal-header">{{'LANGUAGE_MANAGEMENT.MODAL.HEADER' | translate}}</div>
   <div class="nmaas-modal-body">
     {{'LANGUAGE_MANAGEMENT.LANGUAGE_ERROR' | translate}}

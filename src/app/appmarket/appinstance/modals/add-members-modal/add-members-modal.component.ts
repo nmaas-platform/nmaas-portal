@@ -2,14 +2,19 @@ import {Component, Input, OnInit, ViewChild} from '@angular/core';
 import {ModalComponent} from '../../../../shared/modal';
 import {User} from '../../../../model';
 import {AppInstanceService, UserService} from '../../../../service';
-import {SelectItem} from 'primeng/api';
+import {SelectItem} from '@openng/optimus-ui/api';
 import {AppInstanceExtended} from '../../../../model/app-instance-extended';
+import { ModalComponent as ModalComponent_1 } from '../../../../shared/modal/modal.component';
+import { Bind } from '@openng/optimus-ui/bind';
+import { MultiSelect } from '@openng/optimus-ui/multiselect';
+import { FormsModule } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-add-members-modal',
     templateUrl: './add-members-modal.component.html',
     styleUrls: ['./add-members-modal.component.css'],
-    standalone: false
+    imports: [ModalComponent_1, Bind, MultiSelect, FormsModule, TranslatePipe]
 })
 export class AddMembersModalComponent implements OnInit {
 
@@ -34,9 +39,9 @@ export class AddMembersModalComponent implements OnInit {
                 next: (data: User[]) => {
                     this.users = data.filter(u => u.username !== this.appInstance.ownerUsername)
                     // retrieve members identifiers
-                    const memberIds = this.members.map(m => m.id);
+                    const memberIds = new Set(this.members.map(m => m.id));
                     // rewrite members to get full users data instead of only firstname and lastname
-                    this.members = this.users.filter(u => memberIds.includes(u.id));
+                    this.members = this.users.filter(u => memberIds.has(u.id));
                     this.selectItems = this.users.map(u => {
                         return {
                             value: u,

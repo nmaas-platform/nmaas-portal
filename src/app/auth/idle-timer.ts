@@ -15,16 +15,16 @@ export class IdleTimer {
     }
 
     private tracker() {
-        window.addEventListener('mousemove', this.eventHandler);
-        window.addEventListener('scroll', this.eventHandler);
-        window.addEventListener('keydown', this.eventHandler);
+        globalThis.addEventListener('mousemove', this.eventHandler);
+        globalThis.addEventListener('scroll', this.eventHandler);
+        globalThis.addEventListener('keydown', this.eventHandler);
     }
 
     private startInterval() {
         this.updateExpiredTime();
 
         this.interval = setInterval(() => {
-            const expiredTime = parseInt(localStorage.getItem('_expiredTime'), 10);
+            const expiredTime = Number.parseInt(localStorage.getItem('_expiredTime'), 10);
             if (expiredTime < Date.now()) {
                 if (this.onTimeout) {
                     this.onTimeout();
@@ -45,9 +45,9 @@ export class IdleTimer {
 
     private cleanUp() {
         clearInterval(this.interval);
-        window.removeEventListener('mousemove', this.eventHandler);
-        window.removeEventListener('scroll', this.eventHandler);
-        window.removeEventListener('keydown', this.eventHandler);
+        globalThis.removeEventListener('mousemove', this.eventHandler);
+        globalThis.removeEventListener('scroll', this.eventHandler);
+        globalThis.removeEventListener('keydown', this.eventHandler);
     }
 
 }

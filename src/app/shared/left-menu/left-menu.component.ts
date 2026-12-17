@@ -1,17 +1,26 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ToastContainerComponent, ToastMode } from '../toast-container/toast-container.component';
-import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
-import { MenuItem } from 'primeng/api';
+import { ActivatedRoute, NavigationEnd, Router, RouterLinkActive, RouterLink } from '@angular/router';
+import { MenuItem } from '@openng/optimus-ui/api';
 import { ModalNotificationSendComponent } from '../modal/modal-notification-send/modal-notification-send.component';
 import { AuthService } from '../../auth/auth.service';
 import { ProfileService } from '../../service/profile.service';
+import { NgStyle, NgClass } from '@angular/common';
+import { DomainFilterComponent } from '../common/domainfilter/domainfilter.component';
+import { RolesDirective } from '../../directive/roles.directive';
+import { Bind } from '@openng/optimus-ui/bind';
+import { Accordion, AccordionPanel, AccordionHeader, AccordionContent } from '@openng/optimus-ui/accordion';
+import { Ripple } from '@openng/optimus-ui/ripple';
+import { Menu } from '@openng/optimus-ui/menu';
+import { Button } from '@openng/optimus-ui/button';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ConfigurationService } from '../../service/configuration.service';
 
 @Component({
     selector: 'app-left-menu',
     templateUrl: './left-menu.component.html',
     styleUrl: './left-menu.component.css',
-    standalone: false
+    imports: [NgStyle, DomainFilterComponent, RouterLinkActive, NgClass, RouterLink, RolesDirective, Bind, Accordion, AccordionPanel, Ripple, AccordionHeader, AccordionContent, Menu, Button, ModalNotificationSendComponent, TranslatePipe]
 })
 export class LeftMenuComponent implements OnInit {
   @ViewChild(ModalNotificationSendComponent, { static: true })
@@ -26,9 +35,8 @@ export class LeftMenuComponent implements OnInit {
   chatEnabled = false;
   ssoLoginAllowed = false;
 
-  constructor(private toast: ToastContainerComponent,
+  constructor(private readonly toast: ToastContainerComponent,
     public router: Router,
-    private readonly activeRoute: ActivatedRoute,
     public authService: AuthService,
     protected profileService: ProfileService,
     private readonly configurationService: ConfigurationService) {

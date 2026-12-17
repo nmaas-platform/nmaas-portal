@@ -2,17 +2,17 @@
 <div style="display: flex; align-items: center;  margin-top:20px">
     <div style="margin-right:20px">
         <p-iconfield class="p-input-icon-right" style="width: 100%">
-            <input pInputText type="text" name="search" class="form-control" style="width: 100%"
-                   (keyup)="onSearchValueChange($event.target.value)" (ngModelChange)="applyFilter()"
+            <input pInputText id="bundleSearch" type="text" name="search" class="form-control" style="width: 100%"
+                   (ngModelChange)="applyFilter()"
                    [(ngModel)]="searchValue"
+                   aria-label="{{'SEARCH' | translate}}"
                    placeholder="{{'SEARCH' | translate}}"/>
             <p-inputicon class="pi pi-search" style="font-size: 13px;"></p-inputicon>
         </p-iconfield>
     </div>
     <div class="flex" style="margin-right:20px">
         <button *roles="['ROLE_SYSTEM_ADMIN', 'ROLE_GROUP_MANAGER']"
-                [routerLink]="['create']" class="btn btn-primary"
-                role="button">{{ 'BUNDLES.ADD_BUTTON' | translate }}
+                [routerLink]="['create']" class="btn btn-primary">{{ 'BUNDLES.ADD_BUTTON' | translate }}
         </button>
     </div>
 </div>
@@ -23,21 +23,21 @@
              [sortField]="paginationSettings.sortField" [sortOrder]="paginationSettings.sortOrder === 'asc' ? 1 : -1">
         <ng-template pTemplate="header">
             <tr>
-                <th pSortableColumn="codename">
+                <th scope="col" pSortableColumn="codename">
                     {{ 'BUNDLES.CODENAME' | translate }}
                     <p-sortIcon field="codeName"></p-sortIcon>
                 </th>
-                <th pSortableColumn="name">
+                <th scope="col" pSortableColumn="name">
                     {{ 'BUNDLES.NAME' | translate }}
                     <p-sortIcon field="name"></p-sortIcon>
                 </th>
-                <th style="width: 20%">
+                <th scope="col" style="width: 20%">
                     {{ 'BUNDLES.QUANTITY' | translate }}
                 </th>
-                <th pSortableColumn="active">
+                <th scope="col" pSortableColumn="active">
                     {{ 'BUNDLES.DESCRIPTION' | translate }}
                 </th>
-                <th></th>
+                <th scope="col"></th>
             </tr>
         </ng-template>
         <ng-template pTemplate="body" let-bundle>

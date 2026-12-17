@@ -1,14 +1,12 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {ModalInfoPolicyComponent} from './modal-info-policy.component';
-import {RouterTestingModule} from '@angular/router/testing';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {ModalComponent} from '../modal.component';
 import {ContentDisplayService} from '../../../service/content-display.service';
 import createSpyObj = jasmine.createSpyObj;
 import {of} from 'rxjs';
-import {DialogModule} from 'primeng/dialog';
-import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+import {DialogModule} from '@openng/optimus-ui/dialog';
 
 class TranslateFakeLoader implements TranslateLoader {
     getTranslation(lang: string) {
@@ -25,22 +23,20 @@ describe('ModalInfoPolicyComponent', () => {
         contentDisplayServiceSpy.getContent.and.returnValue(of({}))
 
         TestBed.configureTestingModule({
-            declarations: [ModalInfoPolicyComponent, ModalComponent],
-            imports: [
-                DialogModule,
-                BrowserAnimationsModule,
-                RouterTestingModule,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ],
-            providers: [
-                {provide: ContentDisplayService, useValue: contentDisplayServiceSpy}
-            ]
-        })
+    imports: [
+        DialogModule,
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        ModalInfoPolicyComponent, ModalComponent,
+    ],
+    providers: [
+        { provide: ContentDisplayService, useValue: contentDisplayServiceSpy }
+    ]
+})
             .compileComponents();
     }));
 

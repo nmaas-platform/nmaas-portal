@@ -1,6 +1,6 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
 import {ServiceUnavailableService} from '../service-unavailable/service-unavailable.service';
-import {Router} from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 import {AppConfigService, ConfigurationService} from '../service';
 import {ModalTestInstanceComponent} from '../shared/modal/modal-test-instance/modal-test-instance.component';
 import {ModalGuestUserComponent} from './modals/modal-guest-user/modal-guest-user.component';
@@ -14,33 +14,35 @@ import {SSHKeyService} from '../service/sshkey.service';
     templateUrl: './appmarket.component.html',
     styleUrls: ['../../assets/css/main.css', './appmarket.component.css'],
     providers: [ModalTestInstanceComponent],
-    standalone: false
+    imports: [RouterOutlet, ModalTestInstanceComponent, ModalGuestUserComponent, ModalProvideSshKeyComponent]
 })
 export class AppMarketComponent implements OnInit {
 
-    private height = 0;
-    private navHeight = 0;
     @ViewChild(ModalTestInstanceComponent, {static: true})
-    private testInstanceModal: ModalTestInstanceComponent;
+    private readonly testInstanceModal: ModalTestInstanceComponent;
 
     @ViewChild(ModalGuestUserComponent, {static: true})
-    private guestUserModal: ModalGuestUserComponent;
+    private readonly guestUserModal: ModalGuestUserComponent;
 
     @ViewChild(ModalProvideSshKeyComponent, {static: true})
-    private provideSshKeyModal: ModalProvideSshKeyComponent;
+    private readonly provideSshKeyModal: ModalProvideSshKeyComponent;
 
-    constructor(private router: Router,
-                private serviceHealth: ServiceUnavailableService,
-                private configService: ConfigurationService,
-                private appConfig: AppConfigService,
-                private authService: AuthService,
-                private sshKeyService: SSHKeyService) {
+    constructor(private readonly router: Router,
+                private readonly serviceHealth: ServiceUnavailableService,
+                private readonly configService: ConfigurationService,
+                private readonly appConfig: AppConfigService,
+                private readonly authService: AuthService,
+                private readonly sshKeyService: SSHKeyService) {
     }
 
-    async ngOnInit() {
+    ngOnInit(): void {
+        void this.initialize();
+    }
+
+    private async initialize(): Promise<void> {
         await this.serviceHealth.validateServicesAvailability();
         if (!this.serviceHealth.isServiceAvailable) {
-            this.router.navigate(['/service-unavailable']);
+            void this.router.navigate(['/service-unavailable']);
         }
         this.configService.getConfiguration().subscribe(
             config => {
@@ -52,7 +54,7 @@ export class AppMarketComponent implements OnInit {
         );
         const domainRoles = this.authService.getDomainRoles();
         const globalRoles = domainRoles.get(this.appConfig.getNmaasGlobalDomainId());
-        if (domainRoles.size === 1 && globalRoles && globalRoles.getRoles().length === 1 && globalRoles.hasRole(Role[Role.ROLE_GUEST])) {
+        if (domainRoles.size === 1 && globalRoles?.getRoles().length === 1 && globalRoles.hasRole(Role[Role.ROLE_GUEST])) {
             this.guestUserModal.modal.show();
         }
 

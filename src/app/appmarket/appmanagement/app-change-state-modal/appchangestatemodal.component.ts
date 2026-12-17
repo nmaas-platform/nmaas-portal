@@ -4,12 +4,17 @@ import {ApplicationState} from '../../../model/application-state';
 import {AppsService} from '../../../service';
 import {AppStateChange} from '../../../model/appstatechange';
 import {ApplicationVersion} from '../../../model/application-version';
+import { ModalComponent as ModalComponent_1 } from '../../../shared/modal/modal.component';
+import { FormsModule } from '@angular/forms';
+import { Bind } from '@openng/optimus-ui/bind';
+import { Textarea } from '@openng/optimus-ui/textarea';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-appchangestatemodal',
     templateUrl: './appchangestatemodal.component.html',
     styleUrls: ['./appchangestatemodal.component.css'],
-    standalone: false
+    imports: [ModalComponent_1, FormsModule, Bind, Textarea, TranslatePipe]
 })
 export class AppChangeStateModalComponent implements OnInit, OnChanges {
 
@@ -63,31 +68,33 @@ export class AppChangeStateModalComponent implements OnInit, OnChanges {
   }
 
   public getStateAsString(state: string | ApplicationState): string {
-    return typeof state === 'string' && isNaN(Number(state.toString())) ? state : ApplicationState[state];
+    return typeof state === 'string' && Number.isNaN(Number(state.toString())) ? state : ApplicationState[state];
   }
 
   public submit(): void {
-    this.appsService.changeApplicationState(this.app.appVersionId, this.stateChange).subscribe(() => {
-      console.debug('Application state changed');
-      this.errorMessage = undefined;
-      this.app.state = this.stateChange.state;
-      this.stateChange.state = undefined;
-      this.stateChange.reason = undefined;
-      this.stateChange.shouldSendNotification = undefined;
-      this.filterStates();
-      this.modal.hide();
-    }, error => {
-      if(error.statusCode === 406 && error.message.includes("DELETED")) {
-        console.error(error.message)
-        this.errorMessage = "APP_CHANGE_STATE_MODAL.ERROR_DELETED"
-        console.log(this.errorMessage)
-        this.translateError = true;
-      } else {
-        this.errorMessage = error.message
-        this.translateError = false;
+    this.appsService.changeApplicationState(this.app.appVersionId, this.stateChange).subscribe({
+      next: () => {
+        console.debug('Application state changed');
+        this.errorMessage = undefined;
+        this.app.state = this.stateChange.state;
+        this.stateChange.state = undefined;
+        this.stateChange.reason = undefined;
+        this.stateChange.shouldSendNotification = undefined;
+        this.filterStates();
+        this.modal.hide();
+      },
+      error: error => {
+        if(error.statusCode === 406 && error.message.includes("DELETED")) {
+          console.error(error.message)
+          this.errorMessage = "APP_CHANGE_STATE_MODAL.ERROR_DELETED"
+          console.log(this.errorMessage)
+          this.translateError = true;
+        } else {
+          this.errorMessage = error.message
+          this.translateError = false;
+        }
       }
-    }
-    );
+    });
   }
 
   public show(): void {

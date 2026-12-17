@@ -1,9 +1,8 @@
-import {ComponentFixture, fakeAsync, TestBed, tick} from '@angular/core/testing';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { WebhookListComponent } from './webhook-list.component';
 import { WebhookService } from '../../../../service/webhook.service';
 import {BehaviorSubject, of} from 'rxjs';
-import { ModalComponent } from '../../../../shared';
 import { Webhook, WebhookType } from '../../../../model/webhook';
 import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import {ToastContainerComponent} from '../../../../shared/toast-container/toast-container.component';
@@ -20,6 +19,7 @@ class TranslateFakeLoader implements TranslateLoader {
 class MockWebhookService {
   getAll = jasmine.createSpy().and.returnValue(of([{ id: 1, name: 'Test', eventType: 'DOMAIN_ACTION', targetUrl: 'http://test' }]));
   create = jasmine.createSpy().and.returnValue(of({}));
+  createByDomain = jasmine.createSpy().and.returnValue(of({}));
 
   getAllPageable = jasmine.createSpy().and.returnValue(of({
     content: [],
@@ -54,24 +54,24 @@ describe('WebhookListComponent', () => {
     domainServiceSpy.getGlobalDomainId.and.returnValue(1);
     mockToast = jasmine.createSpyObj('ToastContainerComponent', ['show']);
     await TestBed.configureTestingModule({
-      declarations: [WebhookListComponent],
-      imports: [
+    imports: [
         FormsModule,
         TranslateModule.forRoot({
-                            loader: {
-                                provide: TranslateLoader,
-                                useClass: TranslateFakeLoader
-                            }
-                        }),
-      ],
-      schemas: [NO_ERRORS_SCHEMA],
-      providers: [
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        WebhookListComponent,
+    ],
+    schemas: [NO_ERRORS_SCHEMA],
+    providers: [
         { provide: WebhookService, useClass: MockWebhookService },
         { provide: ToastContainerComponent, useValue: mockToast },
         { provide: UserDataService, useValue: userDataServiceSpy },
         { provide: DomainService, useValue: domainServiceSpy },
-      ]
-    })
+    ]
+})
     .overrideComponent(WebhookListComponent, {
       set: {
         providers: [],
@@ -118,6 +118,46 @@ describe('WebhookListComponent', () => {
   it('should set addedWebhook.eventType on type select', () => {
     component.onTypeSelect('USER_ASSIGNMENT');
     expect(component.addedWebhook.eventType).toBe('USER_ASSIGNMENT');
+  });
+
+  it('should create global webhook without domain when domainRequired is false', () => {
+    component.selectedDomain = 1;
+    component.domainGlobalId = 1;
+    component.domainRequired = false;
+    component.addedWebhook = { name: 'Test', eventType: 'USER_ASSIGNMENT', targetUrl: 'http://test' } as Webhook;
+    component.closeModalAndSaveWebhook();
+    expect(service.create).toHaveBeenCalled();
+    expect(service.createByDomain).not.toHaveBeenCalled();
+    expect(component.addedWebhook.domain).toBeUndefined();
+  });
+
+  it('should create domain-scoped webhook when domainRequired is true on global domain', () => {
+    component.selectedDomain = 1;
+    component.domainGlobalId = 1;
+    component.domainRequired = true;
+    component.newWebhookSelectedDomain = 2;
+    component.addedWebhook = { name: 'Test', eventType: 'USER_ASSIGNMENT', targetUrl: 'http://test' } as Webhook;
+    component.closeModalAndSaveWebhook();
+    expect(service.createByDomain).toHaveBeenCalledWith(2, jasmine.objectContaining({
+      domain: { id: 2 }
+    }));
+    expect(service.create).not.toHaveBeenCalled();
+  });
+
+  it('should create webhook bound to selected domain when non-global domain is active', () => {
+    component.selectedDomain = 2;
+    component.domainGlobalId = 1;
+    component.addedWebhook = { name: 'Test', eventType: 'USER_ASSIGNMENT', targetUrl: 'http://test' } as Webhook;
+    component.closeModalAndSaveWebhook();
+    expect(service.createByDomain).toHaveBeenCalledWith(2, jasmine.objectContaining({
+      domain: { id: 2 }
+    }));
+  });
+
+  it('should reset domainRequired when opening modal', () => {
+    component.domainRequired = true;
+    component.openModal();
+    expect(component.domainRequired).toBe(false);
   });
 
 });

@@ -1,12 +1,14 @@
 import './polyfills';
 
-import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
-import { enableProdMode, provideZoneChangeDetection } from '@angular/core';
+import { enableProdMode } from '@angular/core';
+import { bootstrapApplication } from '@angular/platform-browser';
 import { environment } from './environments/environment';
-import { AppModule } from './app/';
+import { AppComponent } from './app/';
+import { appConfig } from './app/app.config';
 
 if (environment.production) {
-  enableProdMode();
+    enableProdMode();
 }
 
-platformBrowserDynamic().bootstrapModule(AppModule, { applicationProviders: [provideZoneChangeDetection()], });
+bootstrapApplication(AppComponent, appConfig)
+    .catch(err => console.error(err));

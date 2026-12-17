@@ -1,10 +1,6 @@
 .menu {
     background-color: var(--p-surface-200);
     color: var(--p-text-0);
-    /*height: calc(100vh - 2rem);*/
-    /*position: static;*/
-    /*top: 0;*/
-    /*left: 0;*/
     display: flex;
     flex-direction: column;
     padding: 1rem;
@@ -14,10 +10,6 @@
     bottom: 0;
     background-color: var(--p-surface-200);
     color: var(--p-text-0);
-    /*height: calc(100vh - 2rem);*/
-    /*position: static;*/
-    /*top: 0;*/
-    /*left: 0;*/
     display: flex;
     flex-direction: column;
     padding: 1rem;
@@ -43,9 +35,7 @@
 .menu li.active:hover{
     padding: 10px 5px;
 }
-.collapsed{
-    /*width:40px;*/
-}
+
 .active{
     padding: 10px 5px;
     background: var(--p-background-0);
@@ -125,10 +115,6 @@
 ::-webkit-scrollbar {
     width: 7px;
 }
-::-webkit-scrollbar-track {
-    /*box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.15);*/
-    /*border-radius: 10px;*/
-}
 
 ::-webkit-scrollbar-thumb {
     background: #8B8B8B;
@@ -141,9 +127,6 @@
 :host ::ng-deep .p-accordionpanel {
     border: none;
     margin: 0.5rem 0;
-}
-:host ::ng-deep .p-accordionheader{
-    border: none;
 }
 :host ::ng-deep .p-accordionheader-toggle-icon.icon-start {
     order: 0;
@@ -158,6 +141,7 @@
 }
 :host ::ng-deep .p-accordionheader{
     background: transparent;
+    border: none;
     padding: 10px 10px;
     border-radius: 4px;
 }
@@ -173,11 +157,5 @@
 }
 :host ::ng-deep p-accordiontab button div{
     display: flex;
-}
-:host ::ng-deep .p-accordion chevrondownicon {
-    transform: rotate(180deg);
-}
-:host ::ng-deep chevronupicon {
-    transform: rotate(180deg);
 }
 

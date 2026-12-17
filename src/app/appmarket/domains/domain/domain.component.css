@@ -34,7 +34,6 @@ input.ng-dirty.ng-invalid {
 .custom-collapse[aria-expanded="false"]:after {
     font-family: "Glyphicons Halflings", sans-serif;
     content:"\e114";
-    /*margin-left: .2px;*/
 }
 
 .custom-collapse[aria-expanded="true"] {
@@ -45,7 +44,6 @@ input.ng-dirty.ng-invalid {
 .custom-collapse[aria-expanded="true"]:after {
     font-family: "Glyphicons Halflings", sans-serif;
     content:"\e113";
-    /*margin-left: .2px;*/
 }
 
 .no-bullet {
@@ -56,27 +54,19 @@ input.ng-dirty.ng-invalid {
     padding-top: 0!important;
 }
 .form-control[disabled], fieldset[disabled] .form-control{
-    background: transparent;
-    border:none;
-    box-shadow: none;
-    color: var(--p-text-0);
-}
-.form-control[disabled],
-fieldset[disabled] .form-control {
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none;
     background: transparent;
     border:none;
     box-shadow: none;
+    color: var(--p-text-0);
 }
 .table-hover>tbody>tr:hover {
     background: transparent;
 }
 :host ::ng-deep .p-accordionheader{
     border: none;
-}
-:host ::ng-deep .p-accordionheader{
     background: transparent;
 }
 .p-accordionpanel:not(.p-accordionpanel-active):not(.p-disabled) > .p-accordionheader:hover {

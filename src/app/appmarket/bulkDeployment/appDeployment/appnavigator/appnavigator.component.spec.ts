@@ -20,15 +20,14 @@ describe('AppnavigatorComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    declarations: [AppnavigatorComponent],
     schemas: [NO_ERRORS_SCHEMA],
     imports: [RouterModule.forRoot([]),
-      TranslateModule.forRoot({
-        loader: {
-          provide: TranslateLoader,
-          useClass: TranslateFakeLoader
-        }
-      })],
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }), AppnavigatorComponent],
     providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
 })
     .compileComponents();

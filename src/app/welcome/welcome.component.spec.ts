@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {WelcomeComponent} from './welcome.component';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter} from '@angular/router';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {AppConfigService} from '../service';
 import {ServiceUnavailableService} from '../service-unavailable/service-unavailable.service';
@@ -32,31 +32,26 @@ describe('WelcomeComponent', () => {
         // })
 
         TestBed.configureTestingModule({
-            declarations: [WelcomeComponent],
-            imports: [
-                RouterTestingModule,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ],
-            providers: [
-                {provide: AppConfigService, useValue: {}},
-                {
-                    provide: ServiceUnavailableService, useValue: {
-                        isServiceAvailable: true
-                    }
-                },
-                {
-                    provide: ConfigurationService, useValue: {
-                        getConfiguration: () => of({})
-                    }
-                },
-                // {provide: document, useValue: documentSpy}
-            ]
-        })
+    imports: [
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        WelcomeComponent,
+    ],
+    providers: [
+        provideRouter([]),
+        { provide: AppConfigService, useValue: {} },
+        {
+            provide: ServiceUnavailableService, useValue: {
+                isServiceAvailable: true
+            }
+        },
+        // {provide: document, useValue: documentSpy}
+    ]
+})
             .compileComponents();
     }));
 

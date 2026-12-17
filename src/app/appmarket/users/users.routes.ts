@@ -1,3 +1,5 @@
+import { Route } from '@angular/router';
+
 import { Route, Router } from '@angular/router';
 import { inject } from '@angular/core';
 import {catchError, map, of} from 'rxjs';
@@ -5,6 +7,8 @@ import { UserDetailsComponent } from './index';
 import { AuthGuard } from '../../auth/auth.guard';
 import { RoleGuard } from '../../auth/role.guard';
 import { ComponentMode } from '../../shared/common/componentmode';
+
+
 import { UsersListAdminComponent } from '../../shared';
 import { UserDomainListComponent } from '../../shared/users/user-domain/user-domain-list.component';
 import { ExternalMappersListComponent } from './externalmappers/externalmappers-list.component';
@@ -23,11 +27,11 @@ const ssoLoginAllowedGuard = () => {
 
 export const UsersRoutes: Route[] = [
     {
-        path: 'users', component: UsersListAdminComponent, canActivate: [AuthGuard, RoleGuard],
+        path: 'users', loadComponent: () => import('../../shared').then(m => m.UsersListAdminComponent), canActivate: [AuthGuard, RoleGuard],
         data: { roles: ['ROLE_SYSTEM_ADMIN'] }
     },
     {
-        path: 'users/view/:id', component: UserDetailsComponent, canActivate: [AuthGuard, RoleGuard],
+        path: 'users/view/:id', loadComponent: () => import('./index').then(m => m.UserDetailsComponent), canActivate: [AuthGuard, RoleGuard],
         data: { mode: ComponentMode.VIEW, roles: ['ROLE_SYSTEM_ADMIN'] }
     },
     {
@@ -36,7 +40,7 @@ export const UsersRoutes: Route[] = [
         data: { roles: ['ROLE_SYSTEM_ADMIN'] }
     },
     {
-        path: 'domain/users', component: UserDomainListComponent, canActivate: [AuthGuard, RoleGuard],
+        path: 'domain/users', loadComponent: () => import('../../shared/users/user-domain/user-domain-list.component').then(m => m.UserDomainListComponent), canActivate: [AuthGuard, RoleGuard],
         data: { roles: ['ROLE_DOMAIN_ADMIN', 'ROLE_GROUP_MANAGER'] }
     },
 ];

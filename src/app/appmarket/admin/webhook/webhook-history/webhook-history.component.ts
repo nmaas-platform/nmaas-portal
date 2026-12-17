@@ -1,18 +1,28 @@
-import {Component, OnInit} from '@angular/core';
+﻿import {Component, OnInit} from '@angular/core';
 import {WebhookService} from '../../../../service/webhook.service';
 import {WebhookHistory} from '../../../../model/webhook-history';
 import {WebhookType} from '../../../../model/webhook';
-import {ActivatedRoute} from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import {debounceTime} from 'rxjs';
 import {UserDataService} from '../../../../service/userdata.service';
 import {DomainService} from '../../../../service';
-import {PaginationSettings, PrimeNgLazyLoadEvent} from '../../../../service/page';
+import {PaginationSettings, OptimusLazyLoadEvent} from '../../../../service/page';
+import { FormsModule } from '@angular/forms';
+import { Bind } from '@openng/optimus-ui/bind';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { Select } from '@openng/optimus-ui/select';
+import { PrimeTemplate } from '@openng/optimus-ui/api';
+import { RolesDirective } from '../../../../directive/roles.directive';
+import { DatePicker } from '@openng/optimus-ui/datepicker';
+import { TableModule } from '@openng/optimus-ui/table';
+import { TranslatePipe } from '@ngx-translate/core';
+import { DatePipe } from '@angular/common';
 
 @Component({
-  selector: 'app-webhook-history',
-  templateUrl: './webhook-history.component.html',
-  styleUrl: './webhook-history.component.css',
-  standalone: false
+    selector: 'app-webhook-history',
+    templateUrl: './webhook-history.component.html',
+    styleUrl: './webhook-history.component.css',
+    imports: [FormsModule, Bind, InputText, Select, PrimeTemplate, RolesDirective, DatePicker, TableModule, RouterLink, TranslatePipe, DatePipe]
 })
 export class WebhookHistoryComponent implements OnInit {
 
@@ -38,8 +48,8 @@ export class WebhookHistoryComponent implements OnInit {
   public paginationSettings: PaginationSettings = new PaginationSettings(0, 15, 1, 'id', 'asc', {}, 0);
   public loading: boolean = false;
 
-  constructor(private webhookService: WebhookService,
-              private route: ActivatedRoute,
+  constructor(readonly webhookService: WebhookService,
+              readonly route: ActivatedRoute,
               public domainService: DomainService,
               public userDataService: UserDataService) {
   }
@@ -73,11 +83,11 @@ export class WebhookHistoryComponent implements OnInit {
     return statusMap[status] || 'Unknown';
   }
 
-  onTableLazyLoad(event: PrimeNgLazyLoadEvent) {
+  onTableLazyLoad(event: OptimusLazyLoadEvent) {
     this.loadData(event);
   }
 
-  private loadData(event?: PrimeNgLazyLoadEvent) {
+  private loadData(event?: OptimusLazyLoadEvent) {
     const domainId = this.currentDomainId;
     if(!domainId) {
       this.loading = false;
@@ -105,7 +115,7 @@ export class WebhookHistoryComponent implements OnInit {
     }
     const to = toDate ? this.fixedDate(toDate) : null;
 
-    const paginatorEvent: PrimeNgLazyLoadEvent = {
+    const paginatorEvent: OptimusLazyLoadEvent = {
       first: (this.paginationSettings.pageNumber - 1) * this.paginationSettings.maxItemsOnPage,
       rows: this.paginationSettings.maxItemsOnPage,
       sortField: this.paginationSettings.sortField,
@@ -115,12 +125,12 @@ export class WebhookHistoryComponent implements OnInit {
 
 
 
-    if (domainId !== this.domainGlobalId) {
-      this.webhookService.getAllHistoryByDomainPageable(
-          domainId,
+    if (domainId === this.domainGlobalId) {
+      this.webhookService.getAllHistoryPageable(
           paginatorEvent,
           this.filterEventId,
           this.filterEventType,
+          this.filterDomainCodename,
           fromDate,
           to
       ).subscribe(result => {
@@ -131,11 +141,11 @@ export class WebhookHistoryComponent implements OnInit {
       });
 
     } else {
-      this.webhookService.getAllHistoryPageable(
+      this.webhookService.getAllHistoryByDomainPageable(
+          domainId,
           paginatorEvent,
           this.filterEventId,
           this.filterEventType,
-          this.filterDomainCodename,
           fromDate,
           to
       ).subscribe(result => {

@@ -1,7 +1,7 @@
-import {Injectable} from '@angular/core';
+﻿import {Injectable} from '@angular/core';
 import {BehaviorSubject} from 'rxjs';
 
-@Injectable()
+@Injectable({providedIn: 'root'})
 export class UserDataService {
 
   private readonly domainIdSelectionSource = new BehaviorSubject<number>(0);

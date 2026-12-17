@@ -4,10 +4,9 @@ import {BundleDetailsComponent} from './bundle-details.component';
 import {ActivatedRoute, provideRouter} from '@angular/router';
 import {TranslateModule} from '@ngx-translate/core';
 import {FormsModule} from '@angular/forms';
-import {TabsModule} from 'primeng/tabs';
-import {MultiSelectModule} from 'primeng/multiselect';
-import {provideNoopAnimations} from '@angular/platform-browser/animations';
-import {BundleService} from '../../../service/bundle.service';
+import {TabsModule} from '@openng/optimus-ui/tabs';
+  import {MultiSelectModule} from '@openng/optimus-ui/multiselect';
+  import {BundleService} from '../../../service/bundle.service';
 import {AppsService} from '../../../service';
 import {ToastContainerComponent} from '../../../shared/toast-container/toast-container.component';
 import {of} from 'rxjs';
@@ -17,7 +16,9 @@ import {ModalComponent} from '../../../shared';
 @Component({
     selector: 'nmaas-modal',
     template: '<p>Nmaas Modal Mock</p>',
-    standalone: false
+    imports: [FormsModule,
+        TabsModule,
+        MultiSelectModule]
 })
 class MockNmaasModalComponent extends ModalComponent {
 }
@@ -37,23 +38,21 @@ describe('BundleDetailsComponent', () => {
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            declarations: [BundleDetailsComponent, MockNmaasModalComponent],
-            imports: [
-                TranslateModule.forRoot(),
-                FormsModule,
-                TabsModule,
-                MultiSelectModule,
-
-            ],
-            providers: [
-                provideRouter([]),
-                provideNoopAnimations(),
-                {provide: ActivatedRoute, useValue: {params: of({id: '1'}), snapshot: {data: {}}}},
-                {provide: BundleService, useValue: bundleServiceMock},
-                {provide: AppsService, useValue: appsServiceMock},
-                {provide: ToastContainerComponent, useValue: toastMock},
-            ],
-        }).compileComponents();
+    imports: [
+        TranslateModule.forRoot(),
+        FormsModule,
+        TabsModule,
+        MultiSelectModule,
+        BundleDetailsComponent, MockNmaasModalComponent,
+    ],
+    providers: [
+        provideRouter([]),
+        { provide: ActivatedRoute, useValue: { params: of({ id: '1' }), snapshot: { data: {} } } },
+        { provide: BundleService, useValue: bundleServiceMock },
+        { provide: AppsService, useValue: appsServiceMock },
+        { provide: ToastContainerComponent, useValue: toastMock },
+    ],
+}).compileComponents();
 
 
         fixture = TestBed.createComponent(BundleDetailsComponent);

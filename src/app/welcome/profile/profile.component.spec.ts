@@ -2,8 +2,7 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {ProfileComponent} from './profile.component';
 import {Component} from '@angular/core';
-import {ActivatedRoute} from '@angular/router';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter} from '@angular/router';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {UserService} from '../../service';
 import {AuthService} from '../../auth/auth.service';
@@ -21,24 +20,21 @@ class TranslateFakeLoader implements TranslateLoader {
 
 @Component({
     selector: 'nmaas-userdetails',
-    template: '<p>Nmaas Userdetails Mock</p>',
-    standalone: false
+    template: '<p>Nmaas Userdetails Mock</p>'
 })
 class MockNmaasUserDetailsComponent {
 }
 
 @Component({
     selector: 'nmaas-userprivileges',
-    template: '<p>Nmaas User Privileges Mock</p>',
-    standalone: false
+    template: '<p>Nmaas User Privileges Mock</p>'
 })
 class MockNmaasUserPrivilegesComponent {
 }
 
 @Component({
     selector: 'nmaas-ssh-keys',
-    template: '<p>Nmaas ssh keys component</p>',
-    standalone: false
+    template: '<p>Nmaas ssh keys component</p>'
 })
 class MockNmaasSshKeysComponent {
 }
@@ -61,30 +57,27 @@ describe('ProfileComponent', () => {
         fragmentSubject = new Subject<string>();
 
         TestBed.configureTestingModule({
-            declarations: [
-                ProfileComponent,
-                MockNmaasUserDetailsComponent,
-                MockNmaasUserPrivilegesComponent,
-                MockNmaasSshKeysComponent,
-            ],
-            imports: [
-                RouterTestingModule,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ],
-            providers: [
-                {provide: ActivatedRoute, useValue: {fragment: fragmentSubject.asObservable()}},
-                {provide: UserService, useValue: {}},
-                {provide: AuthService, useValue: authServiceSpy},
-                {provide: ProfileService, useValue: profileServiceSpy},
-                {provide: ContentDisplayService, useValue: {}},
-                {provide: InternationalizationService, useValue: internationalizationSpy}
-            ]
-        })
+    imports: [
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        ProfileComponent,
+        MockNmaasUserDetailsComponent,
+        MockNmaasUserPrivilegesComponent,
+        MockNmaasSshKeysComponent,
+    ],
+    providers: [
+        provideRouter([]),
+        { provide: UserService, useValue: {} },
+        { provide: AuthService, useValue: authServiceSpy },
+        { provide: ProfileService, useValue: profileServiceSpy },
+        { provide: ContentDisplayService, useValue: {} },
+        { provide: InternationalizationService, useValue: internationalizationSpy }
+    ]
+})
             .compileComponents();
     }));
 

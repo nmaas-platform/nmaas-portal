@@ -25,7 +25,6 @@ describe('ClusterManagerDetailsComponent', () => {
   let component: ClusterManagerDetailsComponent;
   let fixture: ComponentFixture<ClusterManagerDetailsComponent>;
   let clusterService: jasmine.SpyObj<ClusterManagerService>;
-  let mockRouter: jasmine.SpyObj<Router>;
   let mockActivatedRoute: any;
   let userDataService: jasmine.SpyObj<UserDataService>;
   let mockToast: jasmine.SpyObj<ToastContainerComponent>;
@@ -90,7 +89,6 @@ describe('ClusterManagerDetailsComponent', () => {
     mockToast = jasmine.createSpyObj('ToastContainerComponent', ['show']);
 
     TestBed.configureTestingModule({
-    declarations: [ClusterManagerDetailsComponent],
     schemas: [NO_ERRORS_SCHEMA, CUSTOM_ELEMENTS_SCHEMA],
     imports: [FormsModule,
         CommonModule,
@@ -99,7 +97,7 @@ describe('ClusterManagerDetailsComponent', () => {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
+        }), ClusterManagerDetailsComponent],
     providers: [
         { provide: ClusterManagerService, useValue: clusterServiceSpy },
         { provide: Router, useValue: routerSpy },
@@ -113,7 +111,6 @@ describe('ClusterManagerDetailsComponent', () => {
 }).compileComponents();
 
     clusterService = TestBed.inject(ClusterManagerService) as jasmine.SpyObj<ClusterManagerService>;
-    mockRouter = TestBed.inject(Router) as jasmine.SpyObj<Router>;
     userDataService = TestBed.inject(UserDataService) as jasmine.SpyObj<UserDataService>;
   }));
 
@@ -190,8 +187,6 @@ describe('ClusterManagerDetailsComponent', () => {
   });
 
   it('should send cluster with file', () => {
-    const mockFile = new File(['test content'], 'test.yaml', { type: 'application/x-yaml' });
-    const mockEvent = { files: [mockFile] };
     const mockResponse: ClusterManager = {
       id: 1,
       name: 'Test Cluster',

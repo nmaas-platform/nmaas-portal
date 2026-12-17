@@ -1,8 +1,7 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+﻿import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {AccessMethodsModalComponent} from './access-methods-modal.component';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
-import {SharedModule} from '../../../../shared';
 import {ServiceAccessMethod, ServiceAccessMethodType} from '../../../../model/service-access-method';
 import {of} from 'rxjs';
 
@@ -26,17 +25,17 @@ describe('AccessMethodsModalComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ AccessMethodsModalComponent ],
-      imports: [
-          SharedModule,
+    imports: [
+
         TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateFakeLoader
-          }
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
         }),
-      ]
-    })
+        AccessMethodsModalComponent,
+    ]
+})
     .compileComponents();
   }));
 

@@ -1,30 +1,14 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+﻿import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { ModalGuestUserComponent } from './modal-guest-user.component';
-import {Component} from '@angular/core';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {ModalComponent} from '../../../shared/modal';
-import {DialogModule} from 'primeng/dialog';
-import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
-import {of} from 'rxjs';
+  import {DialogModule} from '@openng/optimus-ui/dialog';
+  import {of} from 'rxjs';
 
 class TranslateFakeLoader implements TranslateLoader {
   getTranslation(lang: string) {
     return of({});
-  }
-}
-
-@Component({
-    selector: 'nmaas-modal',
-    template: '<p>Modal Mock</p>',
-    standalone: false
-})
-class ModalMock {
-  setModalType(arg: string) {
-
-  }
-  setStatusOfIcons(arg: boolean) {
-
   }
 }
 
@@ -34,18 +18,17 @@ describe('ModalGuestUserComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ ModalGuestUserComponent, ModalComponent ],
-      imports: [
+    imports: [
         DialogModule,
-        BrowserAnimationsModule,
         TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateFakeLoader
-          }
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
         }),
-      ]
-    })
+        ModalGuestUserComponent, ModalComponent,
+    ]
+})
     .compileComponents();
   }));
 

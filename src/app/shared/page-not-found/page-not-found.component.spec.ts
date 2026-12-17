@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {PageNotFoundComponent} from './page-not-found.component';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter} from '@angular/router';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {of} from 'rxjs';
 
@@ -17,19 +17,19 @@ describe('PageNotFoundComponent', () => {
 
     beforeEach(waitForAsync(() => {
         TestBed.configureTestingModule({
-            declarations: [
-                PageNotFoundComponent,
-            ],
-            imports: [
-                RouterTestingModule,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ]
-        }).compileComponents();
+    imports: [
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        PageNotFoundComponent,
+    ],
+    providers: [
+        provideRouter([])
+    ]
+}).compileComponents();
     }));
 
     beforeEach(() => {

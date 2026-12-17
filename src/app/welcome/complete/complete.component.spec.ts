@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { CompleteComponent } from './complete.component';
 import {ReactiveFormsModule} from '@angular/forms';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter} from '@angular/router';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {UserService} from '../../service';
 import {ProfileService} from '../../service/profile.service';
@@ -34,29 +34,26 @@ describe('CompleteComponent', () => {
         profileServiceSpy.getOne.and.returnValue(of())
 
         TestBed.configureTestingModule({
-            declarations: [
-                CompleteComponent,
-                ModalComponent,
-            ],
-            imports: [
-                ReactiveFormsModule,
-                RouterTestingModule,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ],
-            providers: [
-                {provide: UserService, useValue: {}},
-                {provide: ProfileService, useValue: profileServiceSpy},
-                {provide: AuthService, useValue: authServiceSpy},
-                {provide: InternationalizationService, useValue: internationalizationSpy},
-            ],
-            schemas: [CUSTOM_ELEMENTS_SCHEMA],
-
-        })
+    imports: [
+        ReactiveFormsModule,
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        CompleteComponent,
+        ModalComponent,
+    ],
+    providers: [
+        provideRouter([]),
+        { provide: UserService, useValue: {} },
+        { provide: ProfileService, useValue: profileServiceSpy },
+        { provide: AuthService, useValue: authServiceSpy },
+        { provide: InternationalizationService, useValue: internationalizationSpy },
+    ],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA],
+})
             .compileComponents();
     }));
 

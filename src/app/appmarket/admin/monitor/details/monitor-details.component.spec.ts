@@ -1,13 +1,12 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+﻿import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {MonitorDetailsComponent} from './monitor-details.component';
 import {FormsModule} from '@angular/forms';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter, RouterLink} from '@angular/router';
 import {MonitorService} from '../../../../service/monitor.service';
 import {MonitorEntry} from '../../../../model/monitorentry';
-import {Observable, of} from 'rxjs';
+import {EMPTY, Observable, of} from 'rxjs';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
-import {PipesModule} from '../../../../pipe/pipes.module';
 
 class TranslateFakeLoader implements TranslateLoader {
     getTranslation(lang: string) {
@@ -16,42 +15,38 @@ class TranslateFakeLoader implements TranslateLoader {
 }
 
 class MockMonitorService {
-    private readonly url: string;
-
-    constructor() {
-        this.url = 'http://localhost/api';
-    }
+    private readonly url: string = 'http://localhost/api';
 
     public createMonitorEntryAndJob(monitorEntry: MonitorEntry): Observable<any> {
-        return of<MonitorEntry>();
+        return EMPTY;
     }
 
     public updateMonitorEntryAndJob(monitorEntry: MonitorEntry): Observable<any> {
-        return of<MonitorEntry>();
+        return EMPTY;
     }
 
     public deleteMonitorEntryAndJob(serviceName: string): Observable<any> {
-        return of<MonitorEntry>();
+        return EMPTY;
     }
 
     public getAllMonitorEntries(): Observable<MonitorEntry[]> {
-        return of<MonitorEntry[]>();
+        return EMPTY;
     }
 
     public getOneMonitorEntry(serviceName: string): Observable<MonitorEntry> {
-        return of<MonitorEntry>();
+        return EMPTY;
     }
 
     public executeJob(serviceName: string): Observable<any> {
-        return of<MonitorEntry>();
+        return EMPTY;
     }
 
     public resumeJob(serviceName: string): Observable<any> {
-        return of<any>();
+        return EMPTY;
     }
 
     public pauseJob(serviceName: string): Observable<any> {
-        return of<any>();
+        return EMPTY;
     }
 }
 
@@ -61,22 +56,23 @@ describe('MonitorDetailsComponent', () => {
 
     beforeEach(waitForAsync(() => {
         TestBed.configureTestingModule({
-            declarations: [MonitorDetailsComponent],
-            imports: [
-                FormsModule,
-                RouterTestingModule,
-                PipesModule,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ],
-            providers: [
-                {provide: MonitorService, useClass: MockMonitorService},
-            ],
-        })
+    imports: [
+        FormsModule,
+        RouterLink,
+
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        MonitorDetailsComponent,
+    ],
+    providers: [
+        provideRouter([]),
+        { provide: MonitorService, useClass: MockMonitorService },
+    ],
+})
             .compileComponents();
     }));
 

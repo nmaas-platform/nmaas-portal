@@ -1,35 +1,42 @@
-import { User, UserListEntry } from '../../../model';
-import { CacheService, CustomerSearchCriteria, DomainService, UserService } from '../../../service';
+﻿import { User, UserListEntry } from '../../../model';
+import { DomainService, UserService } from '../../../service';
 import { BaseComponent } from '../../common/basecomponent/base.component';
 import {
   ChangeDetectorRef,
   Component,
-  EventEmitter,
-  Input,
-  OnChanges,
   OnDestroy,
   OnInit,
-  Output,
-  SimpleChanges,
   ViewChild
 } from '@angular/core';
-import { debounceTime, distinctUntilChanged, Observable, of, Subject } from 'rxjs';
+import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
 
-import { Role, UserRole } from '../../../model/userrole';
+import { Role } from '../../../model/userrole';
 import { UserDataService } from '../../../service/userdata.service';
 import { AuthService } from '../../../auth/auth.service';
 
 import { Router } from '@angular/router';
-import { TranslateService } from '@ngx-translate/core';
-import { PaginationSettings, PrimeNgLazyLoadEvent } from '../../../service/page';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { PaginationSettings, OptimusLazyLoadEvent } from '../../../service/page';
 import {ModalComponent} from '../../modal';
+import { Bind } from '@openng/optimus-ui/bind';
+import { IconField } from '@openng/optimus-ui/iconfield';
+import { FormsModule } from '@angular/forms';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { InputIcon } from '@openng/optimus-ui/inputicon';
+import { TableModule } from '@openng/optimus-ui/table';
+import { PrimeTemplate } from '@openng/optimus-ui/api';
+import { RolesDirective } from '../../../directive/roles.directive';
+import { RolesExcludedDirective } from '../../../directive/roles-exluded.directive';
+import { Select } from '@openng/optimus-ui/select';
+import { NgClass } from '@angular/common';
+import { ModalComponent as ModalComponent_1 } from '../../modal/modal.component';
 
 
 @Component({
     selector: 'user-domain-list',
     templateUrl: './user-domain-list.component.html',
     styleUrl: './user-domain-list.component.css',
-    standalone: false
+    imports: [Bind, IconField, FormsModule, InputText, InputIcon, TableModule, PrimeTemplate, RolesDirective, RolesExcludedDirective, Select, NgClass, ModalComponent_1, TranslatePipe]
 })
 export class UserDomainListComponent extends BaseComponent implements OnInit, OnDestroy {
   public users_item_number_key = 'NUMBER_OF_USERS_ITEM_KEY';
@@ -58,17 +65,17 @@ export class UserDomainListComponent extends BaseComponent implements OnInit, On
   public usersToAdd: User[] = [];
 
 
-  private lazyLoadSubject = new Subject<PrimeNgLazyLoadEvent>();
+  private readonly lazyLoadSubject = new Subject<OptimusLazyLoadEvent>();
   private debounceTimeMs = 300; // Debounce time in milliseconds (e.g., 300ms)
 
 
-  constructor(private userService: UserService,
-    public domainService: DomainService,
-    private userDataService: UserDataService,
-    public authService: AuthService,
-    private router: Router,
-    private translate: TranslateService,
-    private cdr: ChangeDetectorRef) {
+  constructor(private readonly userService: UserService,
+    public readonly domainService: DomainService,
+    private readonly userDataService: UserDataService,
+    public readonly authService: AuthService,
+    private readonly router: Router,
+    private readonly translate: TranslateService,
+    private readonly cdr: ChangeDetectorRef) {
     super();
   }
 
@@ -85,7 +92,6 @@ export class UserDomainListComponent extends BaseComponent implements OnInit, On
       this.loadUsers();
 
     });
-    // this.getAllDomain();
 
     this.lazyLoadSubject.pipe(
       debounceTime(this.debounceTimeMs), // Wait for debounceTimeMs after the last event
@@ -106,12 +112,12 @@ export class UserDomainListComponent extends BaseComponent implements OnInit, On
     this.paginationSettings.totalElements = page.totalElements; // Set the total number of elements
   }
 
-  onTableLazyLoad(event: PrimeNgLazyLoadEvent): void {
+  onTableLazyLoad(event: OptimusLazyLoadEvent): void {
     this.lazyLoadSubject.next(event); // Emit the event to the Subject
   }
 
 
-  loadUsers(event?: PrimeNgLazyLoadEvent): void {
+  loadUsers(event?: OptimusLazyLoadEvent): void {
     this.loading = true;
     this.cdr.detectChanges();
     console.log('Loading domains with event:', event);
@@ -122,11 +128,17 @@ export class UserDomainListComponent extends BaseComponent implements OnInit, On
       this.paginationSettings.pageNumber = (event.rows > 0) ? Math.floor(event.first / event.rows) + 1 : 1;
 
       this.paginationSettings.sortField = event.sortField || 'id';
-      this.paginationSettings.sortOrder = event.sortOrder === 1 ? 'asc' : (event.sortOrder === -1 ? 'desc' : 'asc');
+      if (event.sortOrder === 1) {
+        this.paginationSettings.sortOrder = 'asc';
+      } else if (event.sortOrder === -1) {
+        this.paginationSettings.sortOrder = 'desc';
+      } else {
+        this.paginationSettings.sortOrder = 'asc';
+      }
 
     }
 
-    const paginatorEventForService: PrimeNgLazyLoadEvent = {
+    const paginatorEventForService: OptimusLazyLoadEvent = {
       first: (this.paginationSettings.pageNumber - 1) * this.paginationSettings.maxItemsOnPage,
       rows: this.paginationSettings.maxItemsOnPage,
       sortField: this.paginationSettings.sortField,
@@ -148,7 +160,7 @@ export class UserDomainListComponent extends BaseComponent implements OnInit, On
         }
       });
     } else {
-      this.userService.getAllListDomain(paginatorEventForService, this.searchValue, this.domainId).subscribe({
+      this.userService.getAllListDomain(paginatorEventForService, this.domainId, this.searchValue).subscribe({
         next: (page) => {
           this.setPaginationSettings(page);
           this.users = page.content;
@@ -222,7 +234,7 @@ export class UserDomainListComponent extends BaseComponent implements OnInit, On
     if (user.enabled) {
       return false;
     }
-    if (user.ssoUser) {
+    if (user.externalUser) {
       return false;
     }
     const result = user.roles.find(
@@ -251,7 +263,6 @@ export class UserDomainListComponent extends BaseComponent implements OnInit, On
       Number(this.domainId === this.domainService.getGlobalDomainId())) {
       // admin (global) role set
       roles = [Role.ROLE_OPERATOR, Role.ROLE_TOOL_MANAGER, Role.ROLE_SYSTEM_ADMIN];
-      // roles = this.filterRoles(roles, this.domainId);
     } else if (this.domainId != null) {
       // default (domain) role set
       roles = [Role.ROLE_USER, Role.ROLE_DOMAIN_ADMIN, Role.ROLE_GUEST];
@@ -266,7 +277,6 @@ export class UserDomainListComponent extends BaseComponent implements OnInit, On
     if (event.value !== null) {
       this.userService.addRole(user.id, event.value, domainId).subscribe(() => this.loadUsers())
     } else {
-      const foundUser = this.users.find(user => user.id === event.userId);
       this.onRemoveRole({ id: user.id, role: event.value })
     }
   }

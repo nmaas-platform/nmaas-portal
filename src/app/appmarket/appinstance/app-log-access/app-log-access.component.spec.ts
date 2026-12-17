@@ -19,17 +19,17 @@ describe('AppLogAccessComponent', () => {
 
     beforeEach(async () => {
         await TestBed.configureTestingModule({
-            declarations: [AppLogAccessComponent],
-            imports: [
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                })
-            ],
-            providers: [AppLogsService, HttpClient, HttpHandler, {provide: ActivatedRoute, useValue: {params: of({id: 1})}}]
-        })
+    imports: [
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        AppLogAccessComponent
+    ],
+    providers: [AppLogsService, HttpClient, HttpHandler, { provide: ActivatedRoute, useValue: { params: of({ id: 1 }) } }]
+})
             .compileComponents();
 
         fixture = TestBed.createComponent(AppLogAccessComponent);

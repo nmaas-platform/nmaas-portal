@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {LogoutComponent} from './logout.component';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter} from '@angular/router';
 import createSpyObj = jasmine.createSpyObj;
 import {of} from 'rxjs';
 import {AuthService} from '../../auth/auth.service';
@@ -13,23 +13,22 @@ describe('LogoutComponent', () => {
 
     beforeEach(waitForAsync(() => {
         const authServiceSpy = createSpyObj('AuthService', ['logout'])
+        authServiceSpy.logout.and.returnValue(false);
         const configServiceSpy = createSpyObj('ConfigurationService', ['getConfiguration'])
         configServiceSpy.getConfiguration.and.returnValue(of({
             ssoLoginAllowed: false
         }));
 
         TestBed.configureTestingModule({
-            declarations: [LogoutComponent],
-            imports: [
-                RouterTestingModule.withRoutes(
-                    [{path: 'welcome', redirectTo: ''}]
-                )
-            ],
-            providers: [
-                {provide: AuthService, useValue: authServiceSpy},
-                {provide: ConfigurationService, useValue: configServiceSpy},
-            ]
-        })
+    imports: [
+        LogoutComponent
+    ],
+    providers: [
+        provideRouter([{ path: 'welcome', redirectTo: '' }]),
+        { provide: AuthService, useValue: authServiceSpy },
+        { provide: ConfigurationService, useValue: configServiceSpy },
+    ]
+})
             .compileComponents();
     }));
 

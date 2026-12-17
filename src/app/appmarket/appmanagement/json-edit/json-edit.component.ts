@@ -1,11 +1,12 @@
 import {Component, EventEmitter, Input, Output} from '@angular/core';
-import {AbstractControl, UntypedFormControl, UntypedFormGroup, ValidationErrors} from '@angular/forms';
+import { AbstractControl, UntypedFormControl, UntypedFormGroup, ValidationErrors, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
 
 export function jsonValidator(control: AbstractControl): ValidationErrors | null {
 
   try {
     JSON.parse(control.value);
-  } catch (e) {
+  } catch {
     return { jsonInvalid: true };
   }
 
@@ -16,7 +17,7 @@ export function jsonValidator(control: AbstractControl): ValidationErrors | null
     selector: 'app-json-edit',
     templateUrl: './json-edit.component.html',
     styleUrls: [],
-    standalone: false
+    imports: [FormsModule, ReactiveFormsModule, TranslatePipe]
 })
 export class JsonEditComponent {
 

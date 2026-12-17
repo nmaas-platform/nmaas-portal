@@ -1,48 +1,48 @@
 @if (app && showAppInList && !showSubscribed) {
     <div class="col-xs-12 col-sm-12 col-md-6 col-lg-4 col-xl-3">
-        <div class="app-card clickable-tail" [routerLink]="['/apps', app.id]">
+        <a class="app-card clickable-tail" [routerLink]="['/apps', app.id]">
             <div class="element-container">
                 <div [class.subscribed]="selected">
                     <i [class.pi]="selected" [class.pi-star-fill]="selected" [class.star]="selected"></i>
                 </div>
                 <div class="image-container-outer">
                     <img class="center center-block image-container" alt="App logo"
+                         defaultLogo
                          [src]="appImagesService.getAppLogoUrl(app?.id) | secure"
-                         onError="this.src='assets/images/app-logo-example.png';"/>
+                         [defaultLogo]="'assets/images/app-logo-example.png'"/>
                 </div>
                 <div class="text-center description-container">
                     <h3 class="app-name mt-2">{{ app?.name }}</h3>
                     <div class="text-two-lines">{{ getDescription()?.briefDescription }}</div>
                 </div>
-                <div (click)="$event.stopPropagation()">
-                    @if (isInBundle) {
-                        <button type="button" class="btn btn-secondary" (click)="showBundlesModal()"
-                        >{{'BUNDLES.TITLE' | translate}}</button>
-                    }
-                </div>
+                @if (isInBundle) {
+                    <button type="button" class="btn btn-secondary" (click)="showBundlesModal(); $event.stopPropagation()"
+                    >{{'BUNDLES.TITLE' | translate}}</button>
+                }
             </div>
-        </div>
+        </a>
     </div>
 }
 
 @if (selected && showAppInList && showSubscribed) {
     <div class="col-xs-12 col-sm-12 col-md-6 col-lg-4 col-xl-3">
-        <div class="app-card clickable-tail" [routerLink]="['/apps', app.id]">
+        <a class="app-card clickable-tail" [routerLink]="['/apps', app.id]">
             <div class="element-container">
                 <div [class.subscribed]="selected">
                     <i [class.pi]="selected" [class.pi-star-fill]="selected" [class.star]="selected"></i>
                 </div>
                 <div class="image-container-outer">
                     <img class="center center-block image-container" alt="App logo"
+                         defaultLogo
                          [src]="appImagesService.getAppLogoUrl(app?.id) | secure"
-                         onError="this.src='assets/images/app-logo-example.png';"/>
+                         [defaultLogo]="'assets/images/app-logo-example.png'"/>
                 </div>
                 <div class="text-center description-container">
                     <h3 class="app-name">{{ app?.name }}</h3>
                     <div class="text-two-lines">{{ getDescription()?.briefDescription }}</div>
                 </div>
             </div>
-        </div>
+        </a>
     </div>
 }
 <nmaas-modal #bundleModal [width]="'70vw'" [height]="'70vh'">
@@ -80,7 +80,7 @@
                                 <div style="display: flex;">
                                     @for (bundleApp of bundle.apps; track bundleApp.id) {
                                         <div class="col-xs-12 col-sm-12 col-md-6 col-lg-4 col-xl-3">
-                                            <div class="app-card-bundles clickable-tail"
+                                            <a class="app-card-bundles clickable-tail"
                                                     [routerLink]="['/apps', bundleApp.id]">
 
                                                 <div class="element-container">
@@ -88,8 +88,9 @@
                                                         <img
                                                                 class="center center-block image-container"
                                                                 alt="App logo"
+                                                                defaultLogo
                                                                 [src]="appImagesService.getAppLogoUrl(bundleApp.id) | secure"
-                                                                onError="this.src='assets/images/app-logo-example.png';"/>
+                                                                [defaultLogo]="'assets/images/app-logo-example.png'"/>
                                                     </div>
 
                                                     <div class="text-center description-container">
@@ -100,7 +101,7 @@
                                                     </div>
                                                 </div>
 
-                                            </div>
+                                            </a>
                                         </div>
                                     }
                                 </div>

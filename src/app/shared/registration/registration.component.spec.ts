@@ -9,9 +9,9 @@ import {AppConfigService, ConfigurationService} from '../../service';
 import {ModalComponent} from '../modal';
 import createSpyObj = jasmine.createSpyObj;
 import {of} from 'rxjs';
-import {RouterTestingModule} from '@angular/router/testing';
+import {RouterLink, provideRouter} from '@angular/router';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
-import { PasswordModule } from 'primeng/password';
+import { PasswordModule } from '@openng/optimus-ui/password';
 class TranslateFakeLoader implements TranslateLoader {
     getTranslation(lang: string) {
         return of({});
@@ -31,26 +31,27 @@ describe('RegistrationComponent', () => {
         configurationServiceSpy.updateConfiguration.and.returnValue(of())
 
         TestBed.configureTestingModule({
-            declarations: [RegistrationComponent, ModalComponent],
-            imports: [
-                ReactiveFormsModule,
-                PasswordModule,
-                RouterTestingModule,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ],
-            providers: [
-                {provide: RegistrationService, useValue: registrationServiceSpy},
-                {provide: ConfigurationService, useValue: configurationServiceSpy},
-                {provide: AppConfigService, useValue: {}},
-                {provide: ReCaptchaV3Service, useValue: {}},
-            ],
-            schemas: [CUSTOM_ELEMENTS_SCHEMA],
-        })
+    imports: [
+        ReactiveFormsModule,
+        PasswordModule,
+        RouterLink,
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        RegistrationComponent, ModalComponent,
+    ],
+    providers: [
+        provideRouter([]),
+        { provide: RegistrationService, useValue: registrationServiceSpy },
+        { provide: ConfigurationService, useValue: configurationServiceSpy },
+        { provide: AppConfigService, useValue: { getApiUrl: () => '' } },
+        { provide: ReCaptchaV3Service, useValue: {} },
+    ],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA],
+})
             .compileComponents();
     }));
 

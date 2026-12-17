@@ -24,21 +24,21 @@ describe('AppAddJsonAppComponent', () => {
     mockRouter = jasmine.createSpyObj('Router', ['navigate']);
 
     await TestBed.configureTestingModule({
-      declarations: [AppAddJsonAppComponent, ModalComponent],
-      imports: [
-          TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-      ],
-      providers: [
+    imports: [
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        AppAddJsonAppComponent, ModalComponent,
+    ],
+    providers: [
         { provide: AppsService, useValue: mockAppsService },
         { provide: Router, useValue: mockRouter }
-      ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA]
-    }).compileComponents();
+    ],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA]
+}).compileComponents();
 
     fixture = TestBed.createComponent(AppAddJsonAppComponent);
     component = fixture.componentInstance;
@@ -95,7 +95,7 @@ describe('AppAddJsonAppComponent', () => {
 
   it('should handle error during JSON submission', () => {
     component.jsonText = JSON.stringify({ key: 'value' });
-    mockAppsService.createApplicationDTO.and.returnValue(throwError({ message: 'Error occurred' }));
+    mockAppsService.createApplicationDTO.and.returnValue(throwError(() => ({ message: 'Error occurred' })));
 
     component.sendJsonText();
 

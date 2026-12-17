@@ -9,12 +9,19 @@ import {ComponentMode, ModalComponent} from '../../../shared';
 import {AppsService} from '../../../service';
 import {ApplicationBase} from '../../../model/application-base';
 import {ToastContainerComponent, ToastMode} from '../../../shared/toast-container/toast-container.component';
+import { FormsModule } from '@angular/forms';
+import { Bind } from '@openng/optimus-ui/bind';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { Textarea } from '@openng/optimus-ui/textarea';
+import { MultiSelect } from '@openng/optimus-ui/multiselect';
+import { ModalComponent as ModalComponent_1 } from '../../../shared/modal/modal.component';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-bundle-details',
     templateUrl: './bundle-details.component.html',
     styleUrl: './bundle-details.component.css',
-    standalone: false
+    imports: [FormsModule, Bind, InputText, Textarea, MultiSelect, ModalComponent_1, TranslatePipe]
 })
 export class BundleDetailsComponent extends BaseComponent implements OnInit {
 
@@ -131,9 +138,6 @@ export class BundleDetailsComponent extends BaseComponent implements OnInit {
         };
     }
 
-    // getDescription(lang: string): BundleDescription | undefined {
-    //     return this.bundle.descriptions?.find(d => d.language === lang);
-    // }
 
     addDescription(lang: string): void {
         this.bundle.descriptions ??= [];
@@ -149,7 +153,6 @@ export class BundleDetailsComponent extends BaseComponent implements OnInit {
     }
 
     protected closeModal() {
-        // this.bundle.apps = this.apps;
         this.modal.hide();
     }
 

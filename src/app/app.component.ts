@@ -1,19 +1,24 @@
-import {Component, ViewEncapsulation} from '@angular/core';
+import {Component, OnInit, ViewEncapsulation} from '@angular/core';
+import {RouterOutlet} from '@angular/router';
 import {AppConfigService, ConfigurationService} from './service';
 import {TranslateService} from '@ngx-translate/core';
 import {AuthService} from './auth/auth.service';
 import {Router} from '@angular/router';
 import {ServiceUnavailableService} from './service-unavailable/service-unavailable.service';
 import {IdleTimer} from './auth/idle-timer';
-import {PrimeNG} from 'primeng/config';
+import {Optimus} from '@openng/optimus-ui/config';
 import {ThemeModeService} from './service/theme-mode.service';
+import {NavbarComponent} from './shared/navbar/navbar.component';
+import {LeftMenuComponent} from './shared/left-menu/left-menu.component';
+import {FooterComponent} from './shared/footer/footer.component';
+import {ToastContainerComponent} from './shared/toast-container/toast-container.component';
 
 @Component({
     selector: 'nmaas-root',
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.css'],
     encapsulation: ViewEncapsulation.None,
-    standalone: false
+    imports: [RouterOutlet, NavbarComponent, LeftMenuComponent, FooterComponent, ToastContainerComponent]
 })
 export class AppComponent {
 
@@ -21,15 +26,15 @@ export class AppComponent {
     private timer: IdleTimer;
     public isLoggedIn = null;
 
-    constructor(private appConfigService: AppConfigService, private configService: ConfigurationService,
-                public authService: AuthService, private translate: TranslateService,
-                private router: Router, private serviceHealth: ServiceUnavailableService,
-                private primeNg: PrimeNG,
-                private themeModeService: ThemeModeService) {
+    constructor(readonly appConfigService: AppConfigService, private readonly configService: ConfigurationService,
+                public authService: AuthService, readonly translate: TranslateService,
+                readonly router: Router, readonly serviceHealth: ServiceUnavailableService,
+                readonly optimus: Optimus,
+                readonly themeModeService: ThemeModeService) {
     }
 
     async ngOnInit() {
-        this.primeNg.ripple.set(true);
+        this.optimus.ripple.set(true);
         this.isLoggedIn = this.authService.isLogged();
         if (this.serviceHealth.isServiceAvailable === false) {
             this.router.navigate(['/service-unavailable']);
@@ -46,8 +51,12 @@ export class AppComponent {
             this.timer = new IdleTimer({
                 timeout: 900, // 15 min
                 onTimeout: () => {
-                    this.authService.logout();
-                    this.router.navigate(['/welcome'], {queryParams: {logout: 'TIMEOUT'}});
+                    // SSO users are redirected to the provider logout page,
+                    // which already brings the browser back to the portal
+                    const redirectedToProvider = this.authService.logout();
+                    if (!redirectedToProvider) {
+                        this.router.navigate(['/welcome'], {queryParams: {logout: 'TIMEOUT'}});
+                    }
                 }
             });
         }
@@ -74,10 +83,13 @@ export class AppComponent {
         if (this.authService.getSelectedLanguage() != null) {
             this.setLanguage(this.authService.getSelectedLanguage());
         } else {
-            this.configService.getConfiguration().subscribe(config => {
-                this.setLanguage(config.defaultLanguage);
-            }, () => {
-                this.setLanguage('en');
+            this.configService.getConfiguration().subscribe({
+                next: config => {
+                    this.setLanguage(config.defaultLanguage);
+                },
+                error: () => {
+                    this.setLanguage('en');
+                }
             });
         }
     }
@@ -95,7 +107,7 @@ export class AppComponent {
 
     private setLanguage(lang: string) {
         this.translate.use(lang);
-        this.translate.setDefaultLang(lang);
+        this.translate.setFallbackLang(lang);
     }
 
     private delay(ms: number) {

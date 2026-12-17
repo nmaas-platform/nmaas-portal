@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
-import {TranslateService} from '@ngx-translate/core';
-import {MenuItem} from 'primeng/api';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import {MenuItem} from '@openng/optimus-ui/api';
 import {
     ClusterExtNetwork,
     IngressCertificateConfigOption,
@@ -11,16 +11,22 @@ import {
 import {ClusterManager} from '../../../../model/cluster-manager';
 import {ClusterManagerService} from '../../../../service/cluster-manager.service';
 import {DomainService} from '../../../../service';
-import {DatePipe} from '@angular/common';
+import { DatePipe, KeyValuePipe } from '@angular/common';
 import {Router} from '@angular/router';
 import {AuthService} from '../../../../auth/auth.service';
 import {ToastContainerComponent, ToastMode} from '../../../toast-container/toast-container.component';
+import { Steps } from '@openng/optimus-ui/steps';
+import { FormsModule } from '@angular/forms';
+import { Bind } from '@openng/optimus-ui/bind';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { Textarea } from '@openng/optimus-ui/textarea';
+import { Select } from '@openng/optimus-ui/select';
 
 @Component({
     selector: 'app-add-cluster',
     templateUrl: './add-cluster.component.html',
     styleUrl: './add-cluster.component.css',
-    standalone: false
+    imports: [Steps, FormsModule, Bind, InputText, Textarea, Select, KeyValuePipe, TranslatePipe]
 })
 export class AddClusterComponent implements OnInit {
 
@@ -46,13 +52,13 @@ export class AddClusterComponent implements OnInit {
     public secretNamespace = '';
 
 
-    constructor(public translate: TranslateService,
-                private cluserService: ClusterManagerService,
-                private domainService: DomainService,
-                private datePipe: DatePipe,
-                private router: Router,
-                private authService: AuthService,
-                private toast: ToastContainerComponent
+    constructor(public readonly translate: TranslateService,
+                private readonly cluserService: ClusterManagerService,
+                private readonly domainService: DomainService,
+                private readonly datePipe: DatePipe,
+                private readonly router: Router,
+                private readonly authService: AuthService,
+                private readonly toast: ToastContainerComponent
     ) {
         if (authService.getGlobalRole().includes('ROLE_SYSTEM_ADMIN')) {
             this.domainService.getAllBase().subscribe(result => {
@@ -99,24 +105,30 @@ export class AddClusterComponent implements OnInit {
 
     public uploadKubernetesFile(): void {
         if (this.readFromSecret) {
-            this.cluserService.readClusterFile(this.cluster, undefined, this.secretNamespace, this.secretName).subscribe(result => {
-                console.log(result);
-                this.cluster = result;
-                this.error = null;
-                this.nextStep();
-            }, error => {
-                console.error('Error reading Kubernetes from secret:', error);
-                this.error = error.error.message || 'Error reading Kubernetes from secret';
+            this.cluserService.readClusterFile(this.cluster, undefined, this.secretNamespace, this.secretName).subscribe({
+                next: result => {
+                    console.log(result);
+                    this.cluster = result;
+                    this.error = null;
+                    this.nextStep();
+                },
+                error: error => {
+                    console.error('Error reading Kubernetes from secret:', error);
+                    this.error = error.error.message || 'Error reading Kubernetes from secret';
+                }
             });
         } else {
-            this.cluserService.readClusterFile(this.cluster, new File([this.kubernetesFile], 'kubernetes.yaml')).subscribe(result => {
-                console.log(result);
-                this.cluster = result;
-                this.error = null;
-                this.nextStep();
-            }, error => {
-                console.error('Error reading Kubernetes file:', error);
-                this.error = error.error.message || 'Error reading Kubernetes file';
+            this.cluserService.readClusterFile(this.cluster, new File([this.kubernetesFile], 'kubernetes.yaml')).subscribe({
+                next: result => {
+                    console.log(result);
+                    this.cluster = result;
+                    this.error = null;
+                    this.nextStep();
+                },
+                error: error => {
+                    console.error('Error reading Kubernetes file:', error);
+                    this.error = error.error.message || 'Error reading Kubernetes file';
+                }
             });
         }
 
@@ -198,7 +210,7 @@ export class AddClusterComponent implements OnInit {
         this.cluster.externalNetworks.splice(
             this.cluster.externalNetworks.findIndex(
                 function (i) {
-                    return i.id = id;
+                    return i.id === id;
                 }), 1);
     }
 

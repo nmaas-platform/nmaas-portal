@@ -3,10 +3,10 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import {MonitorListComponent} from './monitor-list.component';
 import {  TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {MonitorService} from '../../../../service/monitor.service';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter} from '@angular/router';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import {AppConfigService} from '../../../../service';
-import {Observable, of} from 'rxjs';
+import {of} from 'rxjs';
 import {TimeFormat} from '../../../../model/monitorentry';
 
 class TranslateFakeLoader implements TranslateLoader {
@@ -19,26 +19,22 @@ describe('MonitorListComponent', () => {
   let component: MonitorListComponent;
   let fixture: ComponentFixture<MonitorListComponent>;
   let monitorService: MonitorService;
-  let appConfigService: AppConfigService;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-    declarations: [MonitorListComponent],
-    imports: [RouterTestingModule,
-        TranslateModule.forRoot({
+    imports: [TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
-    providers: [MonitorService, AppConfigService, provideHttpClient(withInterceptorsFromDi())]
+        }), MonitorListComponent],
+    providers: [provideRouter([]), MonitorService, AppConfigService, provideHttpClient(withInterceptorsFromDi())]
 })
     .compileComponents();
   }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(MonitorListComponent);
-    appConfigService = fixture.debugElement.injector.get(AppConfigService);
     component = fixture.componentInstance;
     monitorService = fixture.debugElement.injector.get(MonitorService);
     spyOn(monitorService, 'getAllMonitorEntries').and.returnValue(of([]));

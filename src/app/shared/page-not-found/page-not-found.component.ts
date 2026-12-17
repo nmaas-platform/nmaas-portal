@@ -6,15 +6,14 @@ import {Subscription} from 'rxjs';
 @Component({
     selector: 'app-page-not-found',
     templateUrl: './page-not-found.component.html',
-    styleUrls: ['./page-not-found.component.css'],
-    standalone: false
+    styleUrls: ['./page-not-found.component.css']
 })
 export class PageNotFoundComponent implements OnInit, OnDestroy{
 
   private previousUrl: string;
   private subscription: Subscription;
 
-  constructor(private router: Router) { }
+  constructor(private readonly router: Router) { }
 
   ngOnInit() {
     // Current implementation should always redirect to main page (appmarket) because angular `looses context` after url is entered manually

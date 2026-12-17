@@ -1,12 +1,10 @@
-import { Injectable } from '@angular/core';
+﻿import { Injectable } from '@angular/core';
 import { Subject } from 'rxjs';
 
-@Injectable()
+@Injectable({providedIn: 'root'})
 export class SortService {
 
-    constructor() { }
-
-    private columnSortedSource = new Subject<ColumnSortedEvent>();
+    private readonly columnSortedSource = new Subject<ColumnSortedEvent>();
 
     columnSorted$ = this.columnSortedSource.asObservable();
 

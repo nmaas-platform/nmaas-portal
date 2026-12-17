@@ -111,7 +111,7 @@ export class AppsService extends GenericDataService {
     public setMyAppRateByUrl(urlPath: string): Observable<any> {
         return this.http.post(this.appConfig.getApiUrl() + urlPath, null).pipe(
             debounceTime(10000),
-            catchError((error: any) => observableThrowError((typeof error.json === 'function' ? error.json().message : 'Server error'))));
+            catchError((error: any) => observableThrowError(() => (typeof error.json === 'function' ? error.json().message : 'Server error'))));
     }
 
     // comments
@@ -123,13 +123,13 @@ export class AppsService extends GenericDataService {
     public addAppCommentByUrl(urlPath: string, comment: Comment): Observable<Id> {
         return this.http.post<Id>(this.appConfig.getApiUrl() + urlPath, comment).pipe(
             debounceTime(10000),
-            catchError((error: any) => observableThrowError((typeof error.json === 'function' ? error.json().message : 'Server error'))));
+            catchError((error: any) => observableThrowError(() => (typeof error.json === 'function' ? error.json().message : 'Server error'))));
     }
 
     public deleteAppCommentByUrl(urlPath: string, id: Id): Observable<any> {
         return this.http.delete(this.appConfig.getApiUrl() + urlPath + '/' + id.id).pipe(
             debounceTime(10000),
-            catchError((error: any) => observableThrowError((typeof error.json === 'function' ? error.json().message : 'Server error'))));
+            catchError((error: any) => observableThrowError(() => (typeof error.json === 'function' ? error.json().message : 'Server error'))));
     }
 
     // screenshots
@@ -172,6 +172,6 @@ export class AppsService extends GenericDataService {
     private getByUrl(urlPath: string): Observable<any> {
         return this.http.get(this.appConfig.getApiUrl() + urlPath).pipe(
             debounceTime(10000),
-            catchError((error: any) => observableThrowError((typeof error.json === 'function' ? error.json().message : 'Server error'))));
+            catchError((error: any) => observableThrowError(() => (typeof error.json === 'function' ? error.json().message : 'Server error'))));
     }
 }

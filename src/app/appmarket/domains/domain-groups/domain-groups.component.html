@@ -9,7 +9,7 @@
     </div>
     <div class="flex" style="margin-right:20px">
         <button *roles="['ROLE_SYSTEM_ADMIN','ROLE_GROUP_MANAGER']" [routerLink]="['/admin/domains/groups/add']" class="btn btn-primary"
-       role="button">{{'DOMAINS.ADD_BUTTON' | translate}}</button>
+       >{{'DOMAINS.ADD_BUTTON' | translate}}</button>
     </div>
 </div>
 
@@ -22,17 +22,17 @@
     [sortField]="paginationSettings.sortField" [sortOrder]="paginationSettings.sortOrder === 'asc' ? 1 : -1">
         <ng-template pTemplate="header">
             <tr>
-                <th pSortableColumn="codename">{{'DOMAINS.CODE_NAME' | translate}}
+                <th scope="col" pSortableColumn="codename">{{'DOMAINS.CODE_NAME' | translate}}
                     <p-sortIcon field="codename"></p-sortIcon>
                 </th>
-                <th pSortableColumn="name">{{'APPS_MANAGEMENT.NAME' | translate}}
+                <th scope="col" pSortableColumn="name">{{'APPS_MANAGEMENT.NAME' | translate}}
                     <p-sortIcon field="name"></p-sortIcon>
                 </th>
-                <th pSortableColumn="noOfDomains">
+                <th scope="col" pSortableColumn="noOfDomains">
                     {{'DOMAINS.NUMBER_OF_DOMAINS' | translate}}
                     <p-sortIcon field="noOfDomains"></p-sortIcon>
                 </th>
-                <th></th>
+                <th scope="col"></th>
             </tr>
         </ng-template>
 
@@ -41,94 +41,16 @@
                 <td style="width: 30%" [routerLink]="['view/', domainGroup.id]">{{domainGroup?.codename}}</td>
                 <td style="width: 30%" [routerLink]="['view/', domainGroup.id]" >{{domainGroup?.name}}</td>
                 <td style="width: 30%" [routerLink]="['view/', domainGroup.id]">{{domainGroup.noOfDomains}}</td>
-<!--                <td style="width: 20%" class="text-right">-->
-<!--                    <span class="dropdown">-->
-<!--                        <a style="display: inline-block" class="dropdown-toggle" aria-expanded="false" aria-haspopup="true" data-toggle="dropdown" href="#" role="button">-->
-<!--                            <em class="pi pi-cog" style="font-size: 1.4rem; color: var(&#45;&#45;p-text-0)"></em>-->
-<!--                        </a>-->
-<!--                        <ul class="dropdown-menu pull-right-drop">-->
-<!--                            <li>-->
-<!--                                <a [routerLink]="['/admin/domains/groups/', domainGroup?.id]">{{ 'APPS_MANAGEMENT.EDIT_BUTTON' | translate }}</a>-->
-<!--                            </li>-->
-<!--                            <li>-->
-<!--                                <a (click)="deleteDomainGroup(domainGroup?.id)">{{ 'APP_INSTANCE.REMOVE_BUTTON' | translate }}</a>-->
-<!--                            </li>-->
-<!--                        </ul>-->
-<!--                    </span>-->
-<!--                </td>-->
                 <td class="text-right">
-                    <button type="button"
-                            class="dropdown-button"
-                            (click)="openRowMenu($event, domainGroup)">
+        <button type="button"
+        class="dropdown-button"
+        (click)="openRowMenu($event, domainGroup)"
+        (keydown)="onRowMenuKeydown($event, domainGroup)">
                         <i class="pi pi-cog" style="font-size: 1.4rem; color: var(--p-text-0)"></i>
                     </button>
                     <p-menu #rowMenu [popup]="true" appendTo="body" [model]="rowMenuItems"></p-menu>
                 </td>
             </tr>
-
-<!--            <ng-template ngFor let-domain [ngForOf]="domainGroup.domains">-->
-<!--                <tr *ngIf="domainsRowVisible[i]" class="table-row pointer" [routerLink]="['/admin/domains/view/', domain.id]">-->
-<!--                    <td></td>-->
-<!--                    <td></td>-->
-<!--                    <td></td>-->
-<!--                    <td>{{domain.name}}</td>-->
-<!--                    <td>{{domain.codename}}</td>-->
-<!--                    <td class="text-right"></td>-->
-<!--                </tr>-->
-<!--            </ng-template>-->
         </ng-template>
     </p-table>
 </div>
-
-
-<!--    <table class="table table-hover table-condensed" aria-describedby="Apps management table" style="margin-top: 20px;">-->
-<!--        <thead>-->
-<!--        <tr>-->
-<!--            <th scope="col"></th>-->
-<!--            <th scope="col">{{'APPS_MANAGEMENT.NAME' | translate}}</th>-->
-<!--            <th scope="col">{{'DOMAINS.CODE_NAME' | translate}}</th>-->
-<!--            <th scope="col">{{'DOMAINS.LIST.DOMAIN_NAME' | translate}}</th>-->
-<!--            <th scope="col">{{'DOMAINS.LIST.DOMAIN_CODE_NAME' | translate}}</th>-->
-<!--        </tr>-->
-<!--        </thead>-->
-
-<!--        <tbody>-->
-<!--        <ng-template ngFor let-domainGroup [ngForOf]="groups | searchDomainGroup: searchValue" let-i="index">-->
-<!--            <tr class="table-row" >-->
-<!--                <td style="width: 5%" (click)="clickTableRow(i)" *ngIf="!domainsRowVisible[i]"><span class="glyphicon glyphicon-chevron-right"></span></td>-->
-<!--                <td style="width: 5%" (click)="clickTableRow(i)" *ngIf="domainsRowVisible[i]"><span class="glyphicon glyphicon-chevron-down"></span></td>-->
-<!--                <td style="width: 25%" (click)="clickTableRow(i)">{{domainGroup?.name}}</td>-->
-<!--                <td style="width: 20%" (click)="clickTableRow(i)">{{domainGroup?.codename}}</td>-->
-<!--                <td style="width: 15%" (click)="clickTableRow(i)"></td>-->
-<!--                <td style="width: 15%" (click)="clickTableRow(i)"></td>-->
-<!--                <td style="width: 20%" class="text-right">-->
-<!--                    <span class="dropdown">-->
-<!--            <a style="display: inline-block" class="dropdown-toggle " aria-expanded="false" aria-haspopup="true" data-toggle="dropdown" href="#" role="button">-->
-<!--              <em class="fas fa-cog icon-black icon-bigger"></em>-->
-<!--            </a>-->
-<!--            <ul class="dropdown-menu pull-right-drop">-->
-<!--              <li>-->
-<!--                <a [routerLink]="['/admin/domains/groups/', domainGroup?.id]">{{ 'APPS_MANAGEMENT.EDIT_BUTTON' | translate }}</a>-->
-<!--              </li>-->
-<!--                  <li>-->
-<!--                <a (click)="deleteDomainGroup(domainGroup?.id)">{{ 'APP_INSTANCE.REMOVE_BUTTON' | translate }}</a>-->
-<!--              </li>-->
-<!--            </ul>-->
-<!--          </span>-->
-<!--                </td>-->
-<!--            </tr>-->
-<!--            <ng-template ngFor let-domain [ngForOf]="domainGroup.domains">-->
-<!--                <tr *ngIf="domainsRowVisible[i]" class="table-row pointer" [routerLink]="['/admin/domains/view/', domain.id]">-->
-<!--                    <td></td>-->
-<!--                    <td></td>-->
-<!--                    <td></td>-->
-<!--                    <td>{{domain.name}}</td>-->
-<!--                    <td>{{domain.codename}}</td>-->
-<!--                    <td class="text-right">-->
-<!--                    </td>-->
-<!--                </tr>-->
-<!--            </ng-template>-->
-<!--        </ng-template>-->
-<!--        </tbody>-->
-<!--    </table>-->
-

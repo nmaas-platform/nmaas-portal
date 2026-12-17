@@ -25,11 +25,8 @@ describe('UserDomainListComponent', () => {
   let component: UserDomainListComponent;
   let fixture: ComponentFixture<UserDomainListComponent>;
   let userService: jasmine.SpyObj<UserService>;
-  let domainService: jasmine.SpyObj<DomainService>;
-  let userDataService: jasmine.SpyObj<UserDataService>;
   let authService: jasmine.SpyObj<AuthService>;
   let mockRouter: jasmine.SpyObj<Router>;
-  let cdr: jasmine.SpyObj<ChangeDetectorRef>;
 
   beforeEach(waitForAsync(() => {
     const userServiceSpy = jasmine.createSpyObj('UserService', [
@@ -63,7 +60,6 @@ describe('UserDomainListComponent', () => {
     const cdrSpy = jasmine.createSpyObj('ChangeDetectorRef', ['detectChanges']);
 
     TestBed.configureTestingModule({
-    declarations: [UserDomainListComponent, ModalComponent],
     schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
     imports: [FormsModule,
         TranslateModule.forRoot({
@@ -71,7 +67,7 @@ describe('UserDomainListComponent', () => {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
+        }), UserDomainListComponent, ModalComponent],
     providers: [
         { provide: UserService, useValue: userServiceSpy },
         { provide: DomainService, useValue: domainServiceSpy },
@@ -89,11 +85,8 @@ describe('UserDomainListComponent', () => {
 }).compileComponents();
 
     userService = TestBed.inject(UserService) as jasmine.SpyObj<UserService>;
-    domainService = TestBed.inject(DomainService) as jasmine.SpyObj<DomainService>;
-    userDataService = TestBed.inject(UserDataService) as jasmine.SpyObj<UserDataService>;
     authService = TestBed.inject(AuthService) as jasmine.SpyObj<AuthService>;
     mockRouter = TestBed.inject(Router) as jasmine.SpyObj<Router>;
-    cdr = TestBed.inject(ChangeDetectorRef) as jasmine.SpyObj<ChangeDetectorRef>;
   }));
 
   beforeEach(() => {
@@ -128,7 +121,7 @@ describe('UserDomainListComponent', () => {
     component.domainId = 1;
     component.loadUsers();
 
-    expect(userService.getAllListDomain).toHaveBeenCalledWith(jasmine.any(Object), '', 1);
+    expect(userService.getAllListDomain).toHaveBeenCalledWith(jasmine.any(Object), 1, '');
     expect(component.users).toEqual(mockUsers);
   });
 

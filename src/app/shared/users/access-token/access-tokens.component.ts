@@ -4,13 +4,18 @@ import {Observable} from 'rxjs';
 import {AccessToken} from './access-token';
 import {AccessTokenService} from './access-tokens.service';
 import {ModalComponent} from '../../modal';
-import {UntypedFormBuilder, UntypedFormGroup, Validators} from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ModalComponent as ModalComponent_1 } from '../../modal/modal.component';
+import { Bind } from '@openng/optimus-ui/bind';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { InputGroup } from '@openng/optimus-ui/inputgroup';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-access-tokens',
     templateUrl: './access-tokens.component.html',
     styleUrls: [],
-    standalone: false
+    imports: [ModalComponent_1, FormsModule, ReactiveFormsModule, Bind, InputText, InputGroup, TranslatePipe]
 })
 export class AccessTokensComponent implements OnInit {
 
@@ -27,8 +32,8 @@ export class AccessTokensComponent implements OnInit {
     @ViewChild(ModalComponent, {static: true})
     public readonly modal: ModalComponent;
 
-    constructor(private tokenService: AccessTokenService,
-                private formBuilder: UntypedFormBuilder) {
+    constructor(private readonly tokenService: AccessTokenService,
+                private readonly formBuilder: UntypedFormBuilder) {
     }
 
     ngOnInit() {
@@ -42,24 +47,24 @@ export class AccessTokensComponent implements OnInit {
 
     getData() {
         this.tokensList = [];
-        this.tokens.subscribe(
-            data => this.tokensList.push(...data),
-            error => console.error(error)
-        )
+        this.tokens.subscribe({
+            next: data => this.tokensList.push(...data),
+            error: error => console.error(error)
+        })
     }
 
     invalidate(id: number) {
-        this.tokenService.invalidate(id).subscribe(
-            (_) => this.getData(),
-            error => console.error(error)
-        );
+        this.tokenService.invalidate(id).subscribe({
+            next: (_) => this.getData(),
+            error: error => console.error(error)
+        });
     }
 
     deleteToken(id: number) {
-        this.tokenService.deleteToken(id).subscribe(
-            (_) => this.getData(),
-            error => console.error(error.err)
-        );
+        this.tokenService.deleteToken(id).subscribe({
+            next: (_) => this.getData(),
+            error: error => console.error(error.err)
+        });
     }
 
     public createNewToken() {

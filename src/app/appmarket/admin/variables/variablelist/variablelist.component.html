@@ -19,38 +19,38 @@
     <p-table [value]="filteredVariables">
         <ng-template pTemplate="header">
             <tr>
-                <th pSortableColumn="name" id="name"> {{ 'VARIABLES.NAME' | translate }}
+                <th pSortableColumn="name" scope="col"> {{ 'VARIABLES.NAME' | translate }}
                     <p-sortIcon field="name"></p-sortIcon>
                 </th>
-                <th id="value"> {{ 'VARIABLES.VALUE' | translate }}
+                <th scope="col"> {{ 'VARIABLES.VALUE' | translate }}
                 </th>
-                <th pSortableColumn="type" id="type"> {{ 'VARIABLES.TYPE' | translate }}
+                <th pSortableColumn="type" scope="col"> {{ 'VARIABLES.TYPE' | translate }}
                     <p-sortIcon field="type"></p-sortIcon>
                 </th>
-                <th pSortableColumn="scope" id="scope"> {{ 'VARIABLES.SCOPE' | translate }}
+                <th pSortableColumn="scope" scope="col"> {{ 'VARIABLES.SCOPE' | translate }}
                     <p-sortIcon field="scope"></p-sortIcon>
                 </th>
                 @if (selectedScope === 'DOMAIN') {
-                    <th id="domain"> {{ 'VARIABLES.DOMAIN' | translate }}
+                    <th scope="col"> {{ 'VARIABLES.DOMAIN' | translate }}
                     </th>
                 }
-                <th></th>
+                <th scope="col"></th>
             </tr>
         </ng-template>
         <ng-template pTemplate="body" let-variable>
             <tr>
-                <td (click)="openViewModal(variable)">{{ variable.name }}</td>
-                <td (click)="openViewModal(variable)">
+                <td tabindex="0" (click)="openViewModal(variable)" (keydown.enter)="openViewModal(variable)">{{ variable.name }}</td>
+                <td tabindex="0" (click)="openViewModal(variable)" (keydown.enter)="openViewModal(variable)">
                     @if (variable.type === 'SECRET') {
                         ******
                     } @else {
                         {{ variable.value }}
                     }
                 </td>
-                <td (click)="openViewModal(variable)">{{ variable.type }}</td>
-                <td (click)="openViewModal(variable)">{{ variable.scope }}</td>
+                <td tabindex="0" (click)="openViewModal(variable)" (keydown.enter)="openViewModal(variable)">{{ variable.type }}</td>
+                <td tabindex="0" (click)="openViewModal(variable)" (keydown.enter)="openViewModal(variable)">{{ variable.scope }}</td>
                 @if (selectedScope === 'DOMAIN') {
-                    <td (click)="openViewModal(variable)">{{ getDomainName(variable.domainId) }}</td>
+                    <td tabindex="0" (click)="openViewModal(variable)" (keydown.enter)="openViewModal(variable)">{{ getDomainName(variable.domainId) }}</td>
                 }
                 <td class="text-right">
                     <button type="button"
@@ -105,7 +105,7 @@
                 </div>
 
                 <div class="mt-4">
-                    <label>{{ 'VARIABLES.SCOPE' | translate }}</label>
+                    <span>{{ 'VARIABLES.SCOPE' | translate }}</span>
                     <div style="padding: 10px 12px; background: var(--p-surface-200); border-radius: 6px;">
                         {{ addedVariable.scope }}
                     </div>
@@ -113,7 +113,7 @@
 
                 @if (addedVariable.scope === 'DOMAIN') {
                     <div class="mt-4">
-                        <label>{{ 'VARIABLES.DOMAIN' | translate }}</label>
+                        <span>{{ 'VARIABLES.DOMAIN' | translate }}</span>
                         <div style="padding: 10px 12px; background: var(--p-surface-200); border-radius: 6px;">
                             {{ getDomainName(addedVariable.domainId) }}
                         </div>

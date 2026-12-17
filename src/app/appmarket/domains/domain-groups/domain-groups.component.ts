@@ -1,20 +1,28 @@
-import {ChangeDetectorRef, Component, OnInit, ViewChild} from '@angular/core';
+﻿import {ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {DomainService} from '../../../service';
 import {DomainGroupList} from '../../../model/domaingroup';
-import {Menu} from 'primeng/menu';
-import {MenuItem} from 'primeng/api';
-import {TranslateService} from '@ngx-translate/core';
-import {Page, PaginationSettings, PrimeNgLazyLoadEvent} from '../../../service/page';
+import {Menu} from '@openng/optimus-ui/menu';
+import { MenuItem, PrimeTemplate } from '@openng/optimus-ui/api';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import {Page, PaginationSettings, OptimusLazyLoadEvent} from '../../../service/page';
 import {Subject} from 'rxjs';
-import {debounceTime, distinctUntilChanged} from 'rxjs/operators';
+import {debounceTime} from 'rxjs/operators';
+import { Bind } from '@openng/optimus-ui/bind';
+import { IconField } from '@openng/optimus-ui/iconfield';
+import { FormsModule } from '@angular/forms';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { InputIcon } from '@openng/optimus-ui/inputicon';
+import { RolesDirective } from '../../../directive/roles.directive';
+import { RouterLink } from '@angular/router';
+import { TableModule } from '@openng/optimus-ui/table';
 
 @Component({
     selector: 'app-domain-groups',
     templateUrl: './domain-groups.component.html',
     styleUrls: ['./domain-groups.component.css'],
-    standalone: false
+    imports: [Bind, IconField, FormsModule, InputText, InputIcon, RolesDirective, RouterLink, TableModule, PrimeTemplate, Menu, TranslatePipe]
 })
-export class DomainGroupsComponent implements OnInit {
+export class DomainGroupsComponent implements OnInit, OnDestroy {
 
 
     public groups: DomainGroupList[] = [];
@@ -27,12 +35,12 @@ export class DomainGroupsComponent implements OnInit {
     rowMenuItems: MenuItem[] = [];
     selectedGroup: DomainGroupList | null = null;
 
-    private lazyLoadSubject = new Subject<PrimeNgLazyLoadEvent>();
-    private debounceTimeMs = 300;
+    private readonly lazyLoadSubject = new Subject<OptimusLazyLoadEvent>();
+    private readonly debounceTimeMs = 300;
 
-    constructor(private domainService: DomainService,
+    constructor(private readonly domainService: DomainService,
                 public translate: TranslateService,
-                private cdr: ChangeDetectorRef) {
+                private readonly cdr: ChangeDetectorRef) {
     }
 
     ngOnInit(): void {
@@ -45,7 +53,7 @@ export class DomainGroupsComponent implements OnInit {
         this.lazyLoadSubject.unsubscribe();
     }
 
-    loadGroups(event?: PrimeNgLazyLoadEvent): void {
+    loadGroups(event?: OptimusLazyLoadEvent): void {
         this.loading = true;
         this.cdr.detectChanges();
 
@@ -59,7 +67,7 @@ export class DomainGroupsComponent implements OnInit {
                 event.sortOrder === 1 ? 'asc' : 'desc';
         }
 
-        const paginatorEvent: PrimeNgLazyLoadEvent = {
+        const paginatorEvent: OptimusLazyLoadEvent = {
             first: (this.paginationSettings.pageNumber - 1) * this.paginationSettings.maxItemsOnPage,
             rows: this.paginationSettings.maxItemsOnPage,
             sortField: this.paginationSettings.sortField,
@@ -83,7 +91,7 @@ export class DomainGroupsComponent implements OnInit {
             }
         });
     }
-    onTableLazyLoad(event: PrimeNgLazyLoadEvent): void {
+    onTableLazyLoad(event: OptimusLazyLoadEvent): void {
         this.lazyLoadSubject.next(event);
     }
     deleteDomainGroup(id: number): void {
@@ -118,6 +126,14 @@ export class DomainGroupsComponent implements OnInit {
         ];
 
         this.rowMenu.toggle(event);
+    }
+
+    onRowMenuKeydown(event: KeyboardEvent, domainGroup: DomainGroupList): void {
+        if (event.key === 'Enter') {
+            // suppress the click the browser synthesizes for Enter, so the menu toggles only once
+            event.preventDefault();
+            this.openRowMenu(event, domainGroup);
+        }
     }
 
 }

@@ -2,20 +2,19 @@
 
 import {TestBed, waitForAsync} from '@angular/core/testing';
 import {AppComponent} from './app.component';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter} from '@angular/router';
 import {AppConfigService, ConfigurationService} from './service';
 import {MissingTranslationHandler, TranslateLoader, TranslateModule, TranslateService} from '@ngx-translate/core';
-import {Observable, of} from 'rxjs';
+import {EMPTY, Observable, of} from 'rxjs';
 import {Configuration} from './model/configuration';
 import {CustomMissingTranslationService} from './i18n/custommissingtranslation.service';
 import {AuthService} from './auth/auth.service';
 import {JwtHelperService, JwtModule} from '@auth0/angular-jwt';
 import {ServiceUnavailableService} from './service-unavailable/service-unavailable.service';
-import {SharedModule} from './shared';
 import { LeftMenuComponent } from './shared/left-menu/left-menu.component';
 import { ToastContainerComponent } from './shared/toast-container/toast-container.component';
 import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA } from '@angular/core';
-import { MessageService } from 'primeng/api';
+import { MessageService } from '@openng/optimus-ui/api';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
@@ -37,22 +36,17 @@ class MockConfigurationService {
     }
 
     public getConfiguration(): Observable<Configuration> {
-        return of<Configuration>();
+        return EMPTY;
     }
 
     public updateConfiguration(configuration: Configuration): Observable<any> {
-        return of<Configuration>();
+        return EMPTY;
     }
 }
 
 class MockAppConfigService {
     config: any;
-  
-    constructor() { }
-  
-    public load() {
-    }
-  
+
     public getApiUrl(): string {
       return '';
     }
@@ -85,17 +79,11 @@ class MockServiceUnavailableService {
 describe('App: NmaasPortal', () => {
     beforeEach(() => {
         TestBed.configureTestingModule({
-    declarations: [
-        AppComponent,
-        LeftMenuComponent,
-        ToastContainerComponent
-    ],
     schemas: [
         CUSTOM_ELEMENTS_SCHEMA,
         NO_ERRORS_SCHEMA
     ],
-    imports: [RouterTestingModule,
-        TranslateModule.forRoot({
+    imports: [TranslateModule.forRoot({
             missingTranslationHandler: { provide: MissingTranslationHandler, useClass: CustomMissingTranslationService },
             loader: {
                 provide: TranslateLoader,
@@ -109,8 +97,11 @@ describe('App: NmaasPortal', () => {
                 }
             }
         }),
-        SharedModule],
+        LeftMenuComponent,
+        ToastContainerComponent,
+        AppComponent],
     providers: [
+        provideRouter([]),
         { provide: AppConfigService, useClass: MockAppConfigService },
         { provide: ConfigurationService, useClass: MockConfigurationService },
         TranslateService,

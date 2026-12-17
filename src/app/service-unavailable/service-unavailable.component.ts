@@ -1,27 +1,31 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {TranslateLoader, TranslateService} from '@ngx-translate/core';
+import { TranslateLoader, TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {MonitorService} from '../service/monitor.service';
 import {Router} from '@angular/router';
 import {InternationalizationService} from '../service/internationalization.service';
 import {ServiceUnavailableService} from './service-unavailable.service';
+import { Bind } from '@openng/optimus-ui/bind';
+import { Select } from '@openng/optimus-ui/select';
+import { FormsModule } from '@angular/forms';
+import { PrimeTemplate } from '@openng/optimus-ui/api';
 
 @Component({
     selector: 'app-service-unavailable',
     templateUrl: './service-unavailable.component.html',
     styleUrls: ['./service-unavailable.component.css'],
-    standalone: false
+    imports: [Bind, Select, FormsModule, PrimeTemplate, TranslatePipe]
 })
 export class ServiceUnavailableComponent implements OnInit, OnDestroy {
     private interval;
     public languages: string[];
     public currentLanguage;
 
-    constructor(private translateService: TranslateService,
-                private monitorService: MonitorService,
-                private router: Router,
-                private languageService: InternationalizationService,
-                private serviceAvailability: ServiceUnavailableService,
-                private translateLoader: TranslateLoader) {
+    constructor(private readonly translateService: TranslateService,
+                private readonly monitorService: MonitorService,
+                private readonly router: Router,
+                private readonly languageService: InternationalizationService,
+                private readonly serviceAvailability: ServiceUnavailableService,
+                private readonly translateLoader: TranslateLoader) {
     }
 
     useLanguage(language: string) {
@@ -30,7 +34,7 @@ export class ServiceUnavailableComponent implements OnInit, OnDestroy {
     }
 
     getCurrent() {
-        return this.translateService.currentLang;
+        return this.translateService.getCurrentLang();
     }
 
     getPathToCurrent() {
@@ -49,7 +53,11 @@ export class ServiceUnavailableComponent implements OnInit, OnDestroy {
         }
     }
 
-    async ngOnInit() {
+    ngOnInit(): void {
+        void this.initialize();
+    }
+
+    private async initialize(): Promise<void> {
         this.currentLanguage = 'en'
         this.getSupportedLanguages();
         document.getElementById('global-footer').style.display = 'none';
@@ -57,7 +65,7 @@ export class ServiceUnavailableComponent implements OnInit, OnDestroy {
         if (this.serviceAvailability.isServiceAvailable) {
             this.translateLoader.getTranslation(this.getCurrent());
             document.getElementById('global-footer').style.display = 'block';
-            this.router.navigate(['welcome']);
+            void this.router.navigate(['welcome']);
         }
         this.interval = setInterval(() => {
             this.refresh();
@@ -71,10 +79,13 @@ export class ServiceUnavailableComponent implements OnInit, OnDestroy {
     }
 
     public getSupportedLanguages() {
-        this.languageService.getEnabledLanguages().subscribe(langs => {
-            this.translateService.addLangs(langs);
-            this.languages = langs;
-        }, error => console.debug('oops', error));
+        this.languageService.getEnabledLanguages().subscribe({
+            next: langs => {
+                this.translateService.addLangs(langs);
+                this.languages = langs;
+            },
+            error: error => console.debug('oops', error)
+        });
         if (!this.languages) {
             this.languages = [];
             this.languages.push('en', 'de', 'fr', 'pl');

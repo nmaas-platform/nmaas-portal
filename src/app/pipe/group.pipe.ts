@@ -1,8 +1,7 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-    name: 'group', pure: true,
-    standalone: false
+    name: 'group', pure: true
 })
 export class GroupPipe implements PipeTransform {
     public transform(value: Array<any>, by: number): Array<any> {
@@ -14,7 +13,7 @@ export class GroupPipe implements PipeTransform {
             return groups;
 
 
-        for (var i = 0; i < value.length; i += by) {
+        for (let i = 0; i < value.length; i += by) {
             groups.push(value.slice(i, i + by));
         }
         return groups;

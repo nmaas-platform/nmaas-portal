@@ -2,27 +2,41 @@ import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, QueryList, Vi
 import {BulkDeployment} from '../../../model/bulk-deployment';
 import {BulkType} from '../../../model/bulk-response';
 import {SortableHeaderDirective} from '../../../service/sort-domain.directive';
-import {ComponentMode, ModalComponent} from '../../../shared';
+import {ModalComponent} from '../../../shared';
 import {AppdeploymentService} from '../appdeployment.service';
 import {DomSanitizer} from '@angular/platform-browser';
 import { BulkQueueDetails } from '../../../model/bulk-queue-details';
 import { map, timer } from 'rxjs';
 import { ConfigurationService } from '../../../service';
-import {Menu} from 'primeng/menu';
-import {MenuItem} from 'primeng/api';
-import {User} from '../../../model';
-import {TranslateService} from '@ngx-translate/core';
+import {Menu} from '@openng/optimus-ui/menu';
+import { MenuItem, PrimeTemplate } from '@openng/optimus-ui/api';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { Bind } from '@openng/optimus-ui/bind';
+import { IconField } from '@openng/optimus-ui/iconfield';
+import { FormsModule } from '@angular/forms';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { InputIcon } from '@openng/optimus-ui/inputicon';
+import { RouterLink } from '@angular/router';
+import { RolesDirective } from '../../../directive/roles.directive';
+import { Button } from '@openng/optimus-ui/button';
+import { Drawer } from '@openng/optimus-ui/drawer';
+import { ToggleSwitch } from '@openng/optimus-ui/toggleswitch';
+import { TableModule } from '@openng/optimus-ui/table';
+import { ModalComponent as ModalComponent_1 } from '../../../shared/modal/modal.component';
+import { Checkbox } from '@openng/optimus-ui/checkbox';
+import { DatePipe } from '@angular/common';
+import { BulkSearchPipe } from './bulk-search.pipe';
 
 @Component({
     selector: 'app-bulk-list',
     templateUrl: './bulk-list.component.html',
     styleUrls: ['./bulk-list.component.css'],
-    standalone: false
+    imports: [Bind, IconField, FormsModule, InputText, InputIcon, RouterLink, RolesDirective, Button, Drawer, ToggleSwitch, TableModule, PrimeTemplate, Menu, ModalComponent_1, Checkbox, TranslatePipe, DatePipe, BulkSearchPipe]
 })
 export class BulkListComponent implements OnDestroy, OnInit {
 
-    public static BULK_ENTRY_DETAIL_KEY_APP_INSTANCE_NO = 'appInstanceNo';
-    public static BULK_ENTRY_DETAIL_KEY_APP_INSTANCE_NAME = 'appName';
+    public static readonly BULK_ENTRY_DETAIL_KEY_APP_INSTANCE_NO = 'appInstanceNo';
+    public static readonly BULK_ENTRY_DETAIL_KEY_APP_INSTANCE_NAME = 'appName';
     public readonly bulk_list_number_key = 'NUMBER_OF_BULK_LIST_ITEM_KEY';
 
     @Input()
@@ -67,10 +81,10 @@ export class BulkListComponent implements OnDestroy, OnInit {
     public configRefresh = 60;
 
 
-    constructor(private appDeploy: AppdeploymentService,
-                private sanitizer: DomSanitizer,
-                private configService: ConfigurationService,
-                private translate: TranslateService) {
+    constructor(private readonly appDeploy: AppdeploymentService,
+                private readonly sanitizer: DomSanitizer,
+                private readonly configService: ConfigurationService,
+                private readonly translate: TranslateService) {
     }
 
     public ngOnInit(): void {
@@ -161,13 +175,13 @@ export class BulkListComponent implements OnDestroy, OnInit {
     public getAppBulkDetails(id: number) {
         this.appDeploy.getAppBulkDetails(id).subscribe( (data: Blob) => {
             const blob = new Blob([data], { type: 'text/csv' });
-            const url = window.URL.createObjectURL(blob);
+            const url = globalThis.URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
             a.download = `nmaas-bulk-applications-${id}.csv`;
             document.body.appendChild(a);
             a.click();
-            window.URL.revokeObjectURL(url);
+            globalThis.URL.revokeObjectURL(url);
         })
     }
 
@@ -217,9 +231,6 @@ export class BulkListComponent implements OnDestroy, OnInit {
         }
     }
 
-    public open() {
-
-    }
     openRowMenu(event: Event, bulk: BulkDeployment) {
 
         this.rowMenuItems = [

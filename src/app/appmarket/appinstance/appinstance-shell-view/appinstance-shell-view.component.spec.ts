@@ -4,8 +4,8 @@ import {AppInstanceShellViewComponent} from './appinstance-shell-view.component'
 import {SshShellComponent} from '../ssh-shell/ssh-shell.component';
 import {NgTerminalModule} from 'ng-terminal';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import {RouterTestingModule} from '@angular/router/testing';
-import { TranslateLoader, TranslateModule, TranslateService} from '@ngx-translate/core';
+import {provideRouter, RouterLink} from '@angular/router';
+import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {Component} from '@angular/core';
 import {ModalComponent} from '../../../shared/modal';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
@@ -22,7 +22,8 @@ class TranslateFakeLoader implements TranslateLoader {
 @Component({
     selector: 'nmaas-modal',
     template: '<p>Nmaas Modal Mock</p>',
-    standalone: false
+    imports: [NgTerminalModule,
+        RouterLink]
 })
 class NmaasModalMockComponent extends ModalComponent {
 }
@@ -36,22 +37,20 @@ describe('AppInstanceShellViewComponent', () => {
         mockShellClientService.getPossiblePods.and.returnValue(of([]))
 
         TestBed.configureTestingModule({
-    declarations: [
-        AppInstanceShellViewComponent,
-        SshShellComponent,
-        NmaasModalMockComponent,
-        SelectPodModalComponent
-    ],
     imports: [NgTerminalModule,
-        RouterTestingModule,
+        RouterLink,
         TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
+        }), AppInstanceShellViewComponent,
+        SshShellComponent,
+        NmaasModalMockComponent,
+        SelectPodModalComponent],
     providers: [
-        {provide: ShellClientService, useValue: mockShellClientService},
+        { provide: ShellClientService, useValue: mockShellClientService },
+        provideRouter([]),
         provideHttpClient(withInterceptorsFromDi()),
         provideHttpClientTesting()
     ]

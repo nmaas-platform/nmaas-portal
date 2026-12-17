@@ -37,10 +37,10 @@ export class GenericDataService {
         debounceTime(this.appConfig.getHttpTimeout()), catchError(this.handleError));
   }
 
-  protected handleError(error: Response | any) {
+  protected handleError(error: any) {
     const errorMsg = (typeof error.json === 'function' ? error.json().message : error.message || 'Server error');
     console.log(errorMsg)
-    return observableThrowError(error.error);
+    return observableThrowError(() => error.error);
   }
 
 

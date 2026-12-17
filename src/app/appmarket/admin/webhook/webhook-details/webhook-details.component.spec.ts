@@ -4,7 +4,6 @@ import { WebhookService } from '../../../../service/webhook.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import {BehaviorSubject, of} from 'rxjs';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
-import { Webhook } from '../../../../model/webhook';
 import {  TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { FormsModule } from '@angular/forms';
 import {ToastContainerComponent} from '../../../../shared/toast-container/toast-container.component';
@@ -26,8 +25,6 @@ class MockActivatedRoute {
   params = of({ id: 1 });
 }
 
-class MockRouter {}
-
 describe('WebhookDetailsComponent', () => {
   let component: WebhookDetailsComponent;
   let fixture: ComponentFixture<WebhookDetailsComponent>;
@@ -40,28 +37,29 @@ describe('WebhookDetailsComponent', () => {
     });
     const domainServiceSpy = jasmine.createSpyObj('DomainService', ['getGlobalDomainId']);
     domainServiceSpy.getGlobalDomainId.and.returnValue(1);
+    const routerSpy = jasmine.createSpyObj('Router', ['navigate']);
     mockToast = jasmine.createSpyObj('ToastContainerComponent', ['show']);
     await TestBed.configureTestingModule({
-      declarations: [WebhookDetailsComponent],
-      imports: [
+    imports: [
         FormsModule,
         TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateFakeLoader
-          }
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
         }),
-      ],
-      providers: [
+        WebhookDetailsComponent,
+    ],
+    providers: [
         { provide: WebhookService, useClass: MockWebhookService },
         { provide: ActivatedRoute, useClass: MockActivatedRoute },
-        { provide: Router, useClass: MockRouter },
+        { provide: Router, useValue: routerSpy },
         { provide: ToastContainerComponent, useValue: mockToast },
         { provide: UserDataService, useValue: userDataServiceSpy },
         { provide: DomainService, useValue: domainServiceSpy }
-      ],
-      schemas: [NO_ERRORS_SCHEMA]
-    }).compileComponents();
+    ],
+    schemas: [NO_ERRORS_SCHEMA]
+}).compileComponents();
 
     fixture = TestBed.createComponent(WebhookDetailsComponent);
     component = fixture.componentInstance;

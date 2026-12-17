@@ -1,66 +1,66 @@
 import {Route} from '@angular/router';
-import {DomainComponent, DomainsListComponent} from './index';
+
 import {AuthGuard} from '../../auth/auth.guard';
 import {RoleGuard} from '../../auth/role.guard';
 import {ComponentMode} from '../../shared/common/componentmode';
-import {DomainuploadComponent} from '../bulkDeployment/domainDeployment/domainupload/domainupload.component';
-import {DomainGroupsComponent} from './domain-groups/domain-groups.component';
-import {DomainGroupViewComponent} from './domain-group-view/domain-group-view.component';
-import {BulkDomainListComponent} from '../bulkDeployment/bulk-domain-list/bulk-domain-list.component';
-import {BulkViewComponent} from '../bulkDeployment/bulk-view/bulk-view.component';
-import { DomainAnnotationsComponent } from './domain-annotations/domain-annotations.component';
-import {GlobalSettingsComponent} from './global-settings/global-settings.component';
+
+
+
+
+
+
+
 
 export const DomainsRoutes: Route[] = [
     {
-        path: 'domains', component: DomainsListComponent, canActivate: [AuthGuard, RoleGuard],
+        path: 'domains', loadComponent: () => import('./index').then(m => m.DomainsListComponent), canActivate: [AuthGuard, RoleGuard],
         data: {roles: ['ROLE_SYSTEM_ADMIN', 'ROLE_DOMAIN_ADMIN', 'ROLE_OPERATOR', 'ROLE_GROUP_DOMAIN_ADMIN', 'ROLE_GROUP_MANAGER']}
     },
     {
-        path: 'domains/add', component: DomainComponent, canActivate: [AuthGuard, RoleGuard],
+        path: 'domains/add', loadComponent: () => import('./index').then(m => m.DomainComponent), canActivate: [AuthGuard, RoleGuard],
         data: {mode: ComponentMode.CREATE, roles: ['ROLE_SYSTEM_ADMIN', 'ROLE_GROUP_MANAGER']}
     },
     {
-        path: 'domains/annotations', component: DomainAnnotationsComponent, canActivate: [AuthGuard, RoleGuard],
+        path: 'domains/annotations', loadComponent: () => import('./domain-annotations/domain-annotations.component').then(m => m.DomainAnnotationsComponent), canActivate: [AuthGuard, RoleGuard],
         data: {mode: ComponentMode.CREATE, roles: ['ROLE_SYSTEM_ADMIN', 'ROLE_GROUP_MANAGER']}
     },
     {
-        path: 'domains/view/:id', component: DomainComponent, canActivate: [AuthGuard, RoleGuard],
+        path: 'domains/view/:id', loadComponent: () => import('./index').then(m => m.DomainComponent), canActivate: [AuthGuard, RoleGuard],
         data: {mode: ComponentMode.VIEW, roles: ['ROLE_SYSTEM_ADMIN', 'ROLE_DOMAIN_ADMIN', 'ROLE_OPERATOR', 'ROLE_GROUP_DOMAIN_ADMIN', 'ROLE_GROUP_MANAGER']}
     },
     {
-        path: 'domains/edit/:id', component: DomainComponent, canActivate: [AuthGuard, RoleGuard],
+        path: 'domains/edit/:id', loadComponent: () => import('./index').then(m => m.DomainComponent), canActivate: [AuthGuard, RoleGuard],
         data: {mode: ComponentMode.EDIT, roles: ['ROLE_SYSTEM_ADMIN', 'ROLE_OPERATOR', 'ROLE_GROUP_MANAGER']}
     },
     {
-        path: 'domains/groups', component: DomainGroupsComponent, canActivate: [AuthGuard, RoleGuard],
+        path: 'domains/groups', loadComponent: () => import('./domain-groups/domain-groups.component').then(m => m.DomainGroupsComponent), canActivate: [AuthGuard, RoleGuard],
         data: {roles: ['ROLE_SYSTEM_ADMIN', 'ROLE_GROUP_MANAGER']}
     },
     {
-        path: 'domains/groups/add', component: DomainGroupViewComponent, canActivate: [AuthGuard, RoleGuard],
+        path: 'domains/groups/add', loadComponent: () => import('./domain-group-view/domain-group-view.component').then(m => m.DomainGroupViewComponent), canActivate: [AuthGuard, RoleGuard],
         data: {mode: ComponentMode.CREATE, roles: ['ROLE_SYSTEM_ADMIN', 'ROLE_GROUP_MANAGER']}
     },
     {
-        path: 'domains/groups/view/:id', component: DomainGroupViewComponent, canActivate: [AuthGuard, RoleGuard],
+        path: 'domains/groups/view/:id', loadComponent: () => import('./domain-group-view/domain-group-view.component').then(m => m.DomainGroupViewComponent), canActivate: [AuthGuard, RoleGuard],
         data: {mode: ComponentMode.VIEW, roles: ['ROLE_SYSTEM_ADMIN', 'ROLE_GROUP_MANAGER']}
     },
     {
-        path: 'domains/groups/edit/:id', component: DomainGroupViewComponent, canActivate: [AuthGuard, RoleGuard],
+        path: 'domains/groups/edit/:id', loadComponent: () => import('./domain-group-view/domain-group-view.component').then(m => m.DomainGroupViewComponent), canActivate: [AuthGuard, RoleGuard],
         data: {mode: ComponentMode.EDIT, roles: ['ROLE_SYSTEM_ADMIN', 'ROLE_GROUP_MANAGER']}
     },
     {
-        path: 'domains/bulks/new', component: DomainuploadComponent,
+        path: 'domains/bulks/new', loadComponent: () => import('../bulkDeployment/domainDeployment/domainupload/domainupload.component').then(m => m.DomainuploadComponent),
         data: {mode: ComponentMode.VIEW, roles: ['ROLE_SYSTEM_ADMIN', 'ROLE_GROUP_MANAGER']}},
     {
-        path: 'domains/bulks', component: BulkDomainListComponent, canActivate: [AuthGuard, RoleGuard],
+        path: 'domains/bulks', loadComponent: () => import('../bulkDeployment/bulk-domain-list/bulk-domain-list.component').then(m => m.BulkDomainListComponent), canActivate: [AuthGuard, RoleGuard],
         data: {roles: ['ROLE_SYSTEM_ADMIN', 'ROLE_GROUP_MANAGER']}
     },
     {
-        path: 'domains/bulks/:id', component: BulkViewComponent, canActivate: [AuthGuard, RoleGuard],
+        path: 'domains/bulks/:id', loadComponent: () => import('../bulkDeployment/bulk-view/bulk-view.component').then(m => m.BulkViewComponent), canActivate: [AuthGuard, RoleGuard],
         data: {roles: ['ROLE_SYSTEM_ADMIN', 'ROLE_GROUP_MANAGER']}
     },
     {
-        path: 'domains/settings', component: GlobalSettingsComponent, canActivate: [AuthGuard, RoleGuard],
+        path: 'domains/settings', loadComponent: () => import('./global-settings/global-settings.component').then(m => m.GlobalSettingsComponent), canActivate: [AuthGuard, RoleGuard],
         data: {roles: ['ROLE_SYSTEM_ADMIN']}
     }
 ];

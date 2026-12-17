@@ -2,15 +2,24 @@ import {Component, OnDestroy, OnInit} from '@angular/core';
 import {DashboardService} from '../../service/dashboard.service';
 import {UserDataService} from '../../service/userdata.service';
 import {AppImagesService, AppsService} from '../../service';
-import {ActivatedRoute} from '@angular/router';
 import {AuthService} from '../../auth/auth.service';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { RolesDirective } from '../../directive/roles.directive';
+import { Bind } from '@openng/optimus-ui/bind';
+import { DatePicker } from '@openng/optimus-ui/datepicker';
+import { FormsModule } from '@angular/forms';
+import { TableModule } from '@openng/optimus-ui/table';
+import { PrimeTemplate } from '@openng/optimus-ui/api';
+import { NgClass, DatePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { UIChart } from '@openng/optimus-ui/chart';
+import { SecurePipe } from '../../pipe/secure.pipe';
 
 @Component({
     selector: 'app-admin-dashboard',
     templateUrl: './admin-dashboard.component.html',
     styleUrl: './admin-dashboard.component.css',
-    standalone: false
+    imports: [RolesDirective, Bind, DatePicker, FormsModule, TableModule, PrimeTemplate, NgClass, RouterLink, UIChart, DatePipe, TranslatePipe, SecurePipe]
 })
 export class AdminDashboardComponent implements OnInit, OnDestroy {
     popularAppsChartData: any;
@@ -33,11 +42,11 @@ export class AdminDashboardComponent implements OnInit, OnDestroy {
     private currentLang: string;
 
     constructor(protected dashboardService: DashboardService,
-                private userDataService: UserDataService,
+                private readonly userDataService: UserDataService,
                 public appImagesService: AppImagesService,
-                private appsService: AppsService,
+                private readonly appsService: AppsService,
                 public authService: AuthService,
-                private translate: TranslateService) {
+                private readonly translate: TranslateService) {
     }
 
 
@@ -103,8 +112,8 @@ export class AdminDashboardComponent implements OnInit, OnDestroy {
 
     chartData() {
         const entries = Object.entries(this.adminData.popularApps);
-        const sortedEntries = entries.sort((a, b) => Number(b[1]) - Number(a[1]));
-        const topEntries = sortedEntries.slice(0, 10);
+        entries.sort((a, b) => Number(b[1]) - Number(a[1]));
+        const topEntries = entries.slice(0, 10);
         const appNames = topEntries.map(e => e[0]);
         const appValues = topEntries.map(e => e[1]);
 

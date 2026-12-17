@@ -1,13 +1,12 @@
 import {Component, Input, OnChanges, OnInit, SimpleChanges, ViewChild, ViewEncapsulation} from '@angular/core';
 import {AppConfigService, AppImagesService} from '../../../../service';
 import {RateComponent} from '../../../rate';
-import {DefaultLogo} from '../../../../directive/defaultlogo.directive';
 
 import {SecurePipe} from '../../../../pipe';
-import {Router} from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import {AppInstallModalComponent} from '../../../modal/appinstall';
 import {AuthService} from '../../../../auth/auth.service';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {AppDescription} from '../../../../model/app-description';
 import {Domain} from '../../../../model/domain';
 import {ApplicationBase} from '../../../../model/application-base';
@@ -15,14 +14,21 @@ import {BundleService} from '../../../../service/bundle.service';
 import {ModalComponent} from '../../../modal';
 import {Bundle} from '../../../../model/bundle';
 import {BundleDescription} from "../../../../model/bundle-description";
+import { DefaultLogo } from '../../../../directive/defaultlogo.directive';
+import { ModalComponent as ModalComponent_1 } from '../../../modal/modal.component';
+import { Bind } from '@openng/optimus-ui/bind';
+import { Tabs, TabList, Tab, TabPanels, TabPanel } from '@openng/optimus-ui/tabs';
+import { Ripple } from '@openng/optimus-ui/ripple';
+import { MarkdownComponent } from 'ngx-markdown';
+import { SecurePipe as SecurePipe_1 } from '../../../../pipe/secure.pipe';
 
 @Component({
     selector: 'nmaas-applist-element',
-    providers: [DefaultLogo, RateComponent, AppImagesService, SecurePipe, AppInstallModalComponent],
+    providers: [RateComponent, AppImagesService, SecurePipe, AppInstallModalComponent],
     templateUrl: './appelement.component.html',
     styleUrls: ['./appelement.component.css'],
     encapsulation: ViewEncapsulation.None,
-    standalone: false
+    imports: [RouterLink, DefaultLogo, ModalComponent_1, Bind, Tabs, TabList, Ripple, Tab, TabPanels, TabPanel, MarkdownComponent, TranslatePipe, SecurePipe_1]
 })
 export class AppElementComponent implements OnInit, OnChanges {
 
@@ -106,7 +112,7 @@ export class AppElementComponent implements OnInit, OnChanges {
     }
 
     public getDescription(): AppDescription {
-        return this.app.descriptions.find(val => val.language === this.translate.currentLang);
+        return this.app.descriptions.find(val => val.language === this.translate.getCurrentLang());
     }
 
     public isApplicationEnabledInDomain(): boolean {
@@ -119,7 +125,7 @@ export class AppElementComponent implements OnInit, OnChanges {
 
     public getBundleAppDescription(app: ApplicationBase): AppDescription {
         return app.descriptions?.find(
-            val => val.language === this.translate.currentLang
+            val => val.language === this.translate.getCurrentLang()
         ) || app.descriptions?.find(
             val => val.language === 'en'
         );
@@ -133,8 +139,8 @@ export class AppElementComponent implements OnInit, OnChanges {
         const bundle = this.bundles.find(b => b.id === bundleId);
 
         if (bundle) {
-            if (bundle.descriptions.some(d => d.language === this.translate.currentLang)) {
-                return bundle.descriptions.find(d => d.language === this.translate.currentLang);
+            if (bundle.descriptions.some(d => d.language === this.translate.getCurrentLang())) {
+                return bundle.descriptions.find(d => d.language === this.translate.getCurrentLang());
             } else {
                 return bundle.descriptions.find(d => d.language === 'en');
             }

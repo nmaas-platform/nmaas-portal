@@ -3,7 +3,10 @@ import {Component, Input, OnChanges, OnInit, SimpleChanges, ViewEncapsulation} f
 import {AppsService} from '../../service';
 import {Comment, Id} from '../../model';
 import {AuthService} from '../../auth/auth.service';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { FormsModule } from '@angular/forms';
+import { SingleCommentComponent } from './single-comment/single-comment.component';
+import { SlicePipe } from '@angular/common';
 
 @Component({
     selector: 'comments',
@@ -11,12 +14,12 @@ import {TranslateService} from '@ngx-translate/core';
     styleUrls: ['./comments.component.css'],
     encapsulation: ViewEncapsulation.None,
     providers: [AppsService],
-    standalone: false
+    imports: [FormsModule, SingleCommentComponent, SlicePipe, TranslatePipe]
 })
 export class CommentsComponent implements OnInit, OnChanges {
 
     @Input()
-    private pathUrl: string;
+    private readonly pathUrl: string;
 
     newComment: Comment = new Comment();
 
@@ -72,9 +75,7 @@ export class CommentsComponent implements OnInit, OnChanges {
         this.appsService.getAppCommentsByUrl(this.pathUrl).subscribe(comments => {
             this.comments = comments;
             for (const comm of comments) {
-                if (this.show[comm.id] == null) {
-                    this.show[comm.id] = 3;
-                }
+                this.show[comm.id] ??= 3;
             }
         });
     }
@@ -89,12 +90,14 @@ export class CommentsComponent implements OnInit, OnChanges {
             this.commentErrorMsg = this.translate.instant('SUBSCRIPTION.COMMENTS_NOT_EMPTY_MESSAGE');
         } else {
             this.appsService.addAppCommentByUrl(this.pathUrl, this.newComment)
-                .subscribe(id => {
-                    console.debug('Add successfully: ', this.newComment.comment, ' ', this.newComment.parentId);
-                    this.newComment = new Comment();
-                    this.commentErrorMsg = undefined;
-                    this.refresh();
-                }, err => this.commentErrorMsg = err.message);
+                .subscribe({
+                    next: id => {
+                        console.debug('Add successfully: ', this.newComment.comment, ' ', this.newComment.parentId);
+                        this.newComment = new Comment();
+                        this.commentErrorMsg = undefined;
+                        this.refresh();
+                    }, error: err => this.commentErrorMsg = err.message
+                });
         }
     }
 
@@ -104,11 +107,13 @@ export class CommentsComponent implements OnInit, OnChanges {
         } else {
             this.newReply.parentId = parentId;
             this.appsService.addAppCommentByUrl(this.pathUrl, this.newReply)
-                .subscribe(id => {
-                    this.newReply = new Comment();
-                    this.refresh();
-                    this.active = false;
-                }, err => this.replyErrorMsg = err.message);
+                .subscribe({
+                    next: id => {
+                        this.newReply = new Comment();
+                        this.refresh();
+                        this.active = false;
+                    }, error: err => this.replyErrorMsg = err.message
+                });
         }
     }
 
@@ -120,11 +125,13 @@ export class CommentsComponent implements OnInit, OnChanges {
             this.newComment.comment = text;
             this.newComment.parentId = parentId;
             this.appsService.addAppCommentByUrl(this.pathUrl, this.newComment)
-                .subscribe(id => {
-                    this.newComment = new Comment();
-                    this.commentErrorMsg = undefined;
-                    this.refresh();
-                }, err => this.commentErrorMsg = err.message);
+                .subscribe({
+                    next: id => {
+                        this.newComment = new Comment();
+                        this.commentErrorMsg = undefined;
+                        this.refresh();
+                    }, error: err => this.commentErrorMsg = err.message
+                });
         }
     }
 

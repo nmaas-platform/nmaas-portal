@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {ConfigurationDetailsComponent} from './configurationdetails.component';
 import {FormsModule} from '@angular/forms';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter} from '@angular/router';
 import {ConfigurationService, DomainService} from '../../../../service';
 import {Configuration} from '../../../../model/configuration';
 import {of} from 'rxjs';
@@ -49,27 +49,27 @@ describe('ConfigurationDetailsComponent', () => {
         domainServiceSpy.getAll.and.returnValue(of([]))
 
         TestBed.configureTestingModule({
-            declarations: [ConfigurationDetailsComponent],
-            imports: [
-                FormsModule,
-                RouterTestingModule,
-                ToggleSwitchModule,
-                TextareaModule,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ],
-            providers: [
-                {provide: ConfigurationService, useValue: configurationServiceSpy},
-                {provide: InternationalizationService, useValue: internationalizationSpy},
-                { provide: ToastContainerComponent, useValue: mockToast },
-                {provide: DomainService, useValue: domainServiceSpy}
-            ],
-            schemas: [CUSTOM_ELEMENTS_SCHEMA],
-        })
+    imports: [
+        FormsModule,
+        ToggleSwitchModule,
+        TextareaModule,
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        ConfigurationDetailsComponent,
+    ],
+    providers: [
+        provideRouter([]),
+        { provide: ConfigurationService, useValue: configurationServiceSpy },
+        { provide: InternationalizationService, useValue: internationalizationSpy },
+        { provide: ToastContainerComponent, useValue: mockToast },
+        { provide: DomainService, useValue: domainServiceSpy }
+    ],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA],
+})
             .compileComponents();
     }));
 

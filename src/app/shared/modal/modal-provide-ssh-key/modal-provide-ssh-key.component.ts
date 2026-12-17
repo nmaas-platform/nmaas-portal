@@ -1,11 +1,12 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
 import {ModalComponent} from '../modal.component';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'modal-provide-ssh-key',
     templateUrl: './modal-provide-ssh-key.component.html',
     styleUrls: [],
-    standalone: false
+    imports: [ModalComponent, TranslatePipe]
 })
 export class ModalProvideSshKeyComponent implements OnInit {
 

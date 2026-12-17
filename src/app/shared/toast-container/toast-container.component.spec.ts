@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ToastContainerComponent } from './toast-container.component';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
-import {MessageService} from "primeng/api";
+import {MessageService} from "@openng/optimus-ui/api";
 import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA } from '@angular/core';
 import {of} from 'rxjs';
 
@@ -18,23 +18,23 @@ describe('ToastContainerComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ToastContainerComponent ],
-      imports: [
+    imports: [
         TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateFakeLoader,
-          }
-        })
-      ],
-      providers: [
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader,
+            }
+        }),
+        ToastContainerComponent
+    ],
+    providers: [
         MessageService
-      ],
-       schemas: [
-              CUSTOM_ELEMENTS_SCHEMA,
-              NO_ERRORS_SCHEMA
-          ]
-    })
+    ],
+    schemas: [
+        CUSTOM_ELEMENTS_SCHEMA,
+        NO_ERRORS_SCHEMA
+    ]
+})
     .compileComponents();
   });
 

@@ -2,12 +2,14 @@ import {Component, OnInit, ViewChild} from '@angular/core';
 import {ModalComponent} from '../index';
 import {Content} from '../../../model/content';
 import {ContentDisplayService} from '../../../service/content-display.service';
+import { ModalComponent as ModalComponent_1 } from '../modal.component';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'modal-info-policy',
     templateUrl: './modal-info-policy.component.html',
     styleUrls: [],
-    standalone: false
+    imports: [ModalComponent_1, TranslatePipe]
 })
 export class ModalInfoPolicyComponent implements OnInit {
 
@@ -16,7 +18,7 @@ export class ModalInfoPolicyComponent implements OnInit {
 
     public content: Content;
 
-    constructor(private contentDisplayService: ContentDisplayService) {
+    constructor(private readonly contentDisplayService: ContentDisplayService) {
     }
 
     ngOnInit() {

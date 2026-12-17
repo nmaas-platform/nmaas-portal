@@ -1,18 +1,21 @@
 import {Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges} from '@angular/core';
 import {Rate} from '../../model';
 import {AppsService} from '../../service';
+import { NgClass, DecimalPipe } from '@angular/common';
+import { Tooltip } from '@openng/optimus-ui/tooltip';
+import { TranslatePipe } from '@ngx-translate/core';
 
 
 @Component({
     selector: 'rating-extended',
     templateUrl: './rating-extended.component.html',
     styleUrls: ['./rating-extended.component.css'],
-    standalone: false
+    imports: [NgClass, Tooltip, DecimalPipe, TranslatePipe]
 })
 export class RatingExtendedComponent implements OnInit, OnChanges {
 
   @Input()
-  private pathUrl: string;
+  private readonly pathUrl: string;
 
   @Input()
   editable = false;
@@ -26,7 +29,7 @@ export class RatingExtendedComponent implements OnInit, OnChanges {
   rate: Rate;
 
   @Output()
-  onChange = new EventEmitter<boolean>()
+  change = new EventEmitter<boolean>()
 
   public fiveStarPerc = 0;
   public fiveStarCount = 0;
@@ -43,7 +46,7 @@ export class RatingExtendedComponent implements OnInit, OnChanges {
   public oneStarPerc = 0;
   public oneStarCount = 0;
 
-  constructor(private appsService: AppsService) { }
+  constructor(private readonly appsService: AppsService) { }
 
   ngOnInit() {
     this.refresh();
@@ -94,7 +97,7 @@ export class RatingExtendedComponent implements OnInit, OnChanges {
       if (this.editable) {
         this.appsService.setMyAppRateByUrl(this.pathUrl + '/' + rate).subscribe(apiResponse => {
           this.refresh();
-          this.onChange.emit(true);
+          this.change.emit(true);
         });
       }
     }

@@ -13,10 +13,6 @@ tr.clickable {
     cursor: pointer;
 }
 
-/*.dropdown:hover .dropdown-menu {*/
-/*    display: block;*/
-/*}*/
-
 .align-vertically {
     display: flex;
     flex-direction: row;

@@ -3,9 +3,13 @@ import {User} from '../../../model';
 import {BaseComponent} from '../../common/basecomponent/base.component';
 import {DomainService, UserService} from '../../../service';
 import {Role, UserRole} from '../../../model/userrole';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {InternationalizationService} from '../../../service/internationalization.service';
 import {AuthService} from '../../../auth/auth.service';
+import { FormsModule } from '@angular/forms';
+import { Bind } from '@openng/optimus-ui/bind';
+import { Select } from '@openng/optimus-ui/select';
+import { SelectButton } from '@openng/optimus-ui/selectbutton';
 
 function toEnum(role: string | Role): Role {
   if (typeof role === 'string') {
@@ -18,7 +22,7 @@ function toEnum(role: string | Role): Role {
     selector: 'nmaas-preferences',
     templateUrl: './preferences.component.html',
     styleUrls: ['./preferences.component.css'],
-    standalone: false
+    imports: [FormsModule, Bind, Select, SelectButton, TranslatePipe]
 })
 export class PreferencesComponent extends BaseComponent implements OnInit {
 
@@ -40,7 +44,7 @@ export class PreferencesComponent extends BaseComponent implements OnInit {
   public errorMessageChange: EventEmitter<any> = new EventEmitter();
 
   @Output()
-  public onSave: EventEmitter<User> = new EventEmitter<User>();
+  public save: EventEmitter<User> = new EventEmitter<User>();
 
   @Output()
   public refresh: EventEmitter<any> = new EventEmitter();
@@ -69,9 +73,9 @@ export class PreferencesComponent extends BaseComponent implements OnInit {
 
   constructor( public domainService: DomainService,
                public userService: UserService,
-               private translate: TranslateService,
-               private languageService: InternationalizationService,
-               private authService: AuthService) {
+               private readonly translate: TranslateService,
+               private readonly languageService: InternationalizationService,
+               private readonly authService: AuthService) {
     super();
   }
 
@@ -101,7 +105,7 @@ export class PreferencesComponent extends BaseComponent implements OnInit {
   }
 
   public submit() {
-    this.onSave.emit(this.user);
+    this.save.emit(this.user);
   }
 
   public onModeChange(): void {

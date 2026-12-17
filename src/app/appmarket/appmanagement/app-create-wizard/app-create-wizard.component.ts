@@ -1,6 +1,6 @@
 import {Component, OnDestroy, OnInit, ViewChild, ViewEncapsulation} from '@angular/core';
 import {ConfigWizardTemplate} from '../../../model';
-import {MenuItem, SelectItem} from 'primeng/api';
+import {MenuItem, SelectItem} from '@openng/optimus-ui/api';
 import {AppImagesService, AppsService, TagService} from '../../../service';
 import {AppDescription} from '../../../model/app-description';
 import {InternationalizationService} from '../../../service/internationalization.service';
@@ -8,27 +8,45 @@ import {ConfigTemplateService} from '../../../service/configtemplate.service';
 import {ParameterType} from '../../../model/parametertype';
 import {ComponentMode, ModalComponent} from '../../../shared';
 import {BaseComponent} from '../../../shared/common/basecomponent/base.component';
-import {ActivatedRoute, Router} from '@angular/router';
-import {TranslateService} from '@ngx-translate/core';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {DomSanitizer} from '@angular/platform-browser';
-import {MultiSelect} from 'primeng/multiselect';
+import {MultiSelect} from '@openng/optimus-ui/multiselect';
 import {ConfigFileTemplate} from '../../../model/configfiletemplate';
 import {AppStorageVolume} from '../../../model/app-storage-volume';
 import {parseServiceStorageVolumeType, ServiceStorageVolumeType} from '../../../model/service-storage-volume';
 import {AppAccessMethod} from '../../../model/app-access-method';
 import {parseServiceAccessMethodType, ServiceAccessMethodType} from '../../../model/service-access-method';
-import {ValidatorFn} from '@angular/forms';
+import { ValidatorFn, FormsModule } from '@angular/forms';
 import {noParameterTypeInControlValueValidator} from '../app-version-create-wizard/app-version-create-wizard.component';
 import {ApplicationDTO} from '../../../model/application-dto';
 import {ApplicationBase} from '../../../model/application-base';
 import {ToastContainerComponent, ToastMode} from "../../../shared/toast-container/toast-container.component";
+import { Steps } from '@openng/optimus-ui/steps';
+import { Tooltip } from '@openng/optimus-ui/tooltip';
+import { NgClass } from '@angular/common';
+import { Bind } from '@openng/optimus-ui/bind';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { AutoComplete } from '@openng/optimus-ui/autocomplete';
+import { FileUpload } from '@openng/optimus-ui/fileupload';
+import { Button } from '@openng/optimus-ui/button';
+import { Textarea } from '@openng/optimus-ui/textarea';
+import { AppStaticGlobalDeployParametersEditComponent } from '../app-static-global-deploy-parameters-edit/app-static-global-deploy-parameters-edit.component';
+import { AppStorageVolumeEditComponent } from '../app-storage-volume-edit-component/app-storage-volume-edit.component';
+import { AppAccessMethodEditComponent } from '../app-access-method-edit-component/app-access-method-edit.component';
+import { Tabs, TabList, Tab, TabPanel } from '@openng/optimus-ui/tabs';
+import { Ripple } from '@openng/optimus-ui/ripple';
+import { FormBuilderComponent, FormioComponent } from '@formio/angular';
+import { JsonEditComponent } from '../json-edit/json-edit.component';
+import { AppPreviewComponent } from '../app-preview/apppreview.component';
+import { ModalComponent as ModalComponent_1 } from '../../../shared/modal/modal.component';
 
 @Component({
     encapsulation: ViewEncapsulation.None,
     selector: 'app-appcreatewizard',
     templateUrl: './app-create-wizard.component.html',
     styleUrls: ['./app-create-wizard.component.css'],
-    standalone: false
+    imports: [Steps, Tooltip, FormsModule, NgClass, Bind, InputText, MultiSelect, AutoComplete, FileUpload, Button, Textarea, AppStaticGlobalDeployParametersEditComponent, AppStorageVolumeEditComponent, AppAccessMethodEditComponent, Tabs, TabList, Ripple, Tab, TabPanel, FormBuilderComponent, JsonEditComponent, FormioComponent, AppPreviewComponent, ModalComponent_1, RouterLink, TranslatePipe]
 })
 
 export class AppCreateWizardComponent extends BaseComponent implements OnInit, OnDestroy {
@@ -51,7 +69,7 @@ export class AppCreateWizardComponent extends BaseComponent implements OnInit, O
     public logo: any[] = [];
     public screenshots: any[] = [];
     public errorMessage: string = undefined;
-    public urlPattern = '(http(s)?:\\/\\/.)?(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{2,256}\\.[a-z]{2,6}\\b([-a-zA-Z0-9@:%_\\+.~#?&//=]*)';
+    public urlPattern = String.raw`(http(s)?:\/\/.)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&//=]*)`;
     public configFileTemplates: ConfigFileTemplate[] = [];
     public addConfigUpdate = false;
     public basicAuth = false;
@@ -86,7 +104,7 @@ export class AppCreateWizardComponent extends BaseComponent implements OnInit, O
                 public router: Router,
                 public translate: TranslateService,
                 public dom: DomSanitizer,
-                private toast: ToastContainerComponent) {
+                private readonly toast: ToastContainerComponent) {
         super();
     }
 
@@ -109,19 +127,20 @@ export class AppCreateWizardComponent extends BaseComponent implements OnInit, O
             if (params['id'] == null) {
                 this.createNewWizard();
             } else {
-                this.appsService.getApplicationBase(params['id']).subscribe(
-                    result => {
+                this.appsService.getApplicationBase(params['id']).subscribe({
+                    next: result => {
                         this.applicationDTO = new ApplicationDTO()
                         this.applicationDTO.applicationBase = result;
                         this.appName = result.name;
                         this.fillWizardWithData(this.applicationDTO.applicationBase);
                     },
-                    err => {
+                    error: err => {
                         console.error(err);
                         if (err.statusCode && (err.statusCode === 404 || err.statusCode === 401 || err.statusCode === 403)) {
                             this.router.navigateByUrl('/notfound');
                         }
-                    });
+                    }
+                });
                 this.rulesAccepted = true;
                 this.activeStepIndex = 1;
             }
@@ -185,28 +204,28 @@ export class AppCreateWizardComponent extends BaseComponent implements OnInit, O
     }
 
     public getLogo(id: number): void {
-        this.appImagesService.getLogoFile(id).subscribe(
-            file => {
+        this.appImagesService.getLogoFile(id).subscribe({
+            next: file => {
                 this.logo.push(this.convertToProperImageFile(file, file.name));
             },
-            err => console.error(err.message)
-        );
+            error: err => console.error(err.message)
+        });
     }
 
     public getScreenshots(id: number): void {
-        this.appImagesService.getAppScreenshotsUrls(id).subscribe(
-            fileInfo => {
+        this.appImagesService.getAppScreenshotsUrls(id).subscribe({
+            next: fileInfo => {
                 fileInfo.forEach(val => {
-                    this.appImagesService.getAppScreenshotFile(id, val.id).subscribe(
-                        img => {
+                    this.appImagesService.getAppScreenshotFile(id, val.id).subscribe({
+                        next: img => {
                             this.screenshots.push(this.convertToProperImageFile(img, val.filename));
                         },
-                        err => console.error(err.message)
-                    );
+                        error: err => console.error(err.message)
+                    });
                 });
             },
-            err => console.error(err.message)
-        );
+            error: err => console.error(err.message)
+        });
     }
 
     private convertToProperImageFile(file: any, filename: string) {
@@ -251,30 +270,30 @@ export class AppCreateWizardComponent extends BaseComponent implements OnInit, O
         }
         // rewrite name
         this.applicationDTO.application.name = this.applicationDTO.applicationBase.name;
-        this.appsService.createApplicationDTO(this.applicationDTO).subscribe(
-            result => {
+        this.appsService.createApplicationDTO(this.applicationDTO).subscribe({
+            next: result => {
                 this.uploadLogo(result.id);
                 this.handleUploadingScreenshots(result.id);
                 this.errorMessage = undefined;
                 this.modal.show();
             },
-            error => this.errorMessage = error.message
-        );
+            error: error => this.errorMessage = error.message
+        });
     }
 
     public updateApplication(): void {
         if (this.templateHasContent()) {
             this.applicationDTO.application.appConfigurationSpec.templates = this.configFileTemplates;
         }
-        this.appsService.updateApplicationBase(this.applicationDTO.applicationBase).subscribe(
-            () => {
+        this.appsService.updateApplicationBase(this.applicationDTO.applicationBase).subscribe({
+            next: () => {
                 this.uploadLogo(this.applicationDTO.applicationBase.id);
                 this.handleUploadingScreenshots(this.applicationDTO.applicationBase.id);
                 this.errorMessage = undefined;
                 this.modal.show();
             },
-            error => this.errorMessage = error.message
-        );
+            error: error => this.errorMessage = error.message
+        });
     }
 
     public templateHasContent(): boolean {
@@ -332,9 +351,6 @@ export class AppCreateWizardComponent extends BaseComponent implements OnInit, O
     public onSelectScreenshots(event: any): void {
         const maxFileSize = 2_000_000;
 
-        const oversizedFiles = event.currentFiles.filter(
-            (file: File) => file.size > maxFileSize
-        );
         const selectedFiles = Array.from(
             (event.originalEvent.target as HTMLInputElement).files ?? []
         );
@@ -373,7 +389,7 @@ export class AppCreateWizardComponent extends BaseComponent implements OnInit, O
     }
 
     public isInvalidDescriptions(): boolean {
-        const enAppDescription = this.applicationDTO.applicationBase.descriptions.filter(lang => lang.language === 'en')[0];
+        const enAppDescription = this.applicationDTO.applicationBase.descriptions.find(lang => lang.language === 'en');
         return enAppDescription.fullDescription == null
             || enAppDescription.fullDescription === ''
             || enAppDescription.briefDescription == null
@@ -382,7 +398,7 @@ export class AppCreateWizardComponent extends BaseComponent implements OnInit, O
 
     public getDescriptionsInSelectedLanguage(lang: string): AppDescription {
         return this.applicationDTO.applicationBase.descriptions
-            .filter(description => description.language === lang)[0] || this.createAppDescription(lang);
+            .find(description => description.language === lang) || this.createAppDescription(lang);
     }
 
     public createAppDescription(lang: string): AppDescription {
@@ -397,7 +413,7 @@ export class AppCreateWizardComponent extends BaseComponent implements OnInit, O
             console.log(event);
             this.template = event.form;
             this.applicationDTO.application.configWizardTemplate.template = null;
-            this.applicationDTO.application.configWizardTemplate.template = Object.assign({}, this.template);
+            this.applicationDTO.application.configWizardTemplate.template = { ...this.template };
             console.log('Wizard saved',this.applicationDTO.application.configWizardTemplate.template)
         }
 
@@ -411,7 +427,7 @@ export class AppCreateWizardComponent extends BaseComponent implements OnInit, O
     }
 
     public getParametersTypes(): string[] {
-        return Object.keys(ParameterType).map(key => ParameterType[key]).filter(value => typeof value === 'string') as string[];
+        return Object.keys(ParameterType).map(key => ParameterType[key]).filter(value => typeof value === 'string');
     }
 
     public addToDeployParametersMap(key: string, event) {
@@ -423,7 +439,7 @@ export class AppCreateWizardComponent extends BaseComponent implements OnInit, O
     }
 
     public removeDeployParameterFromMap(event) {
-        if (!event.value.some(val => val === event.itemValue)) {
+        if (!event.value.includes(event.itemValue)) {
             delete this.applicationDTO.application.appDeploymentSpec.deployParameters[event.itemValue as string];
         }
     }
@@ -624,7 +640,6 @@ export class AppCreateWizardComponent extends BaseComponent implements OnInit, O
         if (this.applicationDTO.application.appConfigurationSpec.configFileRepositoryRequired) {
             this.removeDefaultElement();
         } else {
-            // this.addDefaultElement();
             this.removeElementsFromUpdateConfig();
         }
     }
@@ -634,7 +649,7 @@ export class AppCreateWizardComponent extends BaseComponent implements OnInit, O
             this.applicationDTO.application.configWizardTemplate.template,
             ['components', 0, 'components', 0, 'components']
         );
-        if (config != null && config.find(val => val.key === 'configuration') != null) {
+        if (config?.find(val => val.key === 'configuration') != null) {
             config = config.find(val => val.key === 'configuration');
             config.components.length = 0;
             config.components.push(this.configTemplateService.getDefaultElement());
@@ -646,7 +661,7 @@ export class AppCreateWizardComponent extends BaseComponent implements OnInit, O
             this.applicationDTO.application.configWizardTemplate.template,
             ['components', 0, 'components', 0, 'components']
         );
-        if (config != null && config.find(val => val.key === 'configuration') != null) {
+        if (config?.find(val => val.key === 'configuration') != null) {
             config.find(val => val.key === 'configuration').components.length = 0;
         }
     }
@@ -654,7 +669,7 @@ export class AppCreateWizardComponent extends BaseComponent implements OnInit, O
     public removeElementsFromUpdateConfig(): void {
         if (this.applicationDTO.application.configUpdateWizardTemplate != null) {
             const config = this.getNestedObject(this.applicationDTO.application.configUpdateWizardTemplate.template, ['components']);
-            if (config != null && config.find(val => val.key === 'configuration') != null) {
+            if (config?.find(val => val.key === 'configuration') != null) {
                 config.find(val => val.key === 'configuration').components.length = 0;
             }
             this.removeEmptyUpdateConfig();

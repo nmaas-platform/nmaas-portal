@@ -1,17 +1,20 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
 import {InternationalizationService} from '../../../../service/internationalization.service';
 import {Language} from '../../../../model/language';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {ModalComponent} from '../../../../shared/modal';
-import {Menu} from 'primeng/menu';
-import {MenuItem} from 'primeng/api';
-import {DomainGroup} from '../../../../model/domaingroup';
+import {Menu} from '@openng/optimus-ui/menu';
+import { MenuItem, PrimeTemplate } from '@openng/optimus-ui/api';
+import { Bind } from '@openng/optimus-ui/bind';
+import { TableModule } from '@openng/optimus-ui/table';
+import { RouterLink } from '@angular/router';
+import { ModalComponent as ModalComponent_1 } from '../../../../shared/modal/modal.component';
 
 @Component({
     selector: 'app-languagelist',
     templateUrl: './languagelist.component.html',
     styleUrls: ['./languagelist.component.css'],
-    standalone: false
+    imports: [Bind, TableModule, PrimeTemplate, RouterLink, Menu, ModalComponent_1, TranslatePipe]
 })
 export class LanguageListComponent implements OnInit {
 
@@ -33,11 +36,14 @@ export class LanguageListComponent implements OnInit {
   }
 
   public changeLanguageState(language: Language) {
-    if (language.language !== this.translate.currentLang && language.language !== this.translate.getDefaultLang()) {
+    if (language.language !== this.translate.getCurrentLang() && language.language !== this.translate.getFallbackLang()) {
       language.enabled = !language.enabled;
-      this.languageService.changeSupportedLanguageState(language).subscribe(() => {
-        this.languageService.setUpdateRequiredFlag(true);
-      }, () => this.modal.show())
+      this.languageService.changeSupportedLanguageState(language).subscribe({
+        next: () => {
+          this.languageService.setUpdateRequiredFlag(true);
+        },
+        error: () => this.modal.show()
+      })
     } else {
       this.modal.show();
     }

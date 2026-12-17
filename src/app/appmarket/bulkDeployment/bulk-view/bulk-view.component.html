@@ -71,20 +71,6 @@
                                   @else if (response.type === 'USER') {
                                     <i class="pi pi-search" style="font-size: 1rem; cursor: pointer" [routerLink]="['/admin/users/view', response?.details['userId']]"></i>
                                   }
-                                  <!-- <span class="dropdown">
-                                  <a style="display: inline-block" class="dropdown-toggle " aria-expanded="false" aria-haspopup="true"
-                                    data-toggle="dropdown" href="#" role="button">
-                                    <em class="fas fa-cog icon-black icon-bigger"></em>
-                                  </a>
-                                  <ul class="dropdown-menu pull-right-drop">
-                                    <li *ngIf="response.type === 'DOMAIN'">
-                                      <a [routerLink]="['/admin/domains/view/', response?.details['domainId']]">{{ 'BULK.LIST.MOVE_DOMAIN' | translate }}</a>
-                                    </li>
-                                    <li *ngIf="response.type === 'USER'">
-                                      <a [routerLink]="['/admin/users/view', response?.details['userId']]">{{ 'BULK.LIST.MOVE_USER' | translate }}</a>
-                                    </li>
-                                  </ul>
-                                </span> -->
                               </td>
                             }
                           </tr>
@@ -122,26 +108,10 @@
                             <td>{{getUsername(response)}}</td>
                             <td>{{getEmail(response)}}</td>
                             <td style="width: 5%" class="text-right">
-<!--                              @if (response.type === 'DOMAIN') {-->
-<!--                                <i class="pi pi-search" style="font-size: 1rem; cursor: pointer" [routerLink]="['/admin/domains/view/', response?.details['domainId']]"></i>-->
-<!--                              }-->
+
                               @if (response.type === 'USER') {
                                 <i class="pi pi-search" style="font-size: 1rem; cursor: pointer" [routerLink]="['/admin/users/view', response?.details['userId']]"></i>
                               }
-                              <!-- <span class="dropdown">
-                              <a style="display: inline-block" class="dropdown-toggle " aria-expanded="false" aria-haspopup="true"
-                                data-toggle="dropdown" href="#" role="button">
-                                <em class="fas fa-cog icon-black icon-bigger"></em>
-                              </a>
-                              <ul class="dropdown-menu pull-right-drop">
-                                <li *ngIf="response.type === 'DOMAIN'">
-                                  <a [routerLink]="['/admin/domains/view/', response?.details['domainId']]">{{ 'BULK.LIST.MOVE_DOMAIN' | translate }}</a>
-                                </li>
-                                <li *ngIf="response.type === 'USER'">
-                                  <a [routerLink]="['/admin/users/view', response?.details['userId']]">{{ 'BULK.LIST.MOVE_USER' | translate }}</a>
-                                </li>
-                              </ul>
-                            </span> -->
                           </td>
                         </tr>
                       }
@@ -163,43 +133,43 @@
                 </div>
               </div>
               <div class="flex" style="padding-bottom: 1rem; margin-top: 1rem">
-                <label for="id" class="col-sm-2 control-label text-right mt-2">{{ 'BULK.LIST.ID' | translate }}</label>
+                <label for="app-bulk-id" class="col-sm-2 control-label text-right mt-2">{{ 'BULK.LIST.ID' | translate }}</label>
                 <div class="col-sm-10">
-                  <input pInputText  type="text" class="form-control" id="id" name="id" [disabled]="true"
+                  <input pInputText  type="text" class="form-control" id="app-bulk-id" name="id" [disabled]="true"
                     [(ngModel)]="bulk.id" #name="ngModel">
                   </div>
                 </div>
-                <div class="flex" style="padding-bottom: 1rem;">
-                  <label for="id" class="col-sm-2 control-label text-right mt-2">{{ 'BULK.LIST.APP_NAME' | translate }}</label>
-                  <div class="col-sm-10">
-                    <input pInputText  type="text" class="form-control" id="id" name="id" [disabled]="true"
-                      [(ngModel)]="bulk.details['appName']" #name="ngModel">
-                    </div>
+              <div class="flex" style="padding-bottom: 1rem;">
+                <label for="app-bulk-name" class="col-sm-2 control-label text-right mt-2">{{ 'BULK.LIST.APP_NAME' | translate }}</label>
+                <div class="col-sm-10">
+                  <input pInputText  type="text" class="form-control" id="app-bulk-name" name="id" [disabled]="true"
+                    [(ngModel)]="bulk.details['appName']" #name="ngModel">
                   </div>
-                  <div class="flex" style="padding-bottom: 1rem">
-                    <label for="creator"
-                    class="col-sm-2 control-label text-right mt-2">{{ 'BULK.LIST.CREATOR' | translate }}</label>
-                    <div class="col-sm-10">
-                      <input pInputText  type="text" class="form-control" id="creator" name="creator" [disabled]="true"
-                        placeholder="{{bulk.creator.username}} ({{bulk.creator.firstname}} {{bulk.creator.lastname}})">
-                      </div>
-                    </div>
-                    <div class="flex" style="padding-bottom: 1rem">
-                      <label for="date"
-                      class="col-sm-2 control-label text-right mt-2">{{ 'BULK.LIST.CREATION_DATE' | translate }}</label>
-                      <div class="col-sm-10">
-                        <input pInputText  type="text" class="form-control" id="date" name="date" [disabled]="true"
-                          placeholder="{{bulk.creationDate | date: 'dd-MM-yyyy HH:mm'}}">
-                        </div>
-                      </div>
-                      <div class="flex" style="padding-bottom: 1rem">
-                        <label for="state"
-                        class="col-sm-2 control-label text-right mt-2">{{ 'BULK.LIST.STATE' | translate }}</label>
-                        <div class="col-sm-10">
-                          <input pInputText  type="text" class="form-control" id="state" name="state" [disabled]="true"
-                            placeholder="{{'BULK.STATE.' + bulk.state | translate}}">
-                          </div>
-                        </div>
+                </div>
+              <div class="flex" style="padding-bottom: 1rem">
+                <label for="app-bulk-creator"
+                class="col-sm-2 control-label text-right mt-2">{{ 'BULK.LIST.CREATOR' | translate }}</label>
+                <div class="col-sm-10">
+                  <input pInputText  type="text" class="form-control" id="app-bulk-creator" name="creator" [disabled]="true"
+                    placeholder="{{bulk.creator.username}} ({{bulk.creator.firstname}} {{bulk.creator.lastname}})">
+                  </div>
+                </div>
+              <div class="flex" style="padding-bottom: 1rem">
+                <label for="app-bulk-date"
+                class="col-sm-2 control-label text-right mt-2">{{ 'BULK.LIST.CREATION_DATE' | translate }}</label>
+                <div class="col-sm-10">
+                  <input pInputText  type="text" class="form-control" id="app-bulk-date" name="date" [disabled]="true"
+                    placeholder="{{bulk.creationDate | date: 'dd-MM-yyyy HH:mm'}}">
+                  </div>
+                </div>
+              <div class="flex" style="padding-bottom: 1rem">
+                <label for="app-bulk-state"
+                class="col-sm-2 control-label text-right mt-2">{{ 'BULK.LIST.STATE' | translate }}</label>
+                <div class="col-sm-10">
+                  <input pInputText  type="text" class="form-control" id="app-bulk-state" name="state" [disabled]="true"
+                    placeholder="{{'BULK.STATE.' + bulk.state | translate}}">
+                  </div>
+                </div>
                         <div class="flex" style="padding-bottom: 1rem">
                           <label for="completionDate"
                           class="col-sm-2 control-label text-right mt-2">{{ 'BULK.LIST.COMPLETION_DATE' | translate }}</label>
@@ -264,20 +234,6 @@
                                           @if (response?.details['appInstanceId'] !== undefined) {
                                             <i class="pi pi-search" style="font-size: 1.8rem; cursor: pointer" [routerLink]="['/instances/', response?.details['appInstanceId']]"></i>
                                           }
-                                          <!-- <span *ngIf="response?.details['appInstanceId'] !== undefined" class="dropdown">
-                                          <a  style="display: inline-block" class="dropdown-toggle " aria-expanded="false" aria-haspopup="true"
-                                            data-toggle="dropdown" href="#" role="button">
-                                            <em class="fas fa-cog icon-black icon-bigger"></em>
-                                          </a>
-                                          <ul class="dropdown-menu pull-right-drop">
-                                            <li *ngIf="response.type === 'APPLICATION' && response?.details['appInstanceId'] !== undefined">
-                                              <a [routerLink]="['/instances/', response?.details['appInstanceId']]">{{ 'BULK.LIST.MOVE_APP' | translate }}</a>
-                                            </li>
-                                            <li *ngIf="response.type === 'APPLICATION' && response.state !== 'COMPLETED'">
-                                              <a>{{ 'BULK.APP.CHECK_STATE' | translate }}</a>
-                                            </li>
-                                          </ul>
-                                        </span> -->
                                       </td>
                                     </tr>
                                   }
@@ -289,7 +245,4 @@
                       </div>
                     }
                   </div>
-
-
-
                 </div>

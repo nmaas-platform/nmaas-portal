@@ -12,12 +12,21 @@ import {ToastContainerComponent, ToastMode} from '../../../shared/toast-containe
 import {GlobalResourcesLimit} from '../../../model/global-resources-limit';
 import {ResourcesLimitService} from '../../../service/resources-limit.service';
 import {switchMap, timer} from 'rxjs';
+import { FormsModule } from '@angular/forms';
+import { Bind } from '@openng/optimus-ui/bind';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { RolesDirective } from '../../../directive/roles.directive';
+import { Accordion, AccordionPanel, AccordionHeader, AccordionContent } from '@openng/optimus-ui/accordion';
+import { Ripple } from '@openng/optimus-ui/ripple';
+import { ModalComponent as ModalComponent_1 } from '../../../shared/modal/modal.component';
+import { MultiSelect } from '@openng/optimus-ui/multiselect';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-domain-group-view',
     templateUrl: './domain-group-view.component.html',
     styleUrls: ['./domain-group-view.component.css'],
-    standalone: false
+    imports: [FormsModule, Bind, InputText, RolesDirective, Accordion, AccordionPanel, Ripple, AccordionHeader, AccordionContent, ModalComponent_1, MultiSelect, TranslatePipe]
 })
 export class DomainGroupViewComponent extends BaseComponent implements OnInit {
 
@@ -184,8 +193,8 @@ export class DomainGroupViewComponent extends BaseComponent implements OnInit {
     }
 
     public filterDomainInModal() {
-        const domainIds = this.domainGroup.domains.map(val => val.id);
-        this.domains = this.domains.filter(value => !domainIds.includes(value.id))
+        const domainIds = new Set(this.domainGroup.domains.map(val => val.id));
+        this.domains = this.domains.filter(value => !domainIds.has(value.id))
     }
 
     public closeModal(): void {
@@ -244,11 +253,11 @@ export class DomainGroupViewComponent extends BaseComponent implements OnInit {
         } else {
             this.userService.getUserBySearchManagers(search).subscribe(data => {
                 this.usersFound = [];
-                const ids = this.domainGroup.managers.flatMap(val => val.id);
-                const idsLocalAdded = this.usersToAdd.flatMap(val => val.id);
+                const ids = new Set(this.domainGroup.managers.flatMap(val => val.id));
+                const idsLocalAdded = new Set(this.usersToAdd.flatMap(val => val.id));
                 console.warn(ids)
                 data.forEach(user => {
-                    if (!ids.includes(user.id) && !idsLocalAdded.includes(user.id)) {
+                    if (!ids.has(user.id) && !idsLocalAdded.has(user.id)) {
                         this.usersFound.push(user);
                     }
                 })

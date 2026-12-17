@@ -4,12 +4,30 @@ import {AppInstance, AppInstanceState} from '../../../model';
 import {AppImagesService, AppInstanceService, CustomerSearchCriteria, CustomPageCriteria, DomainService} from '../../../service';
 import {AuthService} from '../../../auth/auth.service';
 import {UserDataService} from '../../../service/userdata.service';
-import {BehaviorSubject, map, Observable} from 'rxjs';
-import {TranslateService} from '@ngx-translate/core';
+import {BehaviorSubject, map} from 'rxjs';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {SessionService} from '../../../service/session.service';
 import {ClusterManagerService} from '../../../service/cluster-manager.service';
 import {AccessMethodsModalComponent} from '../modals/access-methods-modal/access-methods-modal.component';
-import {AppInstanceExtended} from '../../../model/app-instance-extended';
+import {AppinstanceSearchPipe} from '../appinstance-search.pipe';
+import { Bind } from '@openng/optimus-ui/bind';
+import { IconField } from '@openng/optimus-ui/iconfield';
+import { FormsModule } from '@angular/forms';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { InputIcon } from '@openng/optimus-ui/inputicon';
+import { Select } from '@openng/optimus-ui/select';
+import { Checkbox } from '@openng/optimus-ui/checkbox';
+import { DomainRolesDirective } from '../../../directive/domain-roles.directive';
+import { SelectButton } from '@openng/optimus-ui/selectbutton';
+import { PrimeTemplate } from '@openng/optimus-ui/api';
+import { TableModule } from '@openng/optimus-ui/table';
+import { NgClass } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { LoadingComponent } from '../../../shared/loading/loading.component';
+import { ProgressBar } from '@openng/optimus-ui/progressbar';
+import { RolesDirective } from '../../../directive/roles.directive';
+import { SecurePipe } from '../../../pipe/secure.pipe';
+import { LocalDatePipe } from '../../../pipe/local-date.pipe';
 
 export enum AppInstanceListSelection {
     ALL, MY,
@@ -19,7 +37,7 @@ export enum AppInstanceListSelection {
     selector: 'nmaas-appinstancelist',
     templateUrl: './appinstancelist.component.html',
     styleUrls: ['./appinstancelist.component.css'],
-    standalone: false
+    imports: [Bind, IconField, FormsModule, InputText, InputIcon, Select, Checkbox, DomainRolesDirective, SelectButton, PrimeTemplate, TableModule, NgClass, RouterLink, LoadingComponent, ProgressBar, RolesDirective, AccessMethodsModalComponent, SecurePipe, LocalDatePipe, TranslatePipe, AppinstanceSearchPipe]
 })
 export class AppInstanceListComponent implements OnInit {
 
@@ -69,7 +87,7 @@ export class AppInstanceListComponent implements OnInit {
 
 
     public searchValue = '';
-    private clusterMap: Map<number, string> = new Map();
+    private readonly clusterMap: Map<number, string> = new Map();
     private lastSortField = 'id';
     private lastSortDirection = 'desc';
     private lastPageSize = 10;
@@ -83,16 +101,16 @@ export class AppInstanceListComponent implements OnInit {
                 private readonly translateService: TranslateService,
                 private readonly sessionService: SessionService,
                 protected readonly appImagesService: AppImagesService,
-                private clusterManagerService: ClusterManagerService) {
+                private readonly clusterManagerService: ClusterManagerService) {
 
     }
 
     ngOnInit() {
         this.clusterManagerService.getClustersBase().subscribe(c => {
-            this.clusters = [...c.map(cluster => ({
+            this.clusters = c.map(cluster => ({
                 label: cluster.name,
                 value: cluster.id
-            }))]
+            }));
             c.forEach(cluster => this.clusterMap.set(cluster.id, cluster.name));
         })
         this.userDataService.selectedDomainId.subscribe(domainId => {
@@ -111,7 +129,7 @@ export class AppInstanceListComponent implements OnInit {
 
         });
 
-        this.sessionService.registerCulture(this.translateService.currentLang);
+        this.sessionService.registerCulture(this.translateService.getCurrentLang());
         const i = sessionStorage.getItem(this.item_number_key);
         if (i) {
             this.maxItemsOnPage = +i;
@@ -121,12 +139,7 @@ export class AppInstanceListComponent implements OnInit {
             this.selectedViewType = 'list'
         }
 
-        this.intervalId = setInterval(() => {
-            this.reloadDeployedInstances();
-            if (this.isUndeployedVisible) {
-                this.reloadUndeployedInstances()
-            }
-        }, 60000);
+        this.intervalId = setInterval(() => this.reloadInstances(), 60000);
     }
 
     ngOnDestroy() {
@@ -142,22 +155,46 @@ export class AppInstanceListComponent implements OnInit {
             || this.authService.hasDomainRole(app.domainId, 'ROLE_USER');
     }
 
-    public onSearch() {
-        this.reloadDeployedInstances();
-        if (this.isUndeployedVisible) {
-            this.reloadUndeployedInstances();
+    public onSearchValueChange(value: string): void {
+        this.searchValue = value;
+        if (!value || value.trim().length === 0) {
+            this.searchValue = '';
+            this.onSearch();
         }
-        console.error(this.allAppDeployedInstances)
+    }
+
+    public onSearch() {
+        this.reloadInstances();
+    }
+
+    public clearSearch(): void {
+        this.searchValue = '';
+        this.onSearch();
+    }
+
+    public hasNoSearchResults(): boolean {
+        if (!this.searchValue || this.searchValue.trim().length === 0) {
+            return false;
+        }
+        if (this.selectedViewType === 'list') {
+            return true;
+        }
+        const searchPipe = new AppinstanceSearchPipe();
+        const deployedMatches = searchPipe.transform(this.allAppDeployedInstances, this.searchValue)?.length ?? 0;
+        const undeployedMatches = this.isUndeployedVisible
+            ? searchPipe.transform(this.allAppUndeployedInstances, this.searchValue)?.length ?? 0
+            : 0;
+        return deployedMatches === 0 && undeployedMatches === 0;
     }
     public onClusterChange(): void {
-        this.reloadDeployedInstances();
-
-        if (this.isUndeployedVisible) {
-            this.reloadUndeployedInstances();
-        }
+        this.reloadInstances();
     }
 
     public onSelectedViewTypeChange() {
+        this.reloadInstances();
+    }
+
+    private reloadInstances(): void {
         this.reloadDeployedInstances();
         if (this.isUndeployedVisible) {
             this.reloadUndeployedInstances();
@@ -178,8 +215,8 @@ export class AppInstanceListComponent implements OnInit {
 
     public onUndeployVisibleChange() {
         if (this.isUndeployedVisible) {
+            this.reloadUndeployedInstances();
         }
-
     }
 
     public translateState(appState): string {
@@ -203,9 +240,10 @@ export class AppInstanceListComponent implements OnInit {
         const page = event.first / event.rows;  // np. first=0, rows=10 → page=0
         const size = event.rows;
         const sortField = event.sortField || this.lastSortField;
-        const sortDirection = event.sortOrder
-            ? (event.sortOrder === 1 ? 'asc' : 'desc')
-            : this.lastSortDirection;
+        let sortDirection = this.lastSortDirection;
+        if (event.sortOrder) {
+            sortDirection = event.sortOrder === 1 ? 'asc' : 'desc';
+        }
 
         this.lastSortField = sortField;
         this.lastSortDirection = sortDirection;

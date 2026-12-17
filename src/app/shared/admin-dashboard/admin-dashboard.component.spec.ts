@@ -75,16 +75,16 @@ describe('AdminDashboardComponent', () => {
     translateServiceMock.getCurrentLang.and.returnValue('en');
 
     await TestBed.configureTestingModule({
-      declarations: [AdminDashboardComponent],
-      providers: [
-        {provide: DashboardService, useValue: dashboardServiceMock},
-        {provide: UserDataService, useValue: userDataServiceMock},
-        {provide: AppImagesService, useValue: jasmine.createSpyObj<AppImagesService>('AppImagesService', ['getAppLogoUrl'])},
-        {provide: AppsService, useValue: appsServiceMock},
-        {provide: AuthService, useValue: authServiceMock},
-        {provide: TranslateService, useValue: translateServiceMock}
-      ]
-    })
+    imports: [AdminDashboardComponent],
+    providers: [
+        { provide: DashboardService, useValue: dashboardServiceMock },
+        { provide: UserDataService, useValue: userDataServiceMock },
+        { provide: AppImagesService, useValue: jasmine.createSpyObj<AppImagesService>('AppImagesService', ['getAppLogoUrl']) },
+        { provide: AppsService, useValue: appsServiceMock },
+        { provide: AuthService, useValue: authServiceMock },
+        { provide: TranslateService, useValue: translateServiceMock }
+    ]
+})
       .overrideComponent(AdminDashboardComponent, {
         set: {template: ''}
       })

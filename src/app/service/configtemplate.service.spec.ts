@@ -51,7 +51,7 @@ describe('ConfigTemplateService.generateConfigUpdateTemplate', () => {
             key: 'additionalParametersTab', input: false, components: [
               {
                 type: 'container', input: true, key: 'additionalParameters', components: [
-                  { type: 'textfield', input: true, key: 'server_dot_extraArgs_dot_"storage\\_dot_tsdb\\_dot_retention\\_dot_time"' }
+                  { type: 'textfield', input: true, key: String.raw`server_dot_extraArgs_dot_"storage\_dot_tsdb\_dot_retention\_dot_time"` }
                 ]
               }
             ]

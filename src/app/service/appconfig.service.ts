@@ -10,7 +10,7 @@ export class AppConfigService {
 
     public jwtAllowedDomains: string[] = []
 
-    constructor(private http: HttpClient) {
+    constructor(private readonly http: HttpClient) {
     }
 
     public load() {

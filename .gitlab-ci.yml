@@ -32,7 +32,7 @@ sonar:
 
 build_and_push_latest_image:
   stage: build
-  image: korvoj/docker-git:29.9.3
+  image: korvoj/docker-git:29.10.2
   only:
     - develop
   variables:
@@ -58,7 +58,7 @@ build_and_push_develop_image:
 
 build_and_push_alfa_image:
   stage: build
-  image: korvoj/docker-git:29.9.3
+  image: korvoj/docker-git:29.10.2
   only:
     - /^release/
   script:
@@ -72,7 +72,7 @@ build_and_push_alfa_image:
 
 build_and_push_release_image:
   stage: build
-  image: korvoj/docker-git:29.9.3
+  image: korvoj/docker-git:29.10.2
   only:
     - tags
   script:

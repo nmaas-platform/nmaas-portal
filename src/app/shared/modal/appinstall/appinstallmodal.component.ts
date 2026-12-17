@@ -8,12 +8,18 @@ import {Domain} from '../../../model/domain';
 import {ApplicationBase} from '../../../model/application-base';
 import {ApplicationState} from '../../../model/application-state';
 import {Configuration} from '../../../model/configuration';
+import { ModalComponent as ModalComponent_1 } from '../modal.component';
+import { FormsModule } from '@angular/forms';
+import { Bind } from '@openng/optimus-ui/bind';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { Checkbox } from '@openng/optimus-ui/checkbox';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'nmaas-modal-app-install',
     templateUrl: './appinstallmodal.component.html',
     styleUrls: [],
-    standalone: false
+    imports: [ModalComponent_1, FormsModule, Bind, InputText, Checkbox, TranslatePipe]
 })
 export class AppInstallModalComponent implements OnInit {
 
@@ -45,11 +51,11 @@ export class AppInstallModalComponent implements OnInit {
 
     public clicked = false;
 
-    constructor(private appInstanceService: AppInstanceService,
-                private domainService: DomainService,
-                private userDataService: UserDataService,
-                private configurationService: ConfigurationService,
-                private router: Router) {
+    constructor(private readonly appInstanceService: AppInstanceService,
+                private readonly domainService: DomainService,
+                private readonly userDataService: UserDataService,
+                private readonly configurationService: ConfigurationService,
+                private readonly router: Router) {
     }
 
     ngOnInit() {
@@ -64,28 +70,28 @@ export class AppInstallModalComponent implements OnInit {
     }
 
     public create(): void {
-        if (this.domainId && this.app && this.app.id && !this.clicked) {
+        if (this.domainId && this.app?.id && !this.clicked) {
             this.clicked = true // block another method invocation
             if(this.showClusterOptions && this.selectedCluster) {
-                this.appInstanceService.createAppInstanceInCluster(this.domainId, this.selectedAppVersion, this.name, this.autoUpgradesEnabled, this.selectedCluster).subscribe(
-                    instanceId => {
+                this.appInstanceService.createAppInstanceInCluster(this.domainId, this.selectedAppVersion, this.name, this.autoUpgradesEnabled, this.selectedCluster).subscribe({
+                    next: instanceId => {
                         this.modal.hide();
                         this.router.navigate(['/instances', instanceId.id]);
                     },
-                    err => {
+                    error: err => {
                         this.error = err.message;
                         this.clicked = false; // in case of error unlock the button
-                    });
+                    }});
             } else {
-                this.appInstanceService.createAppInstance(this.domainId, this.selectedAppVersion, this.name, this.autoUpgradesEnabled).subscribe(
-                instanceId => {
+                this.appInstanceService.createAppInstance(this.domainId, this.selectedAppVersion, this.name, this.autoUpgradesEnabled).subscribe({
+                next: instanceId => {
                     this.modal.hide();
                     this.router.navigate(['/instances', instanceId.id]);
                 },
-                err => {
+                error: err => {
                     this.error = err.message;
                     this.clicked = false; // in case of error unlock the button
-                });
+                }});
         }
             }
            
@@ -109,7 +115,7 @@ export class AppInstallModalComponent implements OnInit {
     }
 
     public getStateAsString(state: any): string {
-        return typeof state === 'string' && isNaN(Number(state.toString())) ? state : ApplicationState[state];
+        return typeof state === 'string' && Number.isNaN(Number(state.toString())) ? state : ApplicationState[state];
     }
 
     public onClusterOptionChange(event: any) {

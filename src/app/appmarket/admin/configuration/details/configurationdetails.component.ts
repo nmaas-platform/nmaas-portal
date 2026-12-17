@@ -7,6 +7,13 @@ import {InternationalizationService} from '../../../../service/internationalizat
 import {Language} from '../../../../model/language';
 import {ToastContainerComponent, ToastMode} from '../../../../shared/toast-container/toast-container.component';
 import {Domain} from '../../../../model/domain';
+import { Bind } from '@openng/optimus-ui/bind';
+import { Tabs, TabList, Tab, TabPanels, TabPanel } from '@openng/optimus-ui/tabs';
+import { Ripple } from '@openng/optimus-ui/ripple';
+import { FormsModule } from '@angular/forms';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { ClusterDetailsComponent } from '../../clusters/details/clusterdetails.component';
+import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 
 
 
@@ -14,7 +21,7 @@ import {Domain} from '../../../../model/domain';
     selector: 'app-configurationdetails',
     templateUrl: './configurationdetails.component.html',
     styleUrls: ['./configurationdetails.component.css'],
-    standalone: false
+    imports: [Bind, Tabs, TabList, Ripple, Tab, TabPanels, TabPanel, FormsModule, InputText, ClusterDetailsComponent, TranslatePipe]
 })
 export class ConfigurationDetailsComponent extends BaseComponent implements OnInit {
 
@@ -22,7 +29,6 @@ export class ConfigurationDetailsComponent extends BaseComponent implements OnIn
     public configuration: Configuration;
     public languages: Language[];
     public domainForSsoUsers: Domain[];
-
     public readonly defaultLandingPageContent: string = `<style>
     .nmaas-landing-hero {
         display: flex;
@@ -74,11 +80,13 @@ export class ConfigurationDetailsComponent extends BaseComponent implements OnIn
   <span>Contact form offers an easy way to get in touch with the nmaas administrators. Choose the type of form that is most suitable for your request.</span>
 </div>`;
 
-    constructor(private router: Router,
-                private configurationService: ConfigurationService,
-                private languageService: InternationalizationService,
-                private toast: ToastContainerComponent,
-                private domainService: DomainService) {
+
+    constructor(readonly router: Router,
+                readonly configurationService: ConfigurationService,
+                readonly languageService: InternationalizationService,
+                readonly toast: ToastContainerComponent,
+                readonly domainService: DomainService,
+                readonly translateService: TranslateService) {
         super();
     }
 
@@ -102,17 +110,29 @@ export class ConfigurationDetailsComponent extends BaseComponent implements OnIn
     }
 
     public save(): void {
+        if (!this.isDeploymentPrefixValid()) {
+            this.translateService.get('PORTAL_CONFIGURATION.DEPLOYMENT_PREFIX_INVALID_FORMAT')
+                .subscribe(res => this.errorMsg = res);
+            this.toast.show('TOAST.ERROR.SETTINGS', ToastMode.DANGER, 'TOAST.ERROR_HEADER');
+            return;
+        }
+        this.errorMsg = null;
 
-        this.configurationService.updateConfiguration(this.configuration).subscribe(
-            () => {
+        this.configurationService.updateConfiguration(this.configuration).subscribe({
+            next: () => {
                 this.update()
                 this.toast.show('TOAST.SUCCESS.SETTINGS', ToastMode.SUCCESS, 'TOAST.SUCCESS_HEADER')
             },
-            err => {
+            error: err => {
                 this.errorMsg = err.message
                 this.toast.show('TOAST.ERROR.SETTINGS', ToastMode.DANGER, 'TOAST.ERROR_HEADER')
             }
-        );
+        });
+    }
+
+    public isDeploymentPrefixValid(): boolean {
+        const prefix = this.configuration?.deploymentPrefix;
+        return prefix == null || prefix === '' || !/^\d/.test(prefix);
     }
 
     public addEmailEntry(): void {

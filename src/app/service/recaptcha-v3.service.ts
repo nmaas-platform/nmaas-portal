@@ -3,9 +3,8 @@ import { Observable, from } from 'rxjs';
 import { AppConfigService } from './appconfig.service';
 
 declare global {
-    interface Window {
-        grecaptcha: any;
-    }
+    // eslint-disable-next-line no-var
+    var grecaptcha: any;
 }
 
 @Injectable({
@@ -13,10 +12,10 @@ declare global {
 })
 export class ReCaptchaV3Service {
 
-    private siteKey: string;
+    private readonly siteKey: string;
 
     constructor(
-        private appConfigService: AppConfigService
+        private readonly appConfigService: AppConfigService
     ) {
         this.siteKey = this.appConfigService.getSiteKey();
     }
@@ -25,7 +24,7 @@ export class ReCaptchaV3Service {
         return from(
             this.loadRecaptcha()
                 .then(() =>
-                    window.grecaptcha.execute(this.siteKey, {
+                    globalThis.grecaptcha.execute(this.siteKey, {
                         action
                     })
                 )
@@ -35,7 +34,7 @@ export class ReCaptchaV3Service {
     private loadRecaptcha(): Promise<void> {
         return new Promise((resolve, reject) => {
 
-            if (window.grecaptcha) {
+            if (globalThis.grecaptcha) {
                 resolve();
                 return;
             }
@@ -46,13 +45,13 @@ export class ReCaptchaV3Service {
             script.defer = true;
 
             script.onload = () => {
-                window.grecaptcha.ready(() => {
+                globalThis.grecaptcha.ready(() => {
                     resolve();
                 });
             };
 
             script.onerror = () => {
-                reject('Unable to load reCAPTCHA');
+                reject(new Error('Unable to load reCAPTCHA'));
             };
 
             document.head.appendChild(script);

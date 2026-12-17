@@ -2,24 +2,25 @@ import {Component, EventEmitter, OnInit, Input, Output, ViewEncapsulation, OnCha
 
 import {AppsService} from '../../service';
 import {Rate} from '../../model';
+import { NgClass, DecimalPipe } from '@angular/common';
 
 @Component({
     selector: 'rate',
     templateUrl: './rate.component.html',
     styleUrls: ['../rating-extended/rating-extended.component.css'],
     encapsulation: ViewEncapsulation.None,
-    standalone: false
+    imports: [NgClass, DecimalPipe]
 })
 export class RateComponent implements OnInit, OnChanges {
 
     @Input()
-    private pathUrl: string;
+    private readonly pathUrl: string;
 
     @Input()
     editable = false;
 
     @Output()
-    onChange = new EventEmitter<boolean>();
+    change = new EventEmitter<boolean>();
 
     @Input()
     short = false;
@@ -32,7 +33,7 @@ export class RateComponent implements OnInit, OnChanges {
 
     totalVotes = 0;
 
-    constructor(private appsService: AppsService) {
+    constructor(private readonly appsService: AppsService) {
     }
 
     ngOnInit() {
@@ -61,7 +62,7 @@ export class RateComponent implements OnInit, OnChanges {
             this.appsService.setMyAppRateByUrl(this.pathUrl + '/' + rate).subscribe(apiResponse => {
                 console.log('After update refresh called');
                 this.refresh();
-                this.onChange.emit(true);
+                this.change.emit(true);
             });
         }
     }

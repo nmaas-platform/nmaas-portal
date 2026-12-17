@@ -50,7 +50,7 @@
                 }
                 @if (!isInMode(ComponentMode.CREATE) && (authService.hasRole('ROLE_SYSTEM_ADMIN') || authService.hasRole('ROLE_OPERATOR') ||  authService.hasRole('ROLE_GROUP_MANAGER'))) {
                     <div class=" grid col-12">
-                        <label class="col-2 control-label">{{ 'DOMAIN_DETAILS.ID_IN_DB' | translate }}</label>
+                        <p class="col-2 control-label">{{ 'DOMAIN_DETAILS.ID_IN_DB' | translate }}</p>
                         <div class="col-10">
                             <p class="form-control-static" style="padding: 6px 12px">{{ domain.id }}</p>
                         </div>
@@ -457,11 +457,11 @@
                                         <th pSortableColumn="id" id="id"> {{ 'CLUSTERS.ID' | translate }}
                                             <p-sortIcon field="id"></p-sortIcon>
                                         </th>
-                                        <th pSortableColumn="name" id="name"> {{ 'CLUSTERS.NAME' | translate }}
+                                        <th pSortableColumn="name" id="cluster-name"> {{ 'CLUSTERS.NAME' | translate }}
                                             <p-sortIcon field="name"></p-sortIcon>
                                         </th>
                                         <th pSortableColumn="codename"
-                                            id="codename"> {{ 'CLUSTERS.CODENAME' | translate }}
+                                            id="cluster-codename"> {{ 'CLUSTERS.CODENAME' | translate }}
                                             <p-sortIcon field="codename"></p-sortIcon>
                                         </th>
                                         <th pSortableColumn="state" id="state"> {{ 'CLUSTERS.STATE' | translate }}

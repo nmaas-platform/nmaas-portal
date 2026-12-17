@@ -1,5 +1,4 @@
 import { BundleBasic } from './bundle-basic';
-import {BundleDescription} from './bundle-description';
 
 describe('BundleBasic', () => {
 

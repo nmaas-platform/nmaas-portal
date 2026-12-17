@@ -11,13 +11,12 @@ import {SearchComponent} from '../common/search/search.component';
 import {AppListComponent} from './list/applist.component';
 import {AppElementComponent} from './list/element/appelement.component';
 import {RateComponent} from '../rate';
-import {RouterTestingModule} from '@angular/router/testing';
+import {RouterLink, provideRouter} from '@angular/router';
 import {SecurePipe} from '../../pipe';
 import {TagFilterComponent} from '../common/tagfilter/tagfilter.component';
-import {of} from 'rxjs';
+import {of, EMPTY} from 'rxjs';
 import {AppInstallModalComponent} from '../modal/appinstall';
 import {ModalComponent} from '../modal';
-import {Domain} from '../../model/domain';
 import {CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA} from '@angular/core';
 import {MarkdownModule} from 'ngx-markdown';
 
@@ -30,16 +29,21 @@ class TranslateFakeLoader implements TranslateLoader {
 describe('ApplicationsComponent', () => {
   let component: ApplicationsViewComponent;
   let fixture: ComponentFixture<ApplicationsViewComponent>;
-  let appsService: AppsService;
-  let appSubscriptionsService: AppSubscriptionsService;
-  let userDataService: UserDataService;
   let tagService: TagService;
   let instanceService: AppInstanceService;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-    declarations: [
-        AppInstallModalComponent,
+    schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
+    imports: [FormsModule,
+        RouterLink,
+        MarkdownModule.forChild(),
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }), AppInstallModalComponent,
         ModalComponent,
         SearchComponent,
         AppListComponent,
@@ -47,19 +51,8 @@ describe('ApplicationsComponent', () => {
         ApplicationsViewComponent,
         RateComponent,
         SecurePipe,
-        TagFilterComponent
-    ],
-    schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
-    imports: [FormsModule,
-        RouterTestingModule,
-        MarkdownModule.forChild(),
-        TranslateModule.forRoot({
-            loader: {
-                provide: TranslateLoader,
-                useClass: TranslateFakeLoader
-            }
-        })],
-    providers: [AppsService, AppSubscriptionsService, UserDataService, AppConfigService, TagService, DomainService, AppInstanceService, provideHttpClient(withInterceptorsFromDi())]
+        TagFilterComponent],
+    providers: [AppsService, AppSubscriptionsService, UserDataService, AppConfigService, TagService, DomainService, AppInstanceService, provideRouter([]), provideHttpClient(withInterceptorsFromDi())]
 })
     .compileComponents();
   }));
@@ -68,10 +61,7 @@ describe('ApplicationsComponent', () => {
     fixture = TestBed.createComponent(ApplicationsViewComponent);
     component = fixture.componentInstance;
     component.domainId = 1;
-    component.domain = of<Domain>();
-    appsService = fixture.debugElement.injector.get(AppsService);
-    appSubscriptionsService = fixture.debugElement.injector.get(AppSubscriptionsService);
-    userDataService = fixture.debugElement.injector.get(UserDataService);
+    component.domain = EMPTY;
     tagService = fixture.debugElement.injector.get(TagService);
     instanceService = fixture.debugElement.injector.get(AppInstanceService);
     spyOn(tagService, 'getTags').and.returnValue(of([]));

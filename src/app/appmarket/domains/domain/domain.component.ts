@@ -1,10 +1,10 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
-import {Location} from '@angular/common';
-import {ActivatedRoute, Router} from '@angular/router';
+import { Location, AsyncPipe, SlicePipe, TitleCasePipe, DatePipe } from '@angular/common';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import {Domain} from '../../../model/domain';
 import {AppsService, CacheService, DomainService, UserService} from '../../../service';
 import {BaseComponent} from '../../../shared/common/basecomponent/base.component';
-import {NG_VALIDATORS, PatternValidator} from '@angular/forms';
+import { NG_VALIDATORS, PatternValidator, FormsModule } from '@angular/forms';
 import {User} from '../../../model';
 import {Observable, of} from 'rxjs';
 import {UserRole} from '../../../model/userrole';
@@ -20,6 +20,16 @@ import { ClusterManager } from '../../../model/cluster-manager';
 import {ToastContainerComponent, ToastMode} from '../../../shared/toast-container/toast-container.component';
 import {ResourcesLimitService} from '../../../service/resources-limit.service';
 import {GlobalResourcesLimit} from '../../../model/global-resources-limit';
+import { Bind } from '@openng/optimus-ui/bind';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { RolesDirective } from '../../../directive/roles.directive';
+import { DomainNamespaceAnnotationsComponent } from '../../../shared/domain-namespace-annotations/domain-namespace-annotations.component';
+import { Accordion, AccordionPanel, AccordionHeader, AccordionContent } from '@openng/optimus-ui/accordion';
+import { Ripple } from '@openng/optimus-ui/ripple';
+import { TableModule } from '@openng/optimus-ui/table';
+import { PrimeTemplate } from '@openng/optimus-ui/api';
+import { ModalComponent as ModalComponent_1 } from '../../../shared/modal/modal.component';
+import { TranslatePipe } from '@ngx-translate/core';
 
 
 @Component({
@@ -31,7 +41,7 @@ import {GlobalResourcesLimit} from '../../../model/global-resources-limit';
         { provide: NG_VALIDATORS, useExisting: MinLengthDirective, multi: true },
         { provide: NG_VALIDATORS, useExisting: MaxLengthDirective, multi: true }
     ],
-    standalone: false
+    imports: [FormsModule, Bind, InputText, RolesDirective, DomainNamespaceAnnotationsComponent, Accordion, AccordionPanel, Ripple, AccordionHeader, AccordionContent, MinLengthDirective, MaxLengthDirective, TableModule, PrimeTemplate, RouterLink, ModalComponent_1, AsyncPipe, SlicePipe, TitleCasePipe, DatePipe, TranslatePipe]
 })
 
 
@@ -43,7 +53,7 @@ export class DomainComponent extends BaseComponent implements OnInit {
     public domainUsers: User[] = [];
     protected domainCache: CacheService<number, Domain> = new CacheService<number, Domain>();
     public keys: any = Object.keys(DcnDeploymentType).filter((type) => {
-        return isNaN(Number(type));
+        return Number.isNaN(Number(type));
     });
 
     @ViewChild(ModalComponent, {static: true})
@@ -67,13 +77,13 @@ export class DomainComponent extends BaseComponent implements OnInit {
 
     constructor(public domainService: DomainService,
                 protected userService: UserService,
-                private router: Router,
-                private route: ActivatedRoute,
-                private location: Location,
+                private readonly router: Router,
+                private readonly route: ActivatedRoute,
+                private readonly location: Location,
                 public authService: AuthService,
                 protected appsService: AppsService,
-                private toast: ToastContainerComponent,
-                private resourcesLimitsService: ResourcesLimitService) {
+                private readonly toast: ToastContainerComponent,
+                private readonly resourcesLimitsService: ResourcesLimitService) {
         super();
     }
 
@@ -84,10 +94,17 @@ export class DomainComponent extends BaseComponent implements OnInit {
         this.mode = this.getMode(this.route);
         console.warn("Route:",this.route, this.getMode(this.route))
         this.route.params.subscribe(params => {
-            if (params['id'] !== undefined) {
+            if (params['id'] === undefined) {
+                this.domain = new Domain();
+                this.domain.active = true;
+                this.annotations = this.domainService.getAnnotations();
+                this.annotations.subscribe(data => {
+                    this.domain.annotations = data;
+                })
+            } else {
                 this.domainId = +params['id'];
-                this.domainService.getOne(this.domainId).subscribe(
-                    (domain: Domain) => {
+                this.domainService.getOne(this.domainId).subscribe({
+                    next: (domain: Domain) => {
                         this.domain = domain;
                         if(domain.clusters.length >0) {
                             this.cluster = domain.clusters[0];
@@ -95,23 +112,17 @@ export class DomainComponent extends BaseComponent implements OnInit {
                         this.domain.applicationStatePerDomain
                             .sort((a, b) => a.applicationBaseName.localeCompare(b.applicationBaseName))
                     },
-                    err => {
+                    error: err => {
                         console.error(err);
                         if (err.statusCode && (err.statusCode === 404 ||
                             err.statusCode === 401 || err.statusCode === 403 || err.statusCode === 500)) {
                             this.router.navigateByUrl('/notfound');
                         }
+                    }
                 });
                 this.resourcesLimitsService.getDomainLimit(this.domainId).subscribe((limit) => {
                     this.domainLimit = limit ?? this.domainLimit
                 })
-            } else {
-                this.domain = new Domain();
-                this.domain.active = true;
-               this.annotations = this.domainService.getAnnotations();
-               this.annotations.subscribe(data => {
-                this.domain.annotations = data;
-               })
             }
             if (!this.authService.hasRole('ROLE_OPERATOR')) {
                 let users: Observable<User[]>;
@@ -125,7 +136,27 @@ export class DomainComponent extends BaseComponent implements OnInit {
     }
 
     public submit(): void {
-        if (this.domainId !== undefined) {
+        if (this.domainId === undefined) {
+            this.domainService.add(this.domain).subscribe({
+                next: (domain) => {
+                    this.domainId = domain.id;
+                    this.toast.show('TOAST.SUCCESS.NEW_DOMAIN', ToastMode.SUCCESS, 'TOAST.SUCCESS_HEADER')
+                    if (this.hasAnyLimit()) {
+                        this.resourcesLimitsService.setDomainLimit(this.domainId, this.domainLimit).subscribe();
+                    }
+                    this.router.navigate(['admin/domains/'])
+                },
+                error: err => {
+                    console.error(err);
+                    if (err.statusCode === 409 || err?.message === undefined) {
+                        this.errorMessage = err;
+                    } else {
+                        this.errorMessage = err.message;
+                    }
+                    this.toast.show('TOAST.ERROR.NEW_DOMAIN', ToastMode.DANGER, 'TOAST.ERROR_HEADER')
+                }
+            });
+        } else {
             this.updateExistingDomain();
             if (this.domainLimit?.id) {
                 this.resourcesLimitsService.updateDomainLimit(this.domainLimit).subscribe();
@@ -133,23 +164,6 @@ export class DomainComponent extends BaseComponent implements OnInit {
                 this.resourcesLimitsService.setDomainLimit(this.domainId, this.domainLimit).subscribe();
             }
             this.toast.show('TOAST.SUCCESS.UPDATE_DOMAIN', ToastMode.SUCCESS, 'TOAST.SUCCESS_HEADER' )
-        } else {
-            this.domainService.add(this.domain).subscribe((domain) => {
-                this.domainId = domain.id;
-                this.toast.show('TOAST.SUCCESS.NEW_DOMAIN', ToastMode.SUCCESS, 'TOAST.SUCCESS_HEADER')
-                if (this.hasAnyLimit()) {
-                    this.resourcesLimitsService.setDomainLimit(this.domainId, this.domainLimit).subscribe();
-                }
-                this.router.navigate(['admin/domains/'])
-            }, err => {
-                console.error(err);
-                if (err.statusCode !== 409 && err?.message !== undefined) {
-                    this.errorMessage = err.message;
-                } else {
-                    this.errorMessage = err;
-                }
-                this.toast.show('TOAST.ERROR.NEW_DOMAIN', ToastMode.DANGER, 'TOAST.ERROR_HEADER')
-            });
         }
         this.domainService.setUpdateRequiredFlag(true);
     }

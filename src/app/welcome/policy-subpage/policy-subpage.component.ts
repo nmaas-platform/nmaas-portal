@@ -1,14 +1,14 @@
 import {AfterContentChecked, AfterViewChecked, Component, OnInit} from '@angular/core';
 import {Content} from '../../model/content';
 import {ContentDisplayService} from '../../service/content-display.service';
-import {TranslateService} from '@ngx-translate/core';
-import {ActivatedRoute} from '@angular/router';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 
 @Component({
     selector: 'app-policy-subpage',
     templateUrl: './policy-subpage.component.html',
     styleUrls: ['./policy-subpage.component.css'],
-    standalone: false
+    imports: [RouterLink, TranslatePipe]
 })
 export class PolicySubpageComponent implements OnInit, AfterViewChecked, AfterContentChecked {
 
@@ -17,9 +17,9 @@ export class PolicySubpageComponent implements OnInit, AfterViewChecked, AfterCo
   public content: Content;
   darkMode;
 
-  constructor(private contentDisplayService: ContentDisplayService,
-              private translate: TranslateService,
-              private activeRoute: ActivatedRoute) {
+  constructor(private readonly contentDisplayService: ContentDisplayService,
+              private readonly translate: TranslateService,
+              private readonly activeRoute: ActivatedRoute) {
   }
 
   ngOnInit() {
@@ -30,7 +30,7 @@ export class PolicySubpageComponent implements OnInit, AfterViewChecked, AfterCo
       attributeFilter: ['class']
     });
     this.activeRoute.url.subscribe(urlElements => {
-      const contentName = urlElements[urlElements.length - 1].path;
+      const contentName = urlElements.at(-1).path;
       this.onResize();
       this.getContent(contentName);
     });

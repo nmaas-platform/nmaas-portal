@@ -1,13 +1,12 @@
-import {Injectable} from '@angular/core';
+﻿import {Injectable} from '@angular/core';
 import { ActivatedRouteSnapshot, Router, RouterStateSnapshot } from '@angular/router';
 import {AuthService} from './auth.service';
 import {ConfigurationService} from '../service';
-import { debounceTime } from 'rxjs';
 
-@Injectable()         
+@Injectable({providedIn: 'root'})         
 export class AuthGuard  {
 
-  constructor(private auth: AuthService, private router: Router, private maintenanceService: ConfigurationService) {}
+  constructor(private readonly auth: AuthService, private readonly router: Router, private readonly maintenanceService: ConfigurationService) {}
 
 
   public canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean {
@@ -15,10 +14,6 @@ export class AuthGuard  {
     
       if(this.auth.hasRole('ROLE_INCOMPLETE') && route.url.toString() !== 'complete') {
           this.router.navigate(['/complete']);
-          return false;
-      }
-      if(this.auth.hasRole("ROLE_NOT_ACCEPTED") && route.url.toString() !== 'terms-acceptance'){
-          this.router.navigate(['/terms-acceptance']);
           return false;
       }
       else

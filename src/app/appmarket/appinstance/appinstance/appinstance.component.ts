@@ -1,6 +1,6 @@
 import {Component, EventEmitter, Inject, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {ActivatedRoute, Router} from '@angular/router';
-import {Location} from '@angular/common';
+import { Location, NgClass, TitleCasePipe } from '@angular/common';
 import {AppImagesService, AppInstanceService, AppsService} from '../../../service';
 import {AppInstanceProgressComponent} from '../appinstanceprogress';
 import {AppInstance, AppInstanceProgressStage, AppInstanceState, AppInstanceStatus} from '../../../model';
@@ -13,7 +13,7 @@ import {ModalComponent, RateComponent} from '../../../shared';
 import {AppConfiguration} from '../../../model/app-configuration';
 import {LOCAL_STORAGE, StorageService} from 'ngx-webstorage-service';
 import {BehaviorSubject, interval} from 'rxjs';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {SessionService} from '../../../service/session.service';
 import {ApplicationState} from '../../../model/application-state';
 import {ServiceAccessMethodType} from '../../../model/service-access-method';
@@ -26,14 +26,28 @@ import {SelectPodModalComponent} from '../modals/select-pod-modal/select-pod-mod
 import {ApplicationVersion} from '../../../model/application-version';
 import * as semver from 'semver';
 import {FormioComponent} from '@formio/angular';
-import {ConfirmationService, MenuItem} from 'primeng/api';
-import {Menu} from 'primeng/menu';
+import {ConfirmationService, MenuItem} from '@openng/optimus-ui/api';
+import {Menu} from '@openng/optimus-ui/menu';
+import { Bind } from '@openng/optimus-ui/bind';
+import { ConfirmDialog } from '@openng/optimus-ui/confirmdialog';
+import { Tooltip } from '@openng/optimus-ui/tooltip';
+import { RolesDirective } from '../../../directive/roles.directive';
+import { AppInstanceProgressComponent as AppInstanceProgressComponent_1 } from '../appinstanceprogress/appinstanceprogress.component';
+import { FormsModule } from '@angular/forms';
+import { NgxPaginationModule } from 'ngx-pagination';
+import { ModalComponent as ModalComponent_1 } from '../../../shared/modal/modal.component';
+import { Select } from '@openng/optimus-ui/select';
+import { AppAbortModalComponent as AppAbortModalComponent_1 } from '../modals/app-abort-modal/app-abort-modal.component';
+import { AppRestartModalComponent as AppRestartModalComponent_1 } from '../modals/app-restart-modal/app-restart-modal.component';
+import { AppUpgradeModalComponent as AppUpgradeModalComponent_1 } from '../modals/app-upgrade-modal/app-upgrade-modal.component';
+import { SecurePipe } from '../../../pipe/secure.pipe';
+import { LocalDatePipe } from '../../../pipe/local-date.pipe';
 
 @Component({
     selector: 'nmaas-appinstance',
     templateUrl: './appinstance.component.html',
     styleUrls: ['./appinstance.component.css', '../../appdetails/appdetails.component.css'],
-    standalone: false
+    imports: [Bind, ConfirmDialog, Tooltip, RolesDirective, Menu, NgClass, AppInstanceProgressComponent_1, FormsModule, NgxPaginationModule, ModalComponent_1, Select, FormioComponent, AppAbortModalComponent_1, AppRestartModalComponent_1, AppUpgradeModalComponent_1, AccessMethodsModalComponent, AddMembersModalComponent, SelectPodModalComponent, TitleCasePipe, SecurePipe, LocalDatePipe, TranslatePipe]
 })
 export class AppInstanceComponent implements OnInit, OnDestroy {
 
@@ -207,11 +221,11 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
     }
 
     dateFormatChanges(): void {
-        this.sessionService.registerCulture(this.translateService.currentLang);
+        this.sessionService.registerCulture(this.translateService.getCurrentLang());
     }
 
     public getStateAsString(state: any): string {
-        return typeof state === 'string' && isNaN(Number(state.toString())) ? state : ApplicationState[state];
+        return typeof state === 'string' && Number.isNaN(Number(state.toString())) ? state : ApplicationState[state];
     }
 
     public getStateAsEnum(state: string | AppInstanceState): AppInstanceState {
@@ -252,9 +266,9 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
     changeForm() {
         if (!this.wasUpdated) {
             let temp = JSON.stringify(this.configurationTemplate);
-            if (RegExp(this.REPLACE_TEXT).exec(temp)) {
+            if (new RegExp(this.REPLACE_TEXT).exec(temp)) {
                 this.appInstanceService.getRunningAppInstances(this.appInstance.domainId).subscribe(apps => {
-                    temp = temp.replace('"insert-app-instances-here"', JSON.stringify(this.getRunningAppsMap(apps)));
+                    temp = temp.replaceAll('"insert-app-instances-here"', JSON.stringify(this.getRunningAppsMap(apps)));
                     this.refreshForm.emit({
                         property: 'form',
                         value: JSON.parse(temp)
@@ -315,8 +329,6 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
 
                 // TODO refactor scroll
                 const appPropElement: HTMLElement = document.getElementById('app-prop');
-                const stepWizardBtnSuccessListLength: number = document.getElementsByClassName('stepwizard-btn-success').length;
-                const stepWizardBtnDangerListLength: number = document.getElementsByClassName('stepwizard-btn-danger').length;
 
                 if (this.appInstanceStatus.state === this.AppInstanceState.FAILURE) {
                     if (appPropElement) {
@@ -339,9 +351,6 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
                     if (!this.appInstance?.serviceAccessMethods) {
                         this.updateAppInstance();
                     }
-                    // if (this.appInstance?.allowSshAccess && !this.podNames.length) {
-                    //     this.updateAppInstancePodNames();
-                    // }
                 }
             }
         );
@@ -353,13 +362,6 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
             this.appInstance = appInstance;
         });
     }
-
-    // private updateAppInstancePodNames() {
-    //     console.log('update list of available pods');
-    //     this.shellClientService.getPossiblePods(this.appInstanceId).subscribe(pods => {
-    //         this.podNames = pods;
-    //     });
-    // }
 
     ngOnDestroy() {
         if (this.intervalCheckerState) {
@@ -466,7 +468,7 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
 
     public enableAutoUpgrades(): void {
         if (this.appInstanceId) {
-            this.appInstanceService.updateAutoUpgrades(this.appInstanceId, true).subscribe(() => {
+            this.appInstanceService.enableAutoUpgrades(this.appInstanceId).subscribe(() => {
                 console.log('Auto upgrades enabled');
                 this.updateAppInstance();
             });
@@ -475,7 +477,7 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
 
     public disableAutoUpgrades(): void {
         if (this.appInstanceId) {
-            this.appInstanceService.updateAutoUpgrades(this.appInstanceId, false).subscribe(() => {
+            this.appInstanceService.disableAutoUpgrades(this.appInstanceId).subscribe(() => {
                 console.log('Auto upgrades disabled');
                 this.updateAppInstance();
             });
@@ -491,7 +493,7 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
     }
 
     public getPathUrl(id: number): string {
-        if (id != null && !isNaN(id)) {
+        if (id != null && !Number.isNaN(id)) {
             return '/apps/' + id + '/rate/my';
         } else {
             return '';
@@ -543,8 +545,8 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
         const escaped: Record<string, string> = {};
         Object.keys(parameters).forEach(key => {
             escaped[key
-                .replace(/\./g, AppInstanceComponent.PARAM_KEY_DOT_TAG)
-                .replace(/[[\]]/g, AppInstanceComponent.PARAM_KEY_BRACKET_TAG)] = parameters[key];
+                .replaceAll('.', AppInstanceComponent.PARAM_KEY_DOT_TAG)
+                .replaceAll(/[[\]]/g, AppInstanceComponent.PARAM_KEY_BRACKET_TAG)] = parameters[key];
         });
         return escaped;
     }
@@ -612,7 +614,7 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
             return '';
         }
         if (url.startsWith('http://')) {
-            return url.replace('http://', 'https://');
+            return url.replaceAll('http://', 'https://');
         }
         if (url.startsWith('https://')) {
             return url;
@@ -910,9 +912,7 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
             });
         }
 
-        if (appInstance.configUpdateWizardTemplate != null
-            && appInstance.configUpdateWizardTemplate.template != null
-            && appInstance.configUpdateWizardTemplate.template.components?.length > 0) {
+        if (appInstance.configUpdateWizardTemplate?.template?.components?.length > 0) {
             items.push({
                 label: this.translate.instant('APP_INSTANCE.UPDATE_CONFIG_FORM_BUTTON'),
                 command: () => this.getConfigurationFormModal()
@@ -983,7 +983,9 @@ export class AppInstanceComponent implements OnInit, OnDestroy {
     private viewLogsMenuItem(): MenuItem {
         return {
             label: this.translate.instant('APP_INSTANCE.VIEW_LOGS'),
-            command: () => this.router.navigate([this.router.url + '/logs'])
+            command: () => {
+                this.router.navigate([this.router.url + '/logs']);
+            }
         };
     }
 

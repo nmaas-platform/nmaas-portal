@@ -1,15 +1,13 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+﻿import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {PasswordComponent} from './password.component';
 import {ReactiveFormsModule} from '@angular/forms';
-import {RouterTestingModule} from '@angular/router/testing';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {UserService} from '../../../service';
-import {SharedModule} from '../../shared.module';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import createSpyObj = jasmine.createSpyObj;
 import {of} from 'rxjs';
-import {PasswordModule} from 'primeng/password';
+import {PasswordModule} from '@openng/optimus-ui/password';
 
 class TranslateFakeLoader implements TranslateLoader {
     getTranslation(lang: string) {
@@ -25,24 +23,23 @@ describe('PasswordComponent', () => {
 
     beforeEach(waitForAsync(() => {
         TestBed.configureTestingModule({
-            declarations: [PasswordComponent],
-            imports: [
-                ReactiveFormsModule,
-                RouterTestingModule,
-                SharedModule,
-                PasswordModule,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ],
-            providers: [
-                {provide: UserService, useValue: {}},
-            ],
-            schemas: [CUSTOM_ELEMENTS_SCHEMA],
-        })
+    imports: [
+        ReactiveFormsModule,
+
+        PasswordModule,
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        PasswordComponent,
+    ],
+    providers: [
+        { provide: UserService, useValue: {} },
+    ],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA],
+})
             .compileComponents();
     }));
 

@@ -2,13 +2,13 @@ import {Component, OnInit} from '@angular/core';
 import {BulkDeployment} from '../../../model/bulk-deployment';
 import {AppdeploymentService} from '../appdeployment.service';
 import {BulkType} from '../../../model/bulk-response';
-import {AuthService} from '../../../auth/auth.service';
+import { BulkListComponent } from '../bulk-list/bulk-list.component';
 
 @Component({
     selector: 'app-bulk-app-list',
     templateUrl: './bulk-app-list.component.html',
     styleUrls: [],
-    standalone: false
+    imports: [BulkListComponent]
 })
 export class BulkAppListComponent implements OnInit {
 
@@ -16,8 +16,7 @@ export class BulkAppListComponent implements OnInit {
 
     public mode = BulkType.APPLICATION;
 
-    constructor(private readonly deployService: AppdeploymentService,
-                private readonly authService: AuthService) {
+    constructor(private readonly deployService: AppdeploymentService) {
     }
 
     ngOnInit(): void {
@@ -25,16 +24,9 @@ export class BulkAppListComponent implements OnInit {
     }
 
     onRefresh(showDeleted = false) : void {
-        if (this.authService.getRoles().find(value => value === 'ROLE_GROUP_MANAGER') !== undefined) {
-            this.deployService.getBulksAppDeploymentsOwner().subscribe(data => {
-                data = data.sort((a, b) => new Date(b.creationDate).getTime() - new Date(a.creationDate).getTime())
-                this.bulks = data
-            });
-        } else {
-            this.deployService.getBulksAppDeployments(showDeleted).subscribe(data => {
-                data = data.sort((a, b) => new Date(b.creationDate).getTime() - new Date(a.creationDate).getTime())
-                this.bulks = data
-            });
-        }
+        this.deployService.getBulksAppDeployments(showDeleted).subscribe(data => {
+            data = data.sort((a, b) => new Date(b.creationDate).getTime() - new Date(a.creationDate).getTime())
+            this.bulks = data
+        });
     }
  }

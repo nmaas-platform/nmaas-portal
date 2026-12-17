@@ -1,13 +1,11 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+﻿import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {NewSshKeyComponent} from './new-ssh-key.component';
-import {RouterTestingModule} from '@angular/router/testing';
 import {ReactiveFormsModule} from '@angular/forms';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import createSpyObj = jasmine.createSpyObj;
 import {SSHKeyService} from '../../../service/sshkey.service';
 import {of} from 'rxjs';
-import {SharedModule} from '../../shared.module';
 
 class TranslateFakeLoader implements TranslateLoader {
     getTranslation(lang: string) {
@@ -25,22 +23,21 @@ describe('NewSshKeyComponent', () => {
         sshKeyServiceSpy = createSpyObj('SSHKeyService', ['createKey'])
 
         TestBed.configureTestingModule({
-            declarations: [NewSshKeyComponent],
-            imports: [
-                RouterTestingModule,
-                ReactiveFormsModule,
-                SharedModule,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                })
-            ],
-            providers: [
-                {provide: SSHKeyService, useValue: sshKeyServiceSpy}
-            ]
-        })
+    imports: [
+        ReactiveFormsModule,
+
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        NewSshKeyComponent
+    ],
+    providers: [
+        { provide: SSHKeyService, useValue: sshKeyServiceSpy }
+    ]
+})
             .compileComponents();
     }));
 

@@ -1,4 +1,4 @@
-import {ComponentFixture, TestBed} from '@angular/core/testing';
+﻿import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {AppInstanceComponent} from './appinstance.component';
 import {FormsModule} from '@angular/forms';
 import {JwtModule} from '@auth0/angular-jwt';
@@ -8,29 +8,20 @@ import {AuthService} from '../../../auth/auth.service';
 import {of} from 'rxjs';
 import {FormioModule} from '@formio/angular';
 import {AppInstanceProgressComponent} from '../appinstanceprogress';
-import {PipesModule} from '../../../pipe/pipes.module';
-import {RouterTestingModule} from '@angular/router/testing';
-import {AppInstanceState, ConfigWizardTemplate, User} from '../../../model';
+import {AppInstanceState, User} from '../../../model';
 import {AppConfiguration} from '../../../model/app-configuration';
 import {Role} from '../../../model/userrole';
 import {ServiceAccessMethodType} from '../../../model/service-access-method';
-import {AppDeploymentSpec} from '../../../model/app-deployment-spec';
-import {AppConfigurationSpec} from '../../../model/app-configuration-spec';
-import {ApplicationState} from '../../../model/application-state';
 import {AppInstanceStateHistory} from '../../../model/app-instance-state-history';
 import {CUSTOM_ELEMENTS_SCHEMA, Component, Directive, Input, NO_ERRORS_SCHEMA} from '@angular/core';
-import {Domain} from '../../../model/domain';
 import {ModalComponent} from '../../../shared/modal';
 import {AppInstanceExtended} from '../../../model/app-instance-extended';
 import {AppInstanceUpgradeInfo} from '../../../model/app-instance';
-import {ActivatedRoute} from '@angular/router';
+import {ActivatedRoute, provideRouter} from '@angular/router';
 import {ShellClientService} from '../../../service/shell-client.service';
 import {provideHttpClientTesting} from '@angular/common/http/testing';
-import {ApplicationBase} from '../../../model/application-base';
-import {Application} from '../../../model/application';
-import {ApplicationDTO} from '../../../model/application-dto';
-import {DialogModule} from 'primeng/dialog';
-import {ConfirmationService} from 'primeng/api';
+import {DialogModule} from '@openng/optimus-ui/dialog';
+import {ConfirmationService} from '@openng/optimus-ui/api';
 import {provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
 import {DomainApplicationStatePerDomain} from '../../../model/domainapplicationstateperdomain';
 
@@ -43,11 +34,14 @@ class TranslateFakeLoader implements TranslateLoader {
 @Component({
     selector: 'rate',
     template: '<p>Rate Mock</p>',
-    standalone: false
+    imports: [FormsModule,
+
+        FormioModule,
+        DialogModule]
 })
 class RateComponentMockComponent {
     @Input()
-    private pathUrl: string;
+    private readonly pathUrl: string;
     @Input()
     editable = false;
     @Input()
@@ -59,7 +53,10 @@ class RateComponentMockComponent {
 @Component({
     selector: 'nmaas-appinstanceprogress',
     template: '<p>App Instance progress Mock</p>',
-    standalone: false
+    imports: [FormsModule,
+
+        FormioModule,
+        DialogModule]
 })
 class AppInstanceProgressMockComponent {
     @Input()
@@ -77,10 +74,7 @@ class AppInstanceProgressMockComponent {
     }
 }
 
-@Directive({
-    selector: '[roles]',
-    standalone: false
-})
+@Directive({ selector: '[roles]' })
 class MockRolesDirective {
     @Input()
     public roles: string[] = []
@@ -89,7 +83,10 @@ class MockRolesDirective {
 @Component({
     selector: 'app-ssh-shell',
     template: '<p>SSH shell mock</p>',
-    standalone: false
+    imports: [FormsModule,
+
+        FormioModule,
+        DialogModule]
 })
 class SshShellMockComponent {
 }
@@ -104,65 +101,6 @@ describe('Component: AppInstance update config form modal', () => {
     let fixture: ComponentFixture<AppInstanceComponent>;
 
     jasmine.DEFAULT_TIMEOUT_INTERVAL = 30000;
-
-    const applicationBase: ApplicationBase = {
-        id: 2,
-        name: 'Oxidized',
-        owner: 'admin',
-        license: null,
-        licenseUrl: null,
-        wwwUrl: null,
-        sourceUrl: null,
-        issuesUrl: null,
-        nmaasDocumentationUrl: null,
-        descriptions: [],
-        tags: [],
-        versions: [{
-            id: null,
-            version: '0.12',
-            state: ApplicationState.ACTIVE,
-            appVersionId: 1,
-        }],
-        rate: null,
-    };
-
-    const application: Application = {
-        id: 1,
-        name: 'Oxidized',
-        version: '1.0.0',
-        configWizardTemplate: null,
-        configUpdateWizardTemplate: null,
-        appDeploymentSpec: new AppDeploymentSpec(),
-        appConfigurationSpec: new AppConfigurationSpec(),
-        state: ApplicationState.ACTIVE,
-    }
-    application.appDeploymentSpec.exposesWebUI = true;
-
-    const dto: ApplicationDTO = {
-        applicationBase, application
-    }
-
-    const domain: Domain = {
-        id: 4,
-        name: 'domain 1',
-        codename: 'dom1',
-        limitUsage: 0,
-        active: true,
-        deleted: false,
-        domainDcnDetails: null,
-        domainTechDetails: null,
-        groups: [],
-        clusters: [],
-        applicationStatePerDomain: [
-            {
-                applicationBaseId: 2,
-                applicationBaseName: 'Oxidized',
-                enabled: true,
-                pvStorageSizeLimit: 20
-            }
-        ],
-        annotations: []
-    } as unknown as Domain;
 
     const updateWizardTemplateJson = `{
         "title": "Update configuration",
@@ -303,11 +241,11 @@ describe('Component: AppInstance update config form modal', () => {
         configWizardTemplate: {
             id: 1,
             template: JSON.parse(deployWizardTemplateJson)
-        } as ConfigWizardTemplate,
+        },
         configUpdateWizardTemplate: {
             id: 2,
             template: JSON.parse(updateWizardTemplateJson)
-        } as ConfigWizardTemplate,
+        },
         state: AppInstanceState.RUNNING,
         tags: null,
         applicationStatePerDomain: {applicationBaseId: 2, applicationBaseName: 'Oxidized', enabled: true, pvStorageSizeLimit: 20} as unknown as DomainApplicationStatePerDomain,
@@ -325,7 +263,7 @@ describe('Component: AppInstance update config form modal', () => {
             id: 1, username: 'admin', enabled: true,
             firstname: null, lastname: null,
             email: 'admin@admi.eu', selectedLanguage: 'en',
-            privacyPolicyAccepted: true, ssoUser: false,
+            privacyPolicyAccepted: true, externalUser: false,
             termsOfUseAccepted: false, roles: [{domainId: 1, role: Role.ROLE_SYSTEM_ADMIN}]
         } as User,
 
@@ -375,7 +313,7 @@ describe('Component: AppInstance update config form modal', () => {
                 userFriendlyState: 'User friendly state'
             })
         };
-        const domainServiceStub: Partial<DomainService> = {};
+        const domainServiceStub: Partial<DomainService> = { getGlobalDomainId: () => 1 };
         const appImagesServiceStub: Partial<AppImagesService> = {
             getAppLogoUrl: () => ''
         };
@@ -386,41 +324,38 @@ describe('Component: AppInstance update config form modal', () => {
         authServiceSpy.hasDomainRole.and.returnValue(true);
 
         await TestBed.configureTestingModule({
-            declarations: [
-                AppInstanceComponent,
-                AppInstanceProgressMockComponent,
-                RateComponentMockComponent,
-                MockRolesDirective,
-                SshShellMockComponent,
-                ModalComponent,
-            ],
-            schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
-            imports: [FormsModule,
-                PipesModule,
-                FormioModule,
-                DialogModule,
-                RouterTestingModule,
-                JwtModule.forRoot({}),
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                })],
-            providers: [
-                ConfirmationService,
-                {provide: AppConfigService, useValue: mockAppConfigService},
-                {provide: AppsService, useValue: appsServiceStub},
-                {provide: AuthService, useValue: authServiceSpy},
-                {provide: AppInstanceService, useValue: appInstanceServiceStub},
-                {provide: DomainService, useValue: domainServiceStub},
-                {provide: AppImagesService, useValue: appImagesServiceStub},
-                {provide: ShellClientService, useValue: mockShellClientService},
-                {provide: ActivatedRoute, useValue: {params: of({id: 1})}},
-                provideHttpClient(withInterceptorsFromDi()),
-                provideHttpClientTesting()
-            ]
-        }).compileComponents();
+    schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
+    imports: [FormsModule,
+
+        FormioModule,
+        DialogModule,
+        JwtModule.forRoot({}),
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }), AppInstanceComponent,
+        AppInstanceProgressMockComponent,
+        RateComponentMockComponent,
+        MockRolesDirective,
+        SshShellMockComponent,
+        ModalComponent],
+    providers: [
+        ConfirmationService,
+        provideRouter([]),
+        { provide: AppConfigService, useValue: mockAppConfigService },
+        { provide: AppsService, useValue: appsServiceStub },
+        { provide: AuthService, useValue: authServiceSpy },
+        { provide: AppInstanceService, useValue: appInstanceServiceStub },
+        { provide: DomainService, useValue: domainServiceStub },
+        { provide: AppImagesService, useValue: appImagesServiceStub },
+        { provide: ShellClientService, useValue: mockShellClientService },
+        { provide: ActivatedRoute, useValue: { params: of({ id: 1 }) } },
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting()
+    ]
+}).compileComponents();
     });
 
     beforeEach(() => {
@@ -564,7 +499,7 @@ describe('Component: AppInstance update config form modal', () => {
                     components: JSON.parse(updateWizardTemplateJson).components
                         .filter(formComponent => formComponent.key !== 'mandatoryParameters')
                 }
-            } as ConfigWizardTemplate
+            }
         });
         appInstanceServiceStub.getDeploymentParameters = () => of({
             'healthchecks.properties.registrationOpen': 'yes'

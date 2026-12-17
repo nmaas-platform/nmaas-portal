@@ -3,13 +3,15 @@ import {Router} from '@angular/router';
 import {ModalComponent} from '../../../../shared';
 import {AppInstanceService} from '../../../../service';
 import {AppInstanceUpgradeInfo} from '../../../../model';
+import { ModalComponent as ModalComponent_1 } from '../../../../shared/modal/modal.component';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'nmaas-modal-app-upgrade',
     templateUrl: './app-upgrade-modal.component.html',
     styleUrls: [],
     providers: [ModalComponent],
-    standalone: false
+    imports: [ModalComponent_1, TranslatePipe]
 })
 export class AppUpgradeModalComponent {
 
@@ -28,8 +30,8 @@ export class AppUpgradeModalComponent {
     @Input()
     public upgradeInfo: AppInstanceUpgradeInfo = undefined;
 
-    constructor(private router: Router,
-                private appInstanceService: AppInstanceService) {
+    constructor(private readonly router: Router,
+                private readonly appInstanceService: AppInstanceService) {
     }
 
     public show() {

@@ -1,29 +1,24 @@
 import { TestBed, inject } from '@angular/core/testing';
 
 import { UserDataService } from './userdata.service';
-import {Observable, of} from "rxjs";
+import {Observable, EMPTY} from "rxjs";
 import {Configuration} from "../model/configuration";
 import { HttpClient, HttpHandler } from "@angular/common/http";
 import {AppConfigService} from "./appconfig.service";
 
 class MockConfigurationService{
-    protected uri:string;
 
-    constructor() {
-        this.uri = 'http://localhost/api';
-    }
+  public getApiUrl(): string {
+    return 'http://localhost/api';
+  }
 
-    public getApiUrl(): string {
-        return 'http://localhost/api';
-    }
+  public getConfiguration():Observable<Configuration>{
+    return EMPTY;
+  }
 
-    public getConfiguration():Observable<Configuration>{
-        return of<Configuration>();
-    }
-
-    public updateConfiguration(configuration:Configuration):Observable<any>{
-        return of<Configuration>();
-    }
+  public updateConfiguration(configuration:Configuration):Observable<any>{
+    return EMPTY;
+  }
 }
 
 describe('UserDataService', () => {

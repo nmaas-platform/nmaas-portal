@@ -4,12 +4,16 @@ import {GitInfo} from '../../model/gitinfo';
 import { RecaptchaVisibilityService } from '../../service/recaptcha-visibility.service';
 import { ConfigurationService } from '../../service/configuration.service';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { FormsModule } from '@angular/forms';
+import { ChangelogComponent } from '../changelog/changelog.component';
+import { ContactComponent } from '../contact/contact.component';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-about',
     templateUrl: './about.component.html',
     styleUrls: ['./about.component.css'],
-    standalone: false
+    imports: [FormsModule, ChangelogComponent, ContactComponent, TranslatePipe]
 })
 export class AboutComponent implements OnInit, OnDestroy {
 
@@ -21,8 +25,8 @@ export class AboutComponent implements OnInit, OnDestroy {
 
     public enableCustomAboutPage: boolean;
 
-    constructor(private changelogService: ChangelogService,
-                private appConfigService: AppConfigService,
+    constructor(private readonly changelogService: ChangelogService,
+                private readonly appConfigService: AppConfigService,
                 private configurationService: ConfigurationService,
                 private sanitizer: DomSanitizer,
             private readonly recaptcha: RecaptchaVisibilityService) {

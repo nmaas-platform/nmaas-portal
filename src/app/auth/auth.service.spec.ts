@@ -1,20 +1,17 @@
 /* tslint:disable:no-unused-variable */
-import {fakeAsync, TestBed, waitForAsync} from '@angular/core/testing';
+import {TestBed, waitForAsync} from '@angular/core/testing';
 import {AuthService} from './auth.service';
 import {AppConfigService, ConfigurationService} from '../service';
 import {JwtHelperService} from '@auth0/angular-jwt';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import {Role, UserRole} from '../model/userrole';
 import {ProfileService} from '../service/profile.service';
-import {Observable, of} from 'rxjs';
+import {EMPTY, Observable, of} from 'rxjs';
 import {Configuration} from '../model/configuration';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 describe('Service: Auth', () => {
     let authService: AuthService;
-    let appConfigService: AppConfigService;
-    let jwtHelperServiceSpy: jasmine.SpyObj<JwtHelperService>;
-    let configurationService: ConfigurationService;
     let maintenanceServiceSpy: jasmine.SpyObj<ConfigurationService>;
     let httpMock: HttpTestingController;
     let store: any = {};
@@ -40,25 +37,19 @@ describe('Service: Auth', () => {
         });
 
         maintenanceServiceSpy = jasmine.createSpyObj('maintenanceService', ['getConfiguration']);
-        maintenanceServiceSpy.getConfiguration.and.returnValue(of())
+        maintenanceServiceSpy.getConfiguration.and.returnValue(EMPTY)
 
         class MockConfigurationService {
-            protected uri: string;
-
-            constructor() {
-                this.uri = 'http://localhost/api';
-            }
-
             public getApiUrl(): string {
                 return 'http://localhost/api';
             }
 
             public getConfiguration(): Observable<Configuration> {
-                return of<Configuration>();
+                return EMPTY;
             }
 
             public updateConfiguration(configuration: Configuration): Observable<any> {
-                return of<Configuration>();
+                return EMPTY;
             }
         }
 
@@ -90,19 +81,17 @@ describe('Service: Auth', () => {
         httpMock = TestBed.inject(HttpTestingController)
         authService = TestBed.inject(AuthService);
         authService.profile = [userRole, userRole2]
-        appConfigService = TestBed.inject(AppConfigService);
-        jwtHelperServiceSpy = TestBed.inject(JwtHelperService) as jasmine.SpyObj<JwtHelperService>;
-        configurationService = TestBed.inject(ConfigurationService);
-        // maintenanceServiceSpy = TestBed.get(ConfigurationService);
 
         // local store mock
         store = {token: 'valid'};
 
         spyOn(localStorage, 'getItem').and.callFake(function (key) {
-            return store[key];
+            // the Storage API returns null (not undefined) for missing keys
+            return store[key] === undefined ? null : store[key];
         });
         spyOn(localStorage, 'setItem').and.callFake(function (key, value) {
-            return store[key] = value + '';
+            store[key] = value + '';
+            return store[key];
         });
         spyOn(localStorage, 'removeItem').and.callFake(function (key) {
             delete store[key];
@@ -188,12 +177,23 @@ describe('Service: Auth', () => {
         expect(r3.length).toEqual(0);
     });
 
-    it('should remove token on logout', () => {
+    it('should remove token on logout and redirect to provider logout', () => {
         store['oidc-token'] = 'some-oidc-token';
-        authService.logout();
+        const navigateSpy = spyOn<any>(authService, 'navigateTo');
+        const redirectedToProvider = authService.logout();
+        expect(redirectedToProvider).toEqual(true);
         expect(store['token']).not.toBeDefined();
-        const req = httpMock.expectOne('http://api.url/oidc/logout/some-oidc-token');
-        req.flush({});
+        expect(store['oidc-token']).not.toBeDefined();
+        expect(navigateSpy).toHaveBeenCalledWith('http://api.url/oidc/logout/some-oidc-token');
+        httpMock.expectNone('http://api.url/oidc/logout/some-oidc-token');
+    });
+
+    it('should not redirect to provider logout without oidc token', () => {
+        const navigateSpy = spyOn<any>(authService, 'navigateTo');
+        const redirectedToProvider = authService.logout();
+        expect(redirectedToProvider).toEqual(false);
+        expect(store['token']).not.toBeDefined();
+        expect(navigateSpy).not.toHaveBeenCalled();
     });
 
     it('should be logged in when token is present and valid', () => {

@@ -12,8 +12,8 @@ export class ClusterManagerService {
     protected url: string;
 
 
-    constructor(private http: HttpClient, 
-                private appConfig: AppConfigService) {
+    constructor(private readonly http: HttpClient,
+                private readonly appConfig: AppConfigService) {
             this.url = this.appConfig.getApiUrl() + '/management/cluster';
     }
 
@@ -25,7 +25,7 @@ export class ClusterManagerService {
             formParams.append('file', file);
             formParams.append('createNamespace', createNamespace.toString());
         }
-        if (secretName && secretName) {
+        if (secretName) {
             formParams.append('createNamespace', createNamespace.toString());
             formParams.append('secretName', secretName);
             formParams.append('secretNamespace', secretNamespace);
@@ -63,7 +63,7 @@ export class ClusterManagerService {
         if (file) {
             formParams.append('file', file);
         }
-        if (secretName && secretName) {
+        if (secretName) {
             formParams.append('secretName', secretName);
             formParams.append('secretNamespace', secretNamespace);
         }

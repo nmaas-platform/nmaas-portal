@@ -1,9 +1,6 @@
 import {Pipe, PipeTransform} from '@angular/core';
 
-@Pipe({
-    name: 'searchDomain',
-    standalone: false
-})
+@Pipe({ name: 'searchDomain' })
 export class SearchDomainPipe implements PipeTransform {
 
     transform(value: any[], searchValue: string, showNotActive: boolean): any[] {

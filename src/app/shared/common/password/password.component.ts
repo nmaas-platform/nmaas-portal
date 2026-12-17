@@ -1,8 +1,14 @@
 import {Component, Injectable, ViewChild} from '@angular/core';
-import {AbstractControl, UntypedFormBuilder, UntypedFormGroup, Validator, Validators} from '@angular/forms';
+import { AbstractControl, UntypedFormBuilder, UntypedFormGroup, Validator, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {UserService} from '../../../service';
 import {Password} from '../../../model';
 import {ModalComponent} from '../../modal';
+import { ModalComponent as ModalComponent_1 } from '../../modal/modal.component';
+import { Bind } from '@openng/optimus-ui/bind';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { NgClass } from '@angular/common';
+import { Password as Password_1 } from '@openng/optimus-ui/password';
+import { TranslatePipe } from '@ngx-translate/core';
 
 
 @Injectable()
@@ -16,11 +22,11 @@ export class PasswordValidator implements Validator {
         const newPassword: string = ac.get('newPassword').value; // to get value in input tag
         const confirmPassword = ac.get('confirmPassword').value; // to get value in input tag
 
-        if (newPassword !== confirmPassword) {
+        if (newPassword === confirmPassword) {
+            return null
+        } else {
             ac.get('confirmPassword').setErrors({validateEqual: true});
             return {'validateEqual': true};
-        } else {
-            return null
         }
     }
 }
@@ -29,7 +35,7 @@ export class PasswordValidator implements Validator {
     selector: 'nmaas-password',
     templateUrl: './password.component.html',
     styleUrls: [],
-    standalone: false
+    imports: [ModalComponent_1, FormsModule, ReactiveFormsModule, Bind, InputText, NgClass, Password_1, TranslatePipe]
 })
 export class PasswordComponent {
 
@@ -40,7 +46,7 @@ export class PasswordComponent {
 
     public errormsg: string;
 
-    constructor(private fb: UntypedFormBuilder, private userService: UserService) {
+    constructor(private readonly fb: UntypedFormBuilder, private readonly userService: UserService) {
         this.passwordForm = fb.group(
             {
                 password: ['', Validators.required],
@@ -48,7 +54,7 @@ export class PasswordComponent {
                 confirmPassword: ['', Validators.required]
             },
             {
-                validator: PasswordValidator.match
+                validators: PasswordValidator.match
             }
         )
     }
@@ -60,12 +66,12 @@ export class PasswordComponent {
                     this.passwordForm.controls['password'].value,
                     this.passwordForm.controls['newPassword'].value
                 )
-            ).subscribe(
-                () => this.hide(),
-                (err) => {
+            ).subscribe({
+                next: () => this.hide(),
+                error: (err) => {
                     this.errormsg = err.message ? err.message : err.statusMessage;
                 }
-            )
+            })
         }
     }
 

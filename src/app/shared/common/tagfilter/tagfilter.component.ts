@@ -1,12 +1,14 @@
 import {TagService} from '../../../service';
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {map} from 'rxjs/operators';
+import { FormsModule } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'nmaas-tag-filter',
     templateUrl: './tagfilter.component.html',
     styleUrls: [],
-    standalone: false
+    imports: [FormsModule, TranslatePipe]
 })
 export class TagFilterComponent implements OnInit {
 
@@ -20,7 +22,7 @@ export class TagFilterComponent implements OnInit {
 
     public tagsValue: string[];
 
-    constructor(private tagService: TagService) {
+    constructor(private readonly tagService: TagService) {
     }
 
     ngOnInit() {

@@ -1,10 +1,14 @@
 import {Component, Input, OnInit} from '@angular/core';
+import { Bind } from '@openng/optimus-ui/bind';
+import { Dialog } from '@openng/optimus-ui/dialog';
+import { PrimeTemplate } from '@openng/optimus-ui/api';
+import { NgClass } from '@angular/common';
 
 @Component({
     selector: 'nmaas-modal',
     templateUrl: './modal.component.html',
     styleUrls: ['./modal.component.css'],
-    standalone: false
+    imports: [Bind, Dialog, PrimeTemplate, NgClass]
 })
 export class ModalComponent implements OnInit {
 
@@ -46,12 +50,10 @@ export class ModalComponent implements OnInit {
 
     public show(): void {
         this.visible = true;
-        // setTimeout(() => this.visibleAnimate = true);
     }
 
     public hide(): void {
         this.visible = false;
-        // setTimeout(() => this.visible = false, 300);
     }
 
     public resetModalStyle(): void {

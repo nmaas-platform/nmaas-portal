@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
-import {RouterTestingModule} from '@angular/router/testing';
 import {RateComponent} from './rate.component';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {AppsService} from '../../service';
@@ -24,22 +23,19 @@ describe('RateComponent', () => {
         appsServiceSpy.getAppRateByUrl.and.returnValue(of(new Rate(4, 4.5, new Map([[5, 1], [4, 1]]))))
 
         TestBed.configureTestingModule({
-            declarations: [
-                RateComponent,
-            ],
-            imports: [
-                RouterTestingModule,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ],
-            providers: [
-                {provide: AppsService, useValue: appsServiceSpy}
-            ]
-        }).compileComponents();
+    imports: [
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        RateComponent,
+    ],
+    providers: [
+        { provide: AppsService, useValue: appsServiceSpy }
+    ]
+}).compileComponents();
     }));
 
     beforeEach(() => {

@@ -2,12 +2,19 @@ import {Component, OnInit} from '@angular/core';
 import {AppdeploymentService} from '../../appdeployment.service';
 import {Router} from '@angular/router';
 import {AppImagesService} from '../../../../service';
+import { Bind } from '@openng/optimus-ui/bind';
+import { FileUpload } from '@openng/optimus-ui/fileupload';
+import { FormsModule } from '@angular/forms';
+import { Textarea } from '@openng/optimus-ui/textarea';
+import { ProgressBar } from '@openng/optimus-ui/progressbar';
+import { TranslatePipe } from '@ngx-translate/core';
+import { SecurePipe } from '../../../../pipe/secure.pipe';
 
 @Component({
     selector: 'app-appupload',
     templateUrl: './appupload.component.html',
     styleUrls: ['./appupload.component.css'],
-    standalone: false
+    imports: [Bind, FileUpload, FormsModule, Textarea, ProgressBar, TranslatePipe, SecurePipe]
 })
 export class AppuploadComponent implements OnInit {
 
@@ -21,7 +28,7 @@ export class AppuploadComponent implements OnInit {
     public changeDetector = false;
 
     constructor(public readonly deployService: AppdeploymentService,
-                private router: Router,
+                private readonly router: Router,
                 public appImagesService: AppImagesService,
     ) {
     }
@@ -43,14 +50,16 @@ export class AppuploadComponent implements OnInit {
 
     private uploader(file: File) {
         this.showProgressBar = true;
-        this.deployService.uploadApplicationFile(file, this.deployService.getSelectedApp()).subscribe(val => {
+        this.deployService.uploadApplicationFile(file, this.deployService.getSelectedApp()).subscribe({
+            next: val => {
                 console.warn('done')
                 this.router.navigate(['admin/apps/bulks/', val.id])
             },
-            error => {
+            error: error => {
                 console.error(error);
                 this.showProgressBar = false;
                 this.errorMessage = error.error.message || 'Error with uploading csv file';
-            });
+            }
+        });
     }
 }

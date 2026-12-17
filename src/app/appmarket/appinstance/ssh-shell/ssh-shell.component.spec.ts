@@ -6,7 +6,7 @@ import { provideHttpClientTesting } from '@angular/common/http/testing';
 import {Component} from '@angular/core';
 import {ModalComponent} from '../../../shared/modal';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter, RouterLink} from '@angular/router';
 import createSpyObj = jasmine.createSpyObj;
 import {ShellClientService} from '../../../service/shell-client.service';
 import {concat, of, throwError} from 'rxjs';
@@ -21,7 +21,8 @@ class TranslateFakeLoader implements TranslateLoader {
 @Component({
     selector: 'nmaas-modal',
     template: '<p>Nmaas Modal Mock</p>',
-    standalone: false
+    imports: [NgTerminalModule,
+        RouterLink]
 })
 class NmaasModalMockComponent extends ModalComponent {
 }
@@ -35,19 +36,17 @@ describe('SshShellComponent', () => {
 
     beforeEach(waitForAsync(() => {
         TestBed.configureTestingModule({
-    declarations: [
-        SshShellComponent,
-        NmaasModalMockComponent,
-    ],
     imports: [NgTerminalModule,
-        RouterTestingModule,
+        RouterLink,
         TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
+        }), SshShellComponent,
+        NmaasModalMockComponent],
     providers: [
+        provideRouter([]),
         { provide: ShellClientService, useValue: shellClientServiceSpy },
         provideHttpClient(withInterceptorsFromDi()),
         provideHttpClientTesting()
@@ -81,12 +80,11 @@ describe('SshShellComponent', () => {
     it('should not connect on connection error', () => {
         component.appInstanceId = 1;
 
-        shellClientServiceSpy.initConnection.and.returnValue(throwError('Test error'));
+        shellClientServiceSpy.initConnection.and.returnValue(throwError(() => 'Test error'));
 
         component.ngOnInit();
 
         expect(shellClientServiceSpy.initConnection).toHaveBeenCalled();
-        // expect(shellClientServiceSpy.getServerSentEvent).toHaveBeenCalledTimes(0);
     });
 
     it('should disconnect with modal', () => {
@@ -109,7 +107,7 @@ describe('SshShellComponent', () => {
         shellClientServiceSpy.getServerSentEvent.and.returnValue(concat(of(
             {data: null}, {data: ''}, {data: 'message with <#>NEWLINE<#>'}
             ),
-            throwError('Test error')
+            throwError(() => 'Test error')
         ));
 
         component.ngOnInit();

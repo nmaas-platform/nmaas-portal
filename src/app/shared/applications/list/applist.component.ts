@@ -5,17 +5,21 @@ import {ListType} from '../../common/listtype';
 import {AppViewType} from '../../common/viewtype';
 import {Component, Input, OnChanges, OnInit, SimpleChanges, ViewEncapsulation} from '@angular/core';
 import {Observable} from 'rxjs';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {AppDescription} from '../../../model/app-description';
 import {Domain} from '../../../model/domain';
 import {ApplicationBase} from '../../../model/application-base';
+import { AppElementComponent } from './element/appelement.component';
+import { RouterLink } from '@angular/router';
+import { RateComponent } from '../../rate/rate.component';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
     selector: 'nmaas-applist',
     templateUrl: './applist.component.html',
     styleUrls: ['./applist.component.css'],
     encapsulation: ViewEncapsulation.None,
-    standalone: false
+    imports: [AppElementComponent, RouterLink, RateComponent, AsyncPipe, TranslatePipe]
 })
 
 export class AppListComponent implements OnInit, OnChanges {
@@ -52,32 +56,30 @@ export class AppListComponent implements OnInit, OnChanges {
 
 
 
-    constructor(private appSubscriptionService: AppSubscriptionsService,
-                private userDataService: UserDataService,
-                private appConfig: AppConfigService,
-                private translate: TranslateService) {
-        if (this.listType === undefined) {
-            this.listType = ListType.GRID;
-        }
-        if (this.appView === undefined) {
-            this.appView = AppViewType.APPLICATION;
-        }
+    constructor(private readonly appSubscriptionService: AppSubscriptionsService,
+                private readonly userDataService: UserDataService,
+                private readonly appConfig: AppConfigService,
+                private readonly translate: TranslateService) {
+        this.listType ??= ListType.GRID;
+        this.appView ??= AppViewType.APPLICATION;
     }
 
     ngOnInit() {
-        this.domain.subscribe(data => {
-            this.domainObject = data;
-        });
+        this.updateDomainObject();
     }
 
     ngOnChanges(changes: SimpleChanges) {
+        this.updateDomainObject();
+    }
+
+    private updateDomainObject(): void {
         this.domain.subscribe(data => {
             this.domainObject = data;
         });
     }
 
     public getDescription(app: ApplicationBase): AppDescription {
-        return app.descriptions.find(val => val.language === this.translate.currentLang);
+        return app.descriptions.find(val => val.language === this.translate.getCurrentLang());
     }
 
     public getAppTags(app: ApplicationBase): string {

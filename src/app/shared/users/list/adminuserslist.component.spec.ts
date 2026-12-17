@@ -8,7 +8,7 @@ import {AuthService} from '../../../auth/auth.service';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {JwtModule} from '@auth0/angular-jwt';
 import {NgxPaginationModule} from 'ngx-pagination';
-import {RouterTestingModule} from '@angular/router/testing';
+import {provideRouter} from '@angular/router';
 import {of} from 'rxjs';
 import createSpyObj = jasmine.createSpyObj;
 import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA } from '@angular/core';
@@ -34,39 +34,39 @@ describe('UserslistComponent', () => {
         domainServiceSpy.getMyDomains.and.returnValue(of([]))
 
         TestBed.configureTestingModule({
-            declarations: [UsersListAdminComponent],
-            imports: [
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    },
-                }),
-                JwtModule.forRoot({
-                    config: {
-                        tokenGetter: () => {
-                            return '';
-                        }
-                    }
-                }),
-                FormsModule,
-                NgxPaginationModule,
-                RouterTestingModule,
-                FormsModule,
-                ReactiveFormsModule
-            ],
-            providers: [
-                {provide: DomainService, useValue: domainServiceSpy},
-                {provide: AuthService, useValue: authServiceSpy},
-                {
-                    provide: UserDataService, useValue: {
-                        selectedDomainId: of(1)
-                    }
-                },
-                {provide: UserService, useValue: {}},
-            ],
-            schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
-        })
+    imports: [
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            },
+        }),
+        JwtModule.forRoot({
+            config: {
+                tokenGetter: () => {
+                    return '';
+                }
+            }
+        }),
+        FormsModule,
+        NgxPaginationModule,
+        FormsModule,
+        ReactiveFormsModule,
+        UsersListAdminComponent
+    ],
+    providers: [
+        provideRouter([]),
+        { provide: DomainService, useValue: domainServiceSpy },
+        { provide: AuthService, useValue: authServiceSpy },
+        {
+            provide: UserDataService, useValue: {
+                selectedDomainId: of(1)
+            }
+        },
+        { provide: UserService, useValue: {} },
+    ],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
+})
             .compileComponents();
     }));
 

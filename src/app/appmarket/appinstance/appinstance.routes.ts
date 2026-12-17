@@ -1,12 +1,12 @@
 import {Route} from '@angular/router';
-import {AppInstanceComponent, AppInstanceListComponent} from './index';
-import {AppInstanceShellViewComponent} from './appinstance-shell-view/appinstance-shell-view.component';
-import {AppLogAccessComponent} from './app-log-access/app-log-access.component';
+
+
+
 
 export const AppInstanceRoutes: Route[] = [
-    {path: 'instances', component: AppInstanceListComponent},
-    {path: 'instances/:id', component: AppInstanceComponent},
-    {path: 'instances/:id/shell', component: AppInstanceShellViewComponent},
-    {path: 'instances/:id/shell/:podname', component: AppInstanceShellViewComponent},
-    {path: 'instances/:id/logs', component: AppLogAccessComponent},
+    {path: 'instances', loadComponent: () => import('./index').then(m => m.AppInstanceListComponent)},
+    {path: 'instances/:id', loadComponent: () => import('./index').then(m => m.AppInstanceComponent)},
+    {path: 'instances/:id/shell', loadComponent: () => import('./appinstance-shell-view/appinstance-shell-view.component').then(m => m.AppInstanceShellViewComponent)},
+    {path: 'instances/:id/shell/:podname', loadComponent: () => import('./appinstance-shell-view/appinstance-shell-view.component').then(m => m.AppInstanceShellViewComponent)},
+    {path: 'instances/:id/logs', loadComponent: () => import('./app-log-access/app-log-access.component').then(m => m.AppLogAccessComponent)},
 ];

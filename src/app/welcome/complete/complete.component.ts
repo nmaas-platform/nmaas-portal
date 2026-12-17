@@ -1,7 +1,7 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
 import {ProfileService} from '../../service/profile.service';
 import {User} from '../../model';
-import {UntypedFormBuilder, UntypedFormGroup, Validators} from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {Observable} from 'rxjs';
 import {Domain} from '../../model/domain';
 import {BaseComponent} from '../../shared/common/basecomponent/base.component';
@@ -10,15 +10,17 @@ import {AuthService} from '../../auth/auth.service';
 import {ModalComponent} from '../../shared/modal';
 import {ModalInfoTermsComponent} from '../../shared/modal/modal-info-terms/modal-info-terms.component';
 import {ModalInfoPolicyComponent} from '../../shared/modal/modal-info-policy/modal-info-policy.component';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {UserService} from '../../service';
 import {InternationalizationService} from '../../service/internationalization.service';
+import { NgClass } from '@angular/common';
+import { ModalComponent as ModalComponent_1 } from '../../shared/modal/modal.component';
 
 @Component({
     selector: 'app-complete',
     templateUrl: './complete.component.html',
     styleUrls: ['./complete.component.css'],
-    standalone: false
+    imports: [NgClass, FormsModule, ReactiveFormsModule, ModalComponent_1, ModalInfoTermsComponent, ModalInfoPolicyComponent, TranslatePipe]
 })
 
 export class CompleteComponent extends BaseComponent implements OnInit {
@@ -42,13 +44,13 @@ export class CompleteComponent extends BaseComponent implements OnInit {
     @ViewChild(ModalInfoPolicyComponent, {static: true})
     public readonly modalInfoPolicy: ModalInfoPolicyComponent;
 
-    constructor(private fb: UntypedFormBuilder,
-                protected userService: UserService,
-                protected profileService: ProfileService,
-                private authService: AuthService,
-                private router: Router,
-                private translate: TranslateService,
-                private languageService: InternationalizationService) {
+    constructor(private readonly fb: UntypedFormBuilder,
+                protected readonly userService: UserService,
+                protected readonly profileService: ProfileService,
+                private readonly authService: AuthService,
+                private readonly router: Router,
+                private readonly translate: TranslateService,
+                private readonly languageService: InternationalizationService) {
         super();
         this.registrationForm = fb.group(
             {
@@ -74,38 +76,38 @@ export class CompleteComponent extends BaseComponent implements OnInit {
             this.submitted = true;
             this.success = false;
             this.errorMessage = this.translate.instant('GENERIC_MESSAGE.TERMS_OF_USER_MESSAGE');
-        } else {
-            if (this.registrationForm.valid) {
-                this.user.enabled = false;
-                this.user.username = this.registrationForm.controls['username'].value;
-                this.user.email = this.registrationForm.controls['email'].value;
-                this.user.firstname = this.registrationForm.controls['firstname'].value;
-                this.user.lastname = this.registrationForm.controls['lastname'].value;
-                this.user.termsOfUseAccepted = true;
-                this.user.privacyPolicyAccepted = this.registrationForm.controls['privacyPolicyAccepted'].value;
+        } else if (this.registrationForm.valid) {
+            this.user.enabled = false;
+            this.user.username = this.registrationForm.controls['username'].value;
+            this.user.email = this.registrationForm.controls['email'].value;
+            this.user.firstname = this.registrationForm.controls['firstname'].value;
+            this.user.lastname = this.registrationForm.controls['lastname'].value;
+            this.user.termsOfUseAccepted = true;
+            this.user.privacyPolicyAccepted = this.registrationForm.controls['privacyPolicyAccepted'].value;
 
-                this.userService.completeRegistration(this.user).subscribe(
-                    (result) => {
-                        this.success = true;
-                        this.authService.logout();
+            this.userService.completeRegistration(this.user).subscribe({
+                next: (result) => {
+                    this.success = true;
+                    // SSO users are redirected to the provider logout page,
+                    // so the modal would never be visible for them
+                    const redirectedToProvider = this.authService.logout();
+                    if (!redirectedToProvider) {
                         this.modal.show();
-                    },
-                    (err) => {
-                        this.sending = false;
-                        this.submitted = true;
-                        this.success = false;
-                        this.errorMessage = err.statusCode === 406 ?
-                            this.translate.instant('GENERIC_MESSAGE.INVALID_INPUT_MESSAGE') :
-                            this.translate.instant('GENERIC_MESSAGE.UNAVAILABLE_MESSAGE');
-                    },
-                    () => {
-                        this.sending = false;
-                        this.submitted = true;
                     }
-                );
-
-
-            }
+                },
+                error: (err) => {
+                    this.sending = false;
+                    this.submitted = true;
+                    this.success = false;
+                    this.errorMessage = err.statusCode === 406 ?
+                        this.translate.instant('GENERIC_MESSAGE.INVALID_INPUT_MESSAGE') :
+                        this.translate.instant('GENERIC_MESSAGE.UNAVAILABLE_MESSAGE');
+                },
+                complete: () => {
+                    this.sending = false;
+                    this.submitted = true;
+                }
+            });
         }
     }
 
@@ -114,7 +116,7 @@ export class CompleteComponent extends BaseComponent implements OnInit {
     }
 
     getCurrent() {
-        return this.translate.currentLang;
+        return this.translate.getCurrentLang();
     }
 
     getPathToCurrent() {

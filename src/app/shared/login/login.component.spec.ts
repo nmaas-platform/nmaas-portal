@@ -2,7 +2,7 @@ import { TestBed, ComponentFixture, waitForAsync } from '@angular/core/testing';
 import {LoginComponent} from './login.component';
 
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
-import {RouterTestingModule} from '@angular/router/testing';
+import {RouterLink, provideRouter} from '@angular/router';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {ModalComponent} from '../modal';
 import {AuthService} from '../../auth/auth.service';
@@ -10,8 +10,7 @@ import {ConfigurationService, UserService} from '../../service';
 import createSpyObj = jasmine.createSpyObj;
 import {of} from 'rxjs';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import {DialogModule} from 'primeng/dialog';
-import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+import {DialogModule} from '@openng/optimus-ui/dialog';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 class TranslateFakeLoader implements TranslateLoader {
@@ -32,22 +31,21 @@ describe('Component: Login', () => {
         }))
 
         TestBed.configureTestingModule({
-    declarations: [LoginComponent, ModalComponent],
     imports: [DialogModule,
-        BrowserAnimationsModule,
         FormsModule,
         ReactiveFormsModule,
-        RouterTestingModule,
+        RouterLink,
         TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
                 useClass: TranslateFakeLoader
             }
-        })],
+        }), LoginComponent, ModalComponent],
     providers: [
         { provide: AuthService, useValue: {} },
         { provide: ConfigurationService, useValue: configServiceSpy },
         { provide: UserService, useValue: {} },
+        provideRouter([]),
         provideHttpClient(withInterceptorsFromDi()),
         provideHttpClientTesting(),
     ]

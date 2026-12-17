@@ -4,16 +4,21 @@ import { ClusterManager } from '../../../../model/cluster-manager';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BaseComponent } from '../../../common/basecomponent/base.component';
 import { ClusterExtNetwork, IngressCertificateConfigOption, IngressControllerConfigOption, IngressResourceConfigOption, NamespaceConfigOption } from '../../../../model/cluster';
-import { DatePipe } from '@angular/common';
+import { DatePipe, KeyValuePipe } from '@angular/common';
 import { DomainService } from '../../../../service';
 import { UserDataService } from '../../../../service/userdata.service';
 import {ToastContainerComponent, ToastMode} from '../../../toast-container/toast-container.component';
+import { FormsModule } from '@angular/forms';
+import { Bind } from '@openng/optimus-ui/bind';
+import { InputText } from '@openng/optimus-ui/inputtext';
+import { Textarea } from '@openng/optimus-ui/textarea';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-manager-details',
     templateUrl: './managerdetails.component.html',
     styleUrl: './managerdetails.component.css',
-    standalone: false
+    imports: [FormsModule, Bind, InputText, Textarea, KeyValuePipe, TranslatePipe]
 })
 export class ClusterManagerDetailsComponent extends BaseComponent implements OnInit  {
 
@@ -34,14 +39,14 @@ export class ClusterManagerDetailsComponent extends BaseComponent implements OnI
     certificateConfigOption: Map<string, IngressCertificateConfigOption> = new Map<string, IngressCertificateConfigOption>();
 
 
-  constructor(private clusterService: ClusterManagerService,
-                    public router: Router,
-                    private route: ActivatedRoute,
-                    private datePipe: DatePipe,
-                    private domainService: DomainService,
-                    protected userDataService: UserDataService,
-                    private toast: ToastContainerComponent
-                    
+  constructor(private readonly clusterService: ClusterManagerService,
+                    public readonly router: Router,
+                    private readonly route: ActivatedRoute,
+                    private readonly datePipe: DatePipe,
+                    private readonly domainService: DomainService,
+                    protected readonly userDataService: UserDataService,
+                    private readonly toast: ToastContainerComponent
+
   ) {
     super();
     this.initializeMaps();
@@ -100,7 +105,7 @@ export class ClusterManagerDetailsComponent extends BaseComponent implements OnI
             this.cluster.externalNetworks.splice(
                 this.cluster.externalNetworks.findIndex(
                     function (i) {
-                        return i.id = id;
+                        return i.id === id;
                     }), 1);
     }
     

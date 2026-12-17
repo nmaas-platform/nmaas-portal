@@ -1,7 +1,7 @@
 .tag-button{
     background-color: white;
     border: solid lightgray 1px;
-    color: gray;
+    color: dimgray;
     padding: 4px 8px;
     text-align: center;
     text-decoration: none;
@@ -31,6 +31,14 @@ hr{
     padding: 0 10px;
     min-height: 150px;
     max-height: 150px;
+}
+
+button.carousel-img-button {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
 }
 
 .modal-dialog{

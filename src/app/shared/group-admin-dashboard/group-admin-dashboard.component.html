@@ -31,8 +31,8 @@
                 [sortOrder]="-1">
             <ng-template pTemplate="header">
                 <tr>
-                    <th>{{ 'DASHBOARD.USER' | translate }}</th>
-                    <th>{{ 'DASHBOARD.LOGIN' | translate }}</th>
+                    <th scope="col">{{ 'DASHBOARD.USER' | translate }}</th>
+                    <th scope="col">{{ 'DASHBOARD.LOGIN' | translate }}</th>
                 </tr>
             </ng-template>
             <ng-template pTemplate="body" let-login>
@@ -48,8 +48,8 @@
         <p-table [value]="domainAdminData?.userLogins">
             <ng-template pTemplate="header">
                 <tr>
-                    <th>{{ 'DASHBOARD.USER' | translate }}</th>
-                    <th>{{ 'DASHBOARD.DEPLOYMENT' | translate }}</th>
+                    <th scope="col">{{ 'DASHBOARD.USER' | translate }}</th>
+                    <th scope="col">{{ 'DASHBOARD.DEPLOYMENT' | translate }}</th>
                 </tr>
             </ng-template>
             <ng-template pTemplate="body" let-deployment>
@@ -66,13 +66,13 @@
     <p-table [value]="groupAdminData" [paginator]="true" [rows]="4" [scrollable]="true" [style]="{'width': '100%'}">
         <ng-template pTemplate="header">
             <tr>
-                <th></th>
+                <th scope="col"></th>
                 <th id="label-name">{{ 'DASHBOARD.NAME' | translate }}</th>
-                <th>{{ 'DASHBOARD.ID' | translate }}</th>
-                <th>{{ 'DASHBOARD.INSTANCE_NAME' | translate }}</th>
-                <th>{{ 'DASHBOARD.DOMAIN' | translate }}</th>
-                <th>{{ 'DASHBOARD.VERSION' | translate }}</th>
-                <th>{{ 'DASHBOARD.NEED_UPGRADE' | translate }}</th>
+                <th scope="col">{{ 'DASHBOARD.ID' | translate }}</th>
+                <th scope="col">{{ 'DASHBOARD.INSTANCE_NAME' | translate }}</th>
+                <th scope="col">{{ 'DASHBOARD.DOMAIN' | translate }}</th>
+                <th scope="col">{{ 'DASHBOARD.VERSION' | translate }}</th>
+                <th scope="col">{{ 'DASHBOARD.NEED_UPGRADE' | translate }}</th>
             </tr>
         </ng-template>
         <ng-template pTemplate="body" let-app>
@@ -81,6 +81,7 @@
                 <td>
                     <div class="img-container">
                         <img style="width: 40px"
+                             [alt]="app.appName"
                              [src]="(appImagesService.getAppLogoUrl(app.baseAppId) | secure) || '../../../assets/images/app-logo-example.png'"/>
                     </div>
                 </td>

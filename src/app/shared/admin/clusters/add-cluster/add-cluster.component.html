@@ -10,7 +10,7 @@
     <div>
         <div class="background-section">
             <div class="bs-callout bs-callout-primary">
-                <h4>{{ 'CLUSTERS.WIZARD.STEP_1' | translate }}</h4>
+                <h4>{{ 'CLUSTERS.WIZARD.STEP_1' | translate }}</h4>\
                 {{ 'CLUSTERS.WIZARD.STEP_1_INFO' | translate }}
             </div>
             <div>
@@ -43,8 +43,8 @@
                 }
                 @if (!readFromSecret) {
                     <div class="mt-4">
-                        <label for="name">{{ 'CLUSTERS.FILE' | translate }}*</label>
-                        <textarea style="width:100%; overflow: auto; max-height: 400px;" pTextarea [autoResize]="false"
+                        <label for="kubernetesFile">{{ 'CLUSTERS.FILE' | translate }}*</label>
+                        <textarea id="kubernetesFile" style="width:100%; overflow: auto; max-height: 400px;" pTextarea [autoResize]="false"
                                   class="form-control" [rows]="40" [(ngModel)]="kubernetesFile"
                                   name="content-textarea"></textarea>
                     </div>
@@ -73,14 +73,14 @@
                 {{ 'CLUSTERS.WIZARD.STEP_2_INFO' | translate }}
             </div>
             <div class="mt-4">
-                <label for="desc">{{ 'CLUSTERS.CODENAME' | translate }}</label>
-                <input pInputText id="desc" type="text" class="form-control" [(ngModel)]="cluster.codename"
+                <label for="codename">{{ 'CLUSTERS.CODENAME' | translate }}</label>
+                <input pInputText id="codename" type="text" class="form-control" [(ngModel)]="cluster.codename"
                        [readOnly]="true"
                        [ngModelOptions]="{standalone: true}">
             </div>
             <div class="mt-4">
-                <label for="desc">{{ 'CLUSTERS.DESCRIPTION' | translate }}*</label>
-                <input pInputText id="desc" type="text" class="form-control" [(ngModel)]="cluster.description"
+                <label for="description">{{ 'CLUSTERS.DESCRIPTION' | translate }}*</label>
+                <input pInputText id="description" type="text" class="form-control" [(ngModel)]="cluster.description"
                        [ngModelOptions]="{standalone: true}">
             </div>
             <div class="mt-4">
@@ -88,21 +88,6 @@
                 <input pInputText id="contactEmail" type="text" class="form-control" [(ngModel)]="cluster.contactEmail"
                        [ngModelOptions]="{standalone: true}">
             </div>
-            <!-- <div *roles="['ROLE_OPERATOR', 'ROLE_SYSTEM_ADMIN']" class="mt-4">
-            <div>
-              <label for="assignDomain">Assign to domain? </label>
-              <input type="checkbox" [(ngModel)]="assignedDomain" (change)="onDomainChange($event)"
-                id="assignDomain" />
-              </div>
-              <div class="mt-4" *ngIf="assignedDomain">
-                <label for="name">{{'CLUSTERS.DOMAIN' | translate}}</label>
-                <select id="domain" #domainSelect class="form-control" (change)="onDomainSelection(domainSelect.value)"
-                  plaaceholder="testtesttest">
-                  <option *ngFor="let domain of domains" [value]="domain.name">{{domain.name}}
-                  </option>
-                </select>
-              </div>
-            </div>  -->
             <div class="mt-4">
                 <label for="name">{{ 'CLUSTERS.DOMAIN' | translate }}*</label>
                 <div class="col-sm-12 padding-0">
@@ -117,10 +102,10 @@
             <div class="mt-8 padding-0">
                 @if (showNamespaceCreation === true) {
                     <div class="grid col-12">
-                        <label for="ingresstlssupported"
+                        <label for="namespacecreation"
                                class="col-2 padding-0">{{ "Create namespace if missing " }}</label>
                         <div class="col-10">
-                            <input type="checkbox" id="ingresstlssupported" name="ingresstlssupported"
+                            <input type="checkbox" id="namespacecreation" name="namespacecreation"
                                    [(ngModel)]="namespaceCreation" [checked]="namespaceCreation == true" [disabled]="">
                         </div>
                     </div>
@@ -146,18 +131,6 @@
                     <h4 style="font-size:15px; font-weight: bold">{{ 'CLUSTERS.TITLE' | translate }}</h4>
                     <div class="panel-default panel-heading">{{ 'CLUSTERS.INGRESS' | translate }}</div>
                     <div class="panel-body">
-                        <!-- <div class="form-group">
-                        <label for="ingresscontrollerconfigoption" class="col-sm-2 control-label">{{
-                        'CLUSTERS.CONTROLLER_CONFIG_OPTION' | translate }}</label>
-                        <div class="col-sm-10" *ngIf="controllerConfigOption">
-                          <select class="form-control" id="ingresscontrollerconfigoption"
-                            name="ingresscontrollerconfigoption"
-                            [(ngModel)]="cluster.ingress.controllerConfigOption" [disabled]="" required>
-                            <option *ngFor="let configOption of getKeys(controllerConfigOption)"
-                            [value]="controllerConfigOption.get(configOption)">{{configOption}}</option>
-                          </select>
-                        </div>
-                      </div> -->
                         <div class="grid col-12">
                             <label for="suportedingressclass" class="col-2 control-label">
                                 {{ 'CLUSTERS.SUPPORTED_INGRESS_CLASS' | translate }}
@@ -179,36 +152,6 @@
                                        [(ngModel)]="cluster.ingress.publicIngressClass" [disabled]="">
                             </div>
                         </div>
-                        <!-- <div class="form-group">
-                        <label for="ingresscontrollerchartname" class="col-sm-2 control-label">{{
-                        'CLUSTERS.CONTROLLER_CHART_NAME' | translate }}</label>
-                        <div class="col-sm-10">
-                          <input type="text" class="form-control" id="ingresscontrollerchartname"
-                            name="ingresscontrollerchartname" [(ngModel)]="cluster.ingress.controllerChartName"
-                            [disabled]="">
-                          </div>
-                        </div>
-                        <div class="form-group">
-                          <label for="ingresscontrollerchartarchive" class="col-sm-2 control-label">{{
-                          'CLUSTERS.CONTROLLER_CHART_ARCHIVE' | translate }}</label>
-                          <div class="col-sm-10">
-                            <input type="text" class="form-control" id="ingresscontrollerchartarchive"
-                              name="ingresscontrollerchartarchive"
-                              [(ngModel)]="cluster.ingress.controllerChartArchive" [disabled]="">
-                            </div>
-                          </div> -->
-                        <!-- <div class="form-group">
-                        <label for="ingressresourceconfigoption" class="col-sm-2 control-label">{{
-                        'CLUSTERS.RESOURCE_CONFIG_OPTION' | translate }}</label>
-                        <div class="col-sm-10">
-                          <select class="form-control" id="ingressresourceconfigoption"
-                            name="ingressresourceconfigoption" [(ngModel)]="cluster.ingress.resourceConfigOption"
-                            [disabled]="" required>
-                            <option *ngFor="let configOption of getKeys(resourceConfigOption)"
-                            [value]="resourceConfigOption.get(configOption)">{{configOption}}</option>
-                          </select>
-                        </div>
-                      </div> -->
                         <div class="grid col-12">
                             <label for="ingressexternalservicedomain" class="col-2 control-label">
                                 {{ 'CLUSTERS.EXTERNAL_SERVICE_DOMAIN' | translate }}
@@ -438,12 +381,12 @@
                             </thead>
                             <tbody>
                                 @for (extnetwork of cluster.externalNetworks; track extnetwork; let i = $index) {
-                                    <ng-template let-extnetwork [ngForOf]="cluster.externalNetworks" let-i="index"
-                                                 [ngForTrackBy]="">
                                         <tr>
                                             <td>
                                                 <input pInputText type="text" class="form-control"
                                                        [name]="'extnetextip'+i"
+                                                       id="extnetextip{{i}}"
+                                                       aria-label="{{ 'CLUSTERS.ADDRESS' | translate }}"
                                                        [(ngModel)]="extnetwork.externalIp" [disabled]="" required
                                                        pattern="[0-9.]*"
                                                        #ip="ngModel">
@@ -465,6 +408,8 @@
                                             <td>
                                                 <input pInputText type="text" class="form-control"
                                                        [name]="'extnetextnet'+i"
+                                                       id="extnetextnet{{i}}"
+                                                       aria-label="{{ 'CLUSTERS.NETWORK' | translate }}"
                                                        [(ngModel)]="extnetwork.externalNetwork" [disabled]=""
                                                        required
                                                        pattern="[0-9.]*" #network="ngModel">
@@ -486,6 +431,8 @@
                                             <td>
                                                 <input pInputText type="text" class="form-control"
                                                        [name]="'extnetmask'+i"
+                                                       id="extnetmask{{i}}"
+                                                       aria-label="{{ 'CLUSTERS.NETMASK_LENGTH' | translate }}"
                                                        [(ngModel)]="extnetwork.externalNetworkMaskLength"
                                                        [disabled]="" min="0"
                                                        max="32" #mask="ngModel">
@@ -501,6 +448,8 @@
                                             </td>
                                             <td>
                                                 <input type="checkbox" [name]="'extnetassigned'+i"
+                                                       id="extnetassigned{{i}}"
+                                                       aria-label="{{ 'CLUSTERS.ASSIGNED' | translate }}"
                                                        [(ngModel)]="extnetwork.assigned"
                                                        [checked]="extnetwork.assigned == true"
                                                        [disabled]="">
@@ -508,12 +457,16 @@
                                             <td>
                                                 <input pInputText type="text" class="form-control"
                                                        [name]="'extnetassince'+i"
+                                                       id="extnetassince{{i}}"
+                                                       aria-label="{{ 'CLUSTERS.ASSIGNED_SINCE' | translate }}"
                                                        [(ngModel)]="extnetwork.assignedSince"
                                                        [disabled]=" !extnetwork.assigned">
                                             </td>
                                             <td>
                                                 <input pInputText type="text" class="form-control"
                                                        [name]="'extnetassto'+i"
+                                                       id="extnetassto{{i}}"
+                                                       aria-label="{{ 'CLUSTERS.ASSIGNED_TO' | translate }}"
                                                        [(ngModel)]="extnetwork.assignedTo"
                                                        [disabled]=" !extnetwork.assigned">
                                             </td>
@@ -524,7 +477,6 @@
                                                 </button>
                                             </td>
                                         </tr>
-                                    </ng-template>
                                 }
                             <tr>
                                 <td></td>
@@ -556,8 +508,6 @@
                 </div>
             </form>
         }
-        <!-- <button type="button" class="btn btn-primary pull-right" (click)="nextStep()"
-      pTooltip="{{'APPS_WIZARD.ACCEPT_RULES_TOOLTIP' | translate}}" tooltipPosition="bottom" [showDelay]="50">{{'APPS_WIZARD.NEXT_BUTTON' | translate}}</button> -->
     </div>
 }
 @if (activeStepIndex != 0) {

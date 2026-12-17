@@ -3,10 +3,7 @@ import { Subscription } from 'rxjs';
 
 import { SortService } from '../../service/sort.service';
 
-@Directive({
-    selector: '[sortable-table]',
-    standalone: false
-})
+@Directive({ selector: '[sortable-table]' })
 export class SortableTableDirective implements OnInit, OnDestroy {
 
     @Output()
@@ -14,7 +11,7 @@ export class SortableTableDirective implements OnInit, OnDestroy {
 
     private columnSortedSubscription: Subscription;
 
-    constructor(private sortService: SortService) {}
+    constructor(private readonly sortService: SortService) {}
 
     ngOnInit() {
         this.columnSortedSubscription = this.sortService.columnSorted$.subscribe(event => {

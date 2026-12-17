@@ -9,9 +9,9 @@ describe('JsonEditComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ JsonEditComponent ],
-      schemas: [NO_ERRORS_SCHEMA],
-    })
+    imports: [JsonEditComponent],
+    schemas: [NO_ERRORS_SCHEMA],
+})
     .compileComponents();
   });
 

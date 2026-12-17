@@ -6,18 +6,20 @@ import {NotificationService} from '../../service/notification.service';
 import {ContactFormService} from '../../service/contact-form.service';
 import {AccessModifier, ContactFormType, parseAccessModifier} from '../../model/contact-form-type';
 import {catchError, map, switchMap, tap} from 'rxjs/operators';
-import {UntypedFormBuilder, UntypedFormGroup} from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {forkJoin, Observable, of, zip} from 'rxjs';
 import {AuthService} from '../../auth/auth.service';
 import {InternationalizationService} from '../../service/internationalization.service';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import {ActivatedRoute} from '@angular/router';
+import { FormioComponent } from '@formio/angular';
+import { ModalComponent as ModalComponent_1 } from '../modal/modal.component';
 
 @Component({
     selector: 'app-contact',
     templateUrl: './contact.component.html',
     styleUrls: [],
-    standalone: false
+    imports: [FormsModule, ReactiveFormsModule, FormioComponent, ModalComponent_1, TranslatePipe]
 })
 export class ContactComponent implements OnInit {
 
@@ -39,14 +41,14 @@ export class ContactComponent implements OnInit {
     // dummy translation file
     public i18n: any = undefined;
 
-    constructor(private recaptchaV3Service: ReCaptchaV3Service,
-                private notificationService: NotificationService,
-                private contactFormProvider: ContactFormService,
-                private fb: UntypedFormBuilder,
-                private authService: AuthService,
-                private langService: InternationalizationService,
-                private translateService: TranslateService,
-                private activatedRoute: ActivatedRoute) {
+    constructor(private readonly recaptchaV3Service: ReCaptchaV3Service,
+                private readonly notificationService: NotificationService,
+                private readonly contactFormProvider: ContactFormService,
+                private readonly fb: UntypedFormBuilder,
+                private readonly authService: AuthService,
+                private readonly langService: InternationalizationService,
+                private readonly translateService: TranslateService,
+                private readonly activatedRoute: ActivatedRoute) {
         this.selectForm = this.fb.group({
             formKey: [this.DEFAULT_FORM_KEY]
         })
@@ -143,14 +145,14 @@ export class ContactComponent implements OnInit {
 
     public onSubmit(data: any): void {
         console.log('On submit', data);
-        this.sendMail(data).subscribe(
-            () => {
+        this.sendMail(data).subscribe({
+            next: () => {
                 this.modal.show();
                 this.successEmitter.emit('Success!');
                 this._formio.emit('submitDone');
             },
-            error => console.error(error)
-        );
+            error: error => console.error(error)
+        });
 
         // TODO find proper way to reset form
         setTimeout(() => this.refreshForm.emit({
@@ -178,7 +180,7 @@ export class ContactComponent implements OnInit {
     }
 
     public getCurrentLang(): string {
-        return this.translateService.currentLang;
+        return this.translateService.getCurrentLang();
     }
 
 }

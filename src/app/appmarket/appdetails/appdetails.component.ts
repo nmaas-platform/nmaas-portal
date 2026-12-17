@@ -1,8 +1,8 @@
 // angular
 import {Component, OnInit, ViewChild} from '@angular/core';
-import {ActivatedRoute, Router} from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import {Observable} from 'rxjs';
-import {TranslateService} from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 // pipes/components
 import {RateComponent} from '../../shared/rate';
 import {CommentsComponent} from '../../shared/comments';
@@ -23,13 +23,22 @@ import {Bundle} from "../../model/bundle";
 import {ModalComponent} from "../../shared";
 import {BundleDescription} from "../../model/bundle-description";
 import {BundleService} from "../../service/bundle.service";
+import { Tooltip } from '@openng/optimus-ui/tooltip';
+import { MarkdownComponent } from 'ngx-markdown';
+import { ScreenshotsComponent } from '../../shared/screenshots/screenshots.component';
+import { AppInstallModalComponent as AppInstallModalComponent_1 } from '../../shared/modal/appinstall/appinstallmodal.component';
+import { ModalComponent as ModalComponent_1 } from '../../shared/modal/modal.component';
+import { Bind } from '@openng/optimus-ui/bind';
+import { Tabs, TabList, Tab, TabPanels, TabPanel } from '@openng/optimus-ui/tabs';
+import { Ripple } from '@openng/optimus-ui/ripple';
+import { SecurePipe } from '../../pipe/secure.pipe';
 
 
 @Component({
     selector: 'nmaas-appdetails',
     templateUrl: './appdetails.component.html',
     styleUrls: ['./appdetails.component.css'],
-    standalone: false
+    imports: [Tooltip, RouterLink, MarkdownComponent, ScreenshotsComponent, AppInstallModalComponent_1, ModalComponent_1, Bind, Tabs, TabList, Ripple, Tab, TabPanels, TabPanel, TranslatePipe, SecurePipe]
 })
 export class AppDetailsComponent implements OnInit {
 
@@ -66,27 +75,33 @@ export class AppDetailsComponent implements OnInit {
     private static compareVersions(a: string, b: string): number {
         const versionA = a.split('.').map(Number);
         const versionB = b.split('.').map(Number);
-        return versionA < versionB ? 1 : versionA > versionB ? -1 : 0;
+        if (versionA < versionB) {
+            return 1;
+        }
+        if (versionA > versionB) {
+            return -1;
+        }
+        return 0;
     }
 
-    constructor(private appsService: AppsService,
-                private appSubsService: AppSubscriptionsService,
+    constructor(readonly appsService: AppsService,
+                readonly appSubsService: AppSubscriptionsService,
                 public appImagesService: AppImagesService,
-                private userDataService: UserDataService,
-                private appConfig: AppConfigService,
-                private authService: AuthService,
-                private translate: TranslateService,
-                private domainService: DomainService,
-                private router: Router,
-                private route: ActivatedRoute,
+                readonly userDataService: UserDataService,
+                readonly appConfig: AppConfigService,
+                readonly authService: AuthService,
+                readonly translate: TranslateService,
+                readonly domainService: DomainService,
+                readonly router: Router,
+                readonly route: ActivatedRoute,
                 private readonly bundleService: BundleService) {
     }
 
     ngOnInit() {
         this.route.params.subscribe(params => {
             this.appId = +params['id'];
-            this.appsService.getApplicationBase(this.appId).subscribe(
-                application => {
+            this.appsService.getApplicationBase(this.appId).subscribe({
+                next: application => {
                     this.app = application;
                     this.active = application.versions.some(version => this.getStateAsString(version.state) === 'ACTIVE');
                     this.activeVersions = application.versions
@@ -97,12 +112,13 @@ export class AppDetailsComponent implements OnInit {
                     // required for the tooltip to appear correctly
                     this.userDataService.selectedDomainId.subscribe((domainId) => this.updateDomainSelection(domainId));
                 },
-                err => {
+                error: err => {
                     console.error(err);
                     if (err.statusCode && (err.statusCode === 404 || err.statusCode === 401 || err.statusCode === 403)) {
                         this.router.navigateByUrl('/notfound');
                     }
-                });
+                }
+            });
         });
         this.bundleService.isAppInBundle(this.appId).subscribe((exists: boolean) => {
             this.isInBundle = exists;
@@ -130,7 +146,7 @@ export class AppDetailsComponent implements OnInit {
             return null;
         }
 
-        return bundle.descriptions.find(d => d.language === this.translate.currentLang)
+        return bundle.descriptions.find(d => d.language === this.translate.getCurrentLang())
             ?? bundle.descriptions.find(d => d.language === 'en');
     }
 
@@ -149,15 +165,15 @@ export class AppDetailsComponent implements OnInit {
         let result: Observable<any>;
         if (domainId === undefined || domainId === 0 || this.appConfig.getNmaasGlobalDomainId() === domainId) {
             result = this.appSubsService.getAllByApplication(this.appId);
-            result.subscribe(() => this.subscribed = false);
+            result.subscribe({ next: () => this.subscribed = false });
 
             this.domain = undefined;
         } else {
             result = this.appSubsService.getSubscription(this.appId, domainId);
-            result.subscribe(
-                (appSub: AppSubscription) => this.subscribed = appSub.active,
-                error => this.subscribed = false
-            );
+            result.subscribe({
+                next: (appSub: AppSubscription) => this.subscribed = appSub.active,
+                error: () => this.subscribed = false
+            });
 
             this.domainService.getOne(this.domainId).subscribe(d => {
                 this.domain = d;
@@ -214,12 +230,12 @@ export class AppDetailsComponent implements OnInit {
         if (this.app === undefined) {
             return;
         }
-        return this.app.descriptions.find(val => val.language === this.translate.currentLang);
+        return this.app.descriptions.find(val => val.language === this.translate.getCurrentLang());
     }
 
     public getBundleAppDescription(app: ApplicationBase): AppDescription {
         return app.descriptions?.find(
-            val => val.language === this.translate.currentLang
+            val => val.language === this.translate.getCurrentLang()
         ) || app.descriptions?.find(
             val => val.language === 'en'
         );
@@ -230,8 +246,12 @@ export class AppDetailsComponent implements OnInit {
         this.router.navigate(['/apps', appId]);
     }
 
+    public onAppLogoError(event: Event): void {
+        (event.target as HTMLImageElement).src = 'assets/images/app-logo-example.png';
+    }
+
     public getPathUrl(id: number): string {
-        if (id != null && !isNaN(id)) {
+        if (id != null && !Number.isNaN(id)) {
             return '/apps/' + id + '/rate/my';
         } else {
             return '';
@@ -239,7 +259,7 @@ export class AppDetailsComponent implements OnInit {
     }
 
     public getStateAsString(state: any): string {
-        return typeof state === 'string' && isNaN(Number(state.toString())) ? state : ApplicationState[state];
+        return typeof state === 'string' && Number.isNaN(Number(state.toString())) ? state : ApplicationState[state];
     }
 
     public getValidLink(url: string): string {

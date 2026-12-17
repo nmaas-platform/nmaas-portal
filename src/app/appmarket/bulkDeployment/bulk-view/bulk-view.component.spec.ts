@@ -12,8 +12,7 @@ describe('BulkViewComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    declarations: [BulkViewComponent],
-    imports: [RouterModule.forRoot([])],
+    imports: [RouterModule.forRoot([]), BulkViewComponent],
     providers: [
         DatePipe,
         provideHttpClient(withInterceptorsFromDi()),

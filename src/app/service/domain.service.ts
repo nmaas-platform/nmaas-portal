@@ -5,9 +5,8 @@ import {GenericDataService} from './genericdata.service';
 import { HttpClient, HttpParams } from '@angular/common/http'
 import {AppConfigService} from './appconfig.service';
 
-import {Id} from '../model';
+import {Id, User} from '../model';
 import {Domain} from '../model/domain';
-import {User} from '../model';
 import {DomainGroup, DomainGroupList} from '../model/domaingroup';
 import { KeyValue } from '../model/key-value';
 import { DomainAnnotation } from '../model/domain-annotation';
@@ -25,7 +24,7 @@ export class DomainService extends GenericDataService {
 
   private updateRequiredFlag: boolean;
 
-  constructor(http: HttpClient, appConfig: AppConfigService, private paggination: PaginationService) {
+  constructor(http: HttpClient, appConfig: AppConfigService, private readonly paggination: PaginationService) {
     super(http, appConfig);
     this.updateRequiredFlag = false;
     this.url = this.appConfig.getApiUrl() + '/domains';

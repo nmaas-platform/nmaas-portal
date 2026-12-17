@@ -35,7 +35,7 @@
                                 <div class="col-9">
                                     <div class="input-width">
                                         <select style=" background: var(--p-surface-300); border: 1px solid var(--p-accent-600); color: var(--p-text-0);"
-                                                id="defaultLang" #defaultDomainForSsoUsers class="form-control"
+                                                id="defaultDomainForSsoUsers" #defaultDomainForSsoUsers class="form-control"
                                                 name="defaultDomainForSsoUsers"
                                                 [(ngModel)]="configuration.defaultDomainForSsoUsers">
                                             <option [ngValue]="null">
@@ -115,9 +115,9 @@
                                 </div>
                             </div>
                             <div class="grid col-12" style="align-items:baseline">
-                                <label class="control-label col-3">
+                                <span class="control-label col-3">
                                     {{ 'PORTAL_CONFIGURATION.SEND_APP_INSTANCE_FAILURE_EMAILS_LIST' | translate }}
-                                </label>
+                                </span>
                                 <div class="col-9 display-emails">
                                     @for (email of configuration.appInstanceFailureEmailList; track trackByFn(i, email); let i = $index) {
                                         <div class=" pd-bottom-5 email-row">
@@ -127,14 +127,14 @@
                                                        name="appInstanceFailureEmailList.{{i}}"
                                                        [(ngModel)]="configuration.appInstanceFailureEmailList[i]"/>
                                             </div>
-                                            <button role="button" type="button" class="btn btn-danger-text"
+                                            <button type="button" class="btn btn-danger-text"
                                                     (click)="removeEmailEntry(email)">
                                                 <i class="pi pi-trash" style="font-size: 15px;"></i>
                                             </button>
                                         </div>
                                     }
                                     <div class="" style=" padding: 7px">
-                                        <button role="button" type="button" class="btn btn-secondary"
+                                        <button type="button" class="btn btn-secondary"
                                                 (click)="addEmailEntry()">Add
                                         </button>
                                     </div>
@@ -156,6 +156,8 @@
                                     <div class="input-width">
                                         <input pInputText class="form-control" type="text" id="deploymentPrefix"
                                                name="deploymentPrefix"
+                                               pattern="^[^\d].*$"
+                                               maxlength="5"
                                                [(ngModel)]="this.configuration.deploymentPrefix">
                                     </div>
                                 </div>
@@ -189,7 +191,6 @@
                 <div class="panel-body">
                     @if (this.configuration) {
                         <form (submit)="save()" class="form-horizontal" #configurationForm="ngForm">
-                            <!--                    <div class="panel-default panel-heading"></div>-->
                             <div class="panel-body">
                                 <div class="grid col-12">
                                     <label for="bulkDomainsAllowForSsoAccounts"

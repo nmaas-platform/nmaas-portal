@@ -1,7 +1,6 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import {DomainFilterComponent} from './domainfilter.component';
-import {RouterTestingModule} from '@angular/router/testing';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import createSpyObj = jasmine.createSpyObj;
 import {DomainService} from '../../../service';
@@ -85,29 +84,28 @@ describe('DomainFilterComponent', () => {
         profileSpy.getOne.and.returnValue(of(user))
 
         TestBed.configureTestingModule({
-            declarations: [DomainFilterComponent],
-            imports: [
-                RouterTestingModule,
-                TranslateModule.forRoot({
-                    loader: {
-                        provide: TranslateLoader,
-                        useClass: TranslateFakeLoader
-                    }
-                }),
-            ],
-            schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
-            providers: [
-                {provide: DomainService, useValue: domainServiceSpy},
-                {provide: AuthService, useValue: authServiceSpy},
-                {
-                    provide: UserDataService, useValue: {
-                        selectedDomainId: of(1),
-                        selectDomainId: function(data) {console.log('selectDomainId fake', data)},
-                    }
-                },
-                {provide: ProfileService, useValue: profileSpy}
-            ]
-        })
+    imports: [
+        TranslateModule.forRoot({
+            loader: {
+                provide: TranslateLoader,
+                useClass: TranslateFakeLoader
+            }
+        }),
+        DomainFilterComponent,
+    ],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
+    providers: [
+        { provide: DomainService, useValue: domainServiceSpy },
+        { provide: AuthService, useValue: authServiceSpy },
+        {
+            provide: UserDataService, useValue: {
+                selectedDomainId: of(1),
+                selectDomainId: function (data) { console.log('selectDomainId fake', data); },
+            }
+        },
+        { provide: ProfileService, useValue: profileSpy }
+    ]
+})
             .compileComponents();
     }));
 

@@ -5,12 +5,17 @@ import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute, Router} from '@angular/router';
 import {AuthService} from '../../../auth/auth.service';
 import {ComponentMode} from '../../../shared';
+import { UserDetailsComponent as UserDetailsComponent_1 } from '../../../shared/users/details/userdetails.component';
+import { UserPrivilegesComponent } from '../../../shared/users/privileges/userprivileges.component';
+import { RolesDirective } from '../../../directive/roles.directive';
+import { SshKeysComponent } from '../../../shared/users/ssh-keys/ssh-keys.component';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
     selector: 'app-userdetails',
     templateUrl: './userdetails.component.html',
     styleUrls: [],
-    standalone: false
+    imports: [UserDetailsComponent_1, UserPrivilegesComponent, RolesDirective, SshKeysComponent, TranslatePipe]
 })
 export class UserDetailsComponent extends BaseComponent implements OnInit {
 
