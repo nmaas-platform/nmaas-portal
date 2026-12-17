@@ -14,6 +14,7 @@ import { Ripple } from '@openng/optimus-ui/ripple';
 import { Menu } from '@openng/optimus-ui/menu';
 import { Button } from '@openng/optimus-ui/button';
 import { TranslatePipe } from '@ngx-translate/core';
+import { ConfigurationService } from '../../service/configuration.service';
 
 @Component({
     selector: 'app-left-menu',
@@ -31,11 +32,14 @@ export class LeftMenuComponent implements OnInit {
   isCollapsed = false;
   userName;
   darkMode;
+  chatEnabled = false;
+  ssoLoginAllowed = false;
 
   constructor(private readonly toast: ToastContainerComponent,
     public router: Router,
     public authService: AuthService,
-    protected profileService: ProfileService) {
+    protected profileService: ProfileService,
+    private readonly configurationService: ConfigurationService) {
     this.items = [
       {
         label: 'Profile',
@@ -68,6 +72,14 @@ export class LeftMenuComponent implements OnInit {
       } else {
         this.userName = this.authService.getPreferredUsername()
       }
+    });
+
+    this.configurationService.getConfiguration().subscribe({
+      next: config => {
+        this.chatEnabled = config.chatEnabled === true;
+        this.ssoLoginAllowed = config.ssoLoginAllowed === true;
+      },
+      error: () => this.chatEnabled = false
     });
 
     this.router.events.subscribe(event => {

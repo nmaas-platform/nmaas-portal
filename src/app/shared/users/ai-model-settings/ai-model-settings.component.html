@@ -1,0 +1,220 @@
+@if (chatEnabled) {
+    <div id="ai-model-settings" style="padding-bottom: 15px;" class="background-section">
+        <div style="display: flex; justify-content:space-between">
+            <h4 style="font-size:15px; font-weight: bold">{{ 'CHAT.SETTINGS.TITLE' | translate }}</h4>
+            @if (isInMode(ComponentMode.VIEW)) {
+                <button type="button"
+                        class="btn btn-text" (click)="onModeChange()">{{ 'USER_DETAILS.EDIT_BUTTON' | translate }}
+                </button>
+            }
+        </div>
+        <div class="panel-body">
+            <div class="settings-body">
+                @if (status) {
+                    <div class="current-model">
+                        @if (configured && status.config) {
+                            @if (status.config.enabled) {
+                                <i class="pi pi-check-circle"></i>
+                                <span>{{ 'CHAT.SETTINGS.CURRENT_CUSTOM' | translate: {model: status.config.model} }}</span>
+                            } @else {
+                                <i class="pi pi-exclamation-triangle"></i>
+                                <span>{{ 'CHAT.SETTINGS.CURRENT_CUSTOM_DISABLED' | translate: {model: status.config.model} }}</span>
+                            }
+                        } @else {
+                            <i class="pi pi-info-circle"></i>
+                            <span>{{ 'CHAT.SETTINGS.CURRENT_PLATFORM' | translate: {model: status.platformModel?.model ?? ''} }}</span>
+                        }
+                    </div>
+                }
+
+                <div class="grid col-12">
+                    <label class="col-2 control-label" for="llm-provider">{{ 'CHAT.SETTINGS.PROVIDER' | translate }}</label>
+                    <div class="col-10">
+                        <p-select inputId="llm-provider"
+                                  [options]="providers"
+                                  optionLabel="label"
+                                  optionValue="provider"
+                                  [(ngModel)]="selectedProvider"
+                                  (onChange)="onProviderChange()"
+                                  [disabled]="isInMode(ComponentMode.VIEW)"
+                                  [placeholder]="'CHAT.SETTINGS.PROVIDER_PLACEHOLDER' | translate"
+                                  styleClass="w-full">
+                        </p-select>
+                    </div>
+                </div>
+
+                @if (descriptor) {
+                    @for (field of descriptor.fields; track field.name) {
+                        @switch (field.name) {
+                            @case ('baseUrl') {
+                                <div class="grid col-12">
+                                    <label class="col-2 control-label" for="llm-base-url">
+                                        {{ field.label }} @if (field.required) {<span class="required-mark">*</span>}
+                                    </label>
+                                    <div class="col-10">
+                                        <input pInputText
+                                               id="llm-base-url"
+                                               type="text"
+                                               class="form-control"
+                                               [placeholder]="field.placeholder ?? ''"
+                                               [(ngModel)]="baseUrl"
+                                               [disabled]="isInMode(ComponentMode.VIEW)"
+                                               (ngModelChange)="clearError()"
+                                               (blur)="onBaseUrlBlur()">
+                                    </div>
+                                </div>
+                                @if (!isInMode(ComponentMode.VIEW) && descriptor.defaultBaseUrl) {
+                                    <div class="grid col-12 field-hint">
+                                        <div class="col-10 col-offset-2">
+                                            <small class="hint">{{ 'CHAT.SETTINGS.BASE_URL_DEFAULT_HINT' | translate: {url: descriptor.defaultBaseUrl} }}</small>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                            @case ('model') {
+                                <div class="grid col-12">
+                                    <label class="col-2 control-label" for="llm-model">
+                                        {{ field.label }} @if (field.required) {<span class="required-mark">*</span>}
+                                    </label>
+                                    <div class="col-10">
+                                        <p-select inputId="llm-model"
+                                                  [options]="models"
+                                                  [(ngModel)]="model"
+                                                  [editable]="true"
+                                                  [loading]="modelsLoading"
+                                                  [disabled]="isInMode(ComponentMode.VIEW)"
+                                                  [placeholder]="field.placeholder ?? ('CHAT.SETTINGS.MODEL_PLACEHOLDER' | translate)"
+                                                  (ngModelChange)="clearError()"
+                                                  styleClass="w-full">
+                                        </p-select>
+                                    </div>
+                                </div>
+                                @if (!isInMode(ComponentMode.VIEW)) {
+                                    <div class="grid col-12 field-hint">
+                                        <div class="col-10 col-offset-2">
+                                            @if (modelsLoading) {
+                                                <small class="hint">{{ 'CHAT.SETTINGS.MODELS_LOADING' | translate }}</small>
+                                            } @else if (modelsError) {
+                                                <small class="warning">{{ modelsError }}</small>
+                                            } @else {
+                                                <small class="hint">{{ 'CHAT.SETTINGS.MODEL_HINT' | translate }}</small>
+                                            }
+                                        </div>
+                                    </div>
+                                }
+                            }
+                            @case ('apiKey') {
+                                <div class="grid col-12">
+                                    <label class="col-2 control-label" for="llm-api-key">{{ field.label }}</label>
+                                    <div class="col-10">
+                                        <input pInputText
+                                               id="llm-api-key"
+                                               type="password"
+                                               class="form-control"
+                                               autocomplete="new-password"
+                                               [placeholder]="hasSavedApiKey && savedConfig?.apiKeyMasked ? savedConfig.apiKeyMasked : ('CHAT.SETTINGS.API_KEY_PLACEHOLDER' | translate)"
+                                               [(ngModel)]="apiKey"
+                                               [disabled]="isInMode(ComponentMode.VIEW)"
+                                               (ngModelChange)="clearError()">
+                                    </div>
+                                </div>
+                                @if (!isInMode(ComponentMode.VIEW) && hasSavedApiKey) {
+                                    <div class="grid col-12 field-hint">
+                                        <div class="col-10 col-offset-2">
+                                            <small class="hint">{{ 'CHAT.SETTINGS.API_KEY_KEEP_HINT' | translate }}</small>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                            @case ('skipTlsVerification') {
+                                <div class="grid col-12">
+                                    <div class="col-10 col-offset-2 checkbox-field">
+                                        <div class="checkbox-row">
+                                            <p-checkbox inputId="llm-skip-tls"
+                                                        [binary]="true"
+                                                        [(ngModel)]="skipTlsVerification"
+                                                        [disabled]="isInMode(ComponentMode.VIEW)">
+                                            </p-checkbox>
+                                            <label for="llm-skip-tls" class="checkbox-label">{{ field.label }}</label>
+                                        </div>
+                                        @if (!isInMode(ComponentMode.VIEW)) {
+                                            <small class="warning">{{ 'CHAT.SETTINGS.SKIP_TLS_WARNING' | translate }}</small>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        }
+                    }
+                }
+
+                <div class="grid col-12">
+                    <div class="col-10 col-offset-2 checkbox-field">
+                        <div class="checkbox-row">
+                            <p-checkbox inputId="llm-enabled"
+                                        [binary]="true"
+                                        [(ngModel)]="enabled"
+                                        [disabled]="isInMode(ComponentMode.VIEW)">
+                            </p-checkbox>
+                            <label for="llm-enabled" class="checkbox-label">{{ 'CHAT.SETTINGS.ENABLED' | translate }}</label>
+                        </div>
+                    </div>
+                </div>
+
+                @if (testResult) {
+                    <div class="test-result" [class.success]="testResult.success" [class.error]="!testResult.success">
+                        @if (testResult.success) {
+                            <i class="pi pi-check-circle"></i>
+                        } @else {
+                            <i class="pi pi-times-circle"></i>
+                        }
+                        <span>{{ testResult.message }}</span>
+                    </div>
+                }
+
+                @if (errorMessage) {
+                    <div class="test-result error">
+                        <i class="pi pi-times-circle"></i>
+                        <span>{{ errorMessage }}</span>
+                    </div>
+                }
+
+                <div class="section-footer">
+                    @if (!isInMode(ComponentMode.VIEW)) {
+                        @if (configured) {
+                            <button type="button" class="btn btn-danger"
+                                    [disabled]="saving || testing || deleting"
+                                    (click)="confirmDelete()">
+                                @if (deleting) {
+                                    <i class="pi pi-spin pi-spinner"></i>
+                                }
+                                {{ 'CHAT.SETTINGS.DELETE' | translate }}
+                            </button>
+                        }
+                        <span class="spacer"></span>
+                        <button type="button" class="btn btn-secondary"
+                                (click)="onModeChange()">{{ 'USER_DETAILS.VIEW_BUTTON' | translate }}
+                        </button>
+                        <button type="button" class="btn btn-secondary"
+                                [disabled]="saving || testing || deleting"
+                                (click)="testConnection()">
+                            @if (testing) {
+                                <i class="pi pi-spin pi-spinner"></i>
+                            }
+                            {{ 'CHAT.SETTINGS.TEST' | translate }}
+                        </button>
+                        <button type="button" class="btn btn-primary"
+                                [disabled]="saving || testing || deleting"
+                                (click)="save()">
+                            @if (saving) {
+                                <i class="pi pi-spin pi-spinner"></i>
+                            }
+                            {{ 'USER_DETAILS.SUBMIT_BUTTON' | translate }}
+                        </button>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <p-confirmDialog></p-confirmDialog>
+}

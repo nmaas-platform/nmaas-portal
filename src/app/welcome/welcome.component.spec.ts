@@ -5,6 +5,7 @@ import {provideRouter} from '@angular/router';
 import { TranslateLoader, TranslateModule} from '@ngx-translate/core';
 import {AppConfigService} from '../service';
 import {ServiceUnavailableService} from '../service-unavailable/service-unavailable.service';
+import {ConfigurationService} from '../service/configuration.service';
 import {of} from 'rxjs';
 
 class TranslateFakeLoader implements TranslateLoader {

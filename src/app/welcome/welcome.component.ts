@@ -4,6 +4,8 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {ServiceUnavailableService} from '../service-unavailable/service-unavailable.service';
 import { RecaptchaVisibilityService } from '../service/recaptcha-visibility.service';
 import { AuthService } from '../auth/auth.service';
+import { ConfigurationService } from '../service/configuration.service';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { NgClass } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -21,6 +23,10 @@ export class WelcomeComponent implements OnInit, AfterViewChecked, AfterContentC
 
     public landingProfile = '';
 
+    public landingPageContent: SafeHtml;
+
+    public enableCustomLandingPage: boolean;
+
     darkMode;
 
     constructor(private readonly appConfig: AppConfigService,
@@ -28,7 +34,9 @@ export class WelcomeComponent implements OnInit, AfterViewChecked, AfterContentC
                 private readonly serviceHealth: ServiceUnavailableService,
                 private readonly route: ActivatedRoute,
                 private readonly recaptcha: RecaptchaVisibilityService,
-                private readonly authService: AuthService,) {
+                private configurationService: ConfigurationService,
+                private sanitizer: DomSanitizer,
+                private readonly authService: AuthService) {
         this.route.queryParams.subscribe(params => {
             console.log(params)
             if (params.logout !== undefined) {
@@ -62,7 +70,25 @@ export class WelcomeComponent implements OnInit, AfterViewChecked, AfterContentC
 
         this.landingProfile = this.appConfig.getLandingProfile();
         console.log("Landing profile = ", this.landingProfile)
+        this.loadLandingPageContent();
         this.recaptcha.showBadge();
+    }
+
+    public loadLandingPageContent(): void {
+        this.configurationService.getConfiguration().subscribe(
+            (configuration) => {
+                this.enableCustomLandingPage = configuration?.enableCustomLandingPage === true;
+                this.landingPageContent = this.trustHtml(configuration?.landingPageContent);
+            },
+            () => {
+                this.enableCustomLandingPage = false;
+                this.landingPageContent = null;
+            }
+        );
+    }
+
+    private trustHtml(content: string): SafeHtml {
+        return content ? this.sanitizer.bypassSecurityTrustHtml(content) : null;
     }
 
     ngAfterContentChecked() {

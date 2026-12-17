@@ -12,6 +12,8 @@ import { Tabs, TabList, Tab, TabPanels, TabPanel } from '@openng/optimus-ui/tabs
 import { Ripple } from '@openng/optimus-ui/ripple';
 import { FormsModule } from '@angular/forms';
 import { InputText } from '@openng/optimus-ui/inputtext';
+import { Textarea } from '@openng/optimus-ui/textarea';
+import { ToggleSwitch } from '@openng/optimus-ui/toggleswitch';
 import { ClusterDetailsComponent } from '../../clusters/details/clusterdetails.component';
 import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 
@@ -21,7 +23,7 @@ import {TranslatePipe, TranslateService} from '@ngx-translate/core';
     selector: 'app-configurationdetails',
     templateUrl: './configurationdetails.component.html',
     styleUrls: ['./configurationdetails.component.css'],
-    imports: [Bind, Tabs, TabList, Ripple, Tab, TabPanels, TabPanel, FormsModule, InputText, ClusterDetailsComponent, TranslatePipe]
+    imports: [Bind, Tabs, TabList, Ripple, Tab, TabPanels, TabPanel, FormsModule, InputText, Textarea, ToggleSwitch, ClusterDetailsComponent, TranslatePipe]
 })
 export class ConfigurationDetailsComponent extends BaseComponent implements OnInit {
 
@@ -29,6 +31,57 @@ export class ConfigurationDetailsComponent extends BaseComponent implements OnIn
     public configuration: Configuration;
     public languages: Language[];
     public domainForSsoUsers: Domain[];
+    public readonly defaultLandingPageContent: string = `<style>
+    .nmaas-landing-hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 60vh;
+        text-align: center;
+        padding: 0 10%;
+    }
+    .nmaas-landing-hero h1 {
+        color: var(--p-text-0);
+        font-size: 2.5rem;
+    }
+    .nmaas-landing-hero p {
+        color: var(--p-text-0);
+        font-size: 1.25rem;
+        max-width: 40rem;
+    }
+    .nmaas-landing-hero a {
+        display: inline-block;
+        margin-top: 2rem;
+        padding: 10px 20px;
+        border-radius: 30px;
+        background: #E9A143;
+        color: #ffffff;
+        font-weight: bold;
+        text-decoration: none;
+    }
+    .nmaas-landing-hero a:hover {
+        display: inline-block;
+        margin-top: 2rem;
+        padding: 10px 20px;
+        border-radius: 30px;
+        background: #E9A143;
+        color: #ffffff;
+        font-weight: bold;
+        text-decoration: none;
+    }
+</style>
+<div class="nmaas-landing-hero">
+    <h1>Welcome to the nmaas Platform</h1>
+    <p>Run your network monitoring application stack in the cloud</p>
+    <a href="https://docs.nmaas.eu/">Learn more</a>
+</div>`;
+
+    public readonly defaultAboutPageContent: string = `<div class="" style="padding-bottom: 15px;">
+  <h2>Contact us</h2>
+  <span>Contact form offers an easy way to get in touch with the nmaas administrators. Choose the type of form that is most suitable for your request.</span>
+</div>`;
+
 
     constructor(readonly router: Router,
                 readonly configurationService: ConfigurationService,
@@ -48,10 +101,14 @@ export class ConfigurationDetailsComponent extends BaseComponent implements OnIn
     }
 
     public update(): void {
-        this.configurationService.getConfiguration().subscribe({
-            next: value => this.configuration = value,
-            error: err => this.errorMsg = err.message
-        });
+        this.configurationService.getConfiguration().subscribe(
+            value => {
+                this.configuration = value;
+                if (this.configuration.showChangelog === undefined) {
+                    this.configuration.showChangelog = true;
+                }
+            },
+            err => this.errorMsg = err.message);
     }
 
     public save(): void {
@@ -85,6 +142,18 @@ export class ConfigurationDetailsComponent extends BaseComponent implements OnIn
         if (arrLength === 0 || this.configuration.appInstanceFailureEmailList[arrLength - 1] !== '') {
             const res = this.configuration.appInstanceFailureEmailList.push('');
             console.log(res);
+        }
+    }
+
+    public onEnableCustomLandingPageChange(): void {
+        if (this.configuration?.enableCustomLandingPage && !this.configuration.landingPageContent) {
+            this.configuration.landingPageContent = this.defaultLandingPageContent;
+        }
+    }
+
+    public onEnableCustomAboutPageChange(): void {
+        if (this.configuration?.enableCustomAboutPage && !this.configuration.aboutPageContent) {
+            this.configuration.aboutPageContent = this.defaultAboutPageContent;
         }
     }
 

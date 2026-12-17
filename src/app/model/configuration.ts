@@ -16,4 +16,12 @@ export class Configuration {
     public bulkDeploymentTimeThreshold: number;
     public defaultDomainForSsoUsers: number;
     public appInstanceNameLengthLimit: number;
+    public landingPageContent: string;
+    public aboutPageContent: string;
+    public showChangelog: boolean;
+    public chatEnabled: boolean;
+    public chatUserMcpEnabled: boolean;
+    public chatUserMcpServersLimit: number;
+    public enableCustomLandingPage: boolean;
+    public enableCustomAboutPage: boolean;
 }

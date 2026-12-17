@@ -1,4 +1,5 @@
 import {Component, OnInit} from '@angular/core';
+import {ActivatedRoute} from '@angular/router';
 import {ProfileService} from '../../service/profile.service';
 import {User} from '../../model';
 import {BaseComponent} from '../../shared/common/basecomponent/base.component';
@@ -13,14 +14,19 @@ import { PreferencesComponent } from '../../shared/users/preferences/preferences
 import { UserPrivilegesComponent } from '../../shared/users/privileges/userprivileges.component';
 import { SshKeysComponent } from '../../shared/users/ssh-keys/ssh-keys.component';
 import { AccessTokensComponent } from '../../shared/users/access-token/access-tokens.component';
+import { AiModelSettingsComponent } from '../../shared/users/ai-model-settings/ai-model-settings.component';
+import { McpServersComponent } from '../../shared/users/mcp-servers/mcp-servers.component';
 
 @Component({
     selector: 'app-profile',
     templateUrl: './profile.component.html',
     styleUrls: ['./profile.component.css'],
-    imports: [UserDetailsComponent, PreferencesComponent, UserPrivilegesComponent, SshKeysComponent, AccessTokensComponent, TranslatePipe]
+    imports: [UserDetailsComponent, PreferencesComponent, UserPrivilegesComponent, SshKeysComponent, AccessTokensComponent, AiModelSettingsComponent, McpServersComponent, TranslatePipe]
 })
 export class ProfileComponent extends BaseComponent implements OnInit {
+
+  private static readonly SCROLL_RETRY_INTERVAL_MS = 100;
+  private static readonly MAX_SCROLL_ATTEMPTS = 30;
 
   public user: User;
   public errorMessage: string;
@@ -28,7 +34,12 @@ export class ProfileComponent extends BaseComponent implements OnInit {
   public userPreferencesMode: ComponentMode = ComponentMode.VIEW;
 
   constructor(protected profileService: ProfileService,
-              public userService: UserService) {
+              private translate: TranslateService,
+              private contentService: ContentDisplayService,
+              private router: Router,
+              public userService: UserService,
+              private languageService: InternationalizationService,
+              private route: ActivatedRoute) {
       super();
   }
 
@@ -36,6 +47,28 @@ export class ProfileComponent extends BaseComponent implements OnInit {
     this.profileService.getOne().subscribe((user) => {
       this.user = user
     });
+    this.route.fragment.subscribe(fragment => {
+      if (fragment) {
+        this.scrollToAnchor(fragment);
+      }
+    });
+  }
+
+  /**
+   * Scrolls the page to the element with the given id. The target section may
+   * render asynchronously (e.g. the AI model settings section waits for the
+   * portal configuration), so the scroll is retried for a limited time until
+   * the element becomes available.
+   */
+  private scrollToAnchor(fragment: string, attempt: number = 1): void {
+    const element = document.getElementById(fragment);
+    if (element) {
+      element.scrollIntoView({behavior: 'smooth', block: 'start'});
+      return;
+    }
+    if (attempt < ProfileComponent.MAX_SCROLL_ATTEMPTS) {
+      setTimeout(() => this.scrollToAnchor(fragment, attempt + 1), ProfileComponent.SCROLL_RETRY_INTERVAL_MS);
+    }
   }
 
   public onRefresh() {

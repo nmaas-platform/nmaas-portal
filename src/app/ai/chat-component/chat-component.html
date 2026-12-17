@@ -1,0 +1,64 @@
+@if (modelRequired) {
+    <div class="chat-empty-state">
+        <div class="flex p-4 flex-column align-items-center justify-content-center gap-3">
+            <h3>
+                {{ 'CHAT.NO_MODEL.HEADER' | translate }}
+            </h3>
+            <p style="white-space: pre-wrap; text-align: center">
+                {{ 'CHAT.NO_MODEL.CONTENT' | translate }}
+            </p>
+            <button class="btn btn-primary" [routerLink]="['/profile']" [fragment]="settingsAnchor">
+                {{ 'CHAT.NO_MODEL.BUTTON' | translate }}
+            </button>
+        </div>
+    </div>
+} @else {
+    <div class="chat-header">
+        <div class="model-info">
+            @if (usesCustomModel) {
+                <span class="model-name">{{ 'CHAT.MODEL.CUSTOM' | translate: {model: activeModelName} }}</span>
+                <span class="usage-stat">{{ 'CHAT.MODEL.USAGE' | translate: {total: dailyTotal} }}</span>
+            } @else {
+                <span class="model-name">{{ 'CHAT.MODEL.PLATFORM' | translate: {model: activeModelName} }}</span>
+                <span class="usage-stat">{{ 'CHAT.MODEL.USAGE_LIMITED' | translate: {total: dailyTotal, limit: dailyLimit} }}</span>
+            }
+        </div>
+        <p-button icon="pi pi-cog"
+                  [label]="'CHAT.SETTINGS.BUTTON' | translate"
+                  severity="secondary"
+                  [text]="true"
+                  (onClick)="openSettings()">
+        </p-button>
+    </div>
+    <div class="chat-messages" #scrollContainer>
+        <div class="message-row" [class.user]="m.fromUser" *ngFor="let m of messages">
+            <div class="bubble" [class.error]="m.isError">
+                <markdown *ngIf="!m.fromUser" [data]="m.text"></markdown>
+                <span *ngIf="m.fromUser">{{ m.text }}</span>
+            </div>
+        </div>
+        @if (sending) {
+            <div class="message-row">
+                <div class="bubble typing-indicator">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+        }
+    </div>
+    <div class="chat-input">
+        <button type="button"
+                class="clear-history"
+                pTooltip="{{ 'CHAT.HISTORY.CLEAR' | translate }}"
+                tooltipPosition="top"
+                [disabled]="messages.length === 0 || sending"
+                (click)="confirmClearHistory()">
+            <i class="pi pi-trash"></i>
+        </button>
+        <input [(ngModel)]="input" (keyup.enter)="send()" placeholder="Napisz wiadomość..." [disabled]="sending" />
+        <button type="button" class="send-btn" (click)="send()" [disabled]="sending">Send</button>
+    </div>
+}
+
+<p-confirmDialog></p-confirmDialog>

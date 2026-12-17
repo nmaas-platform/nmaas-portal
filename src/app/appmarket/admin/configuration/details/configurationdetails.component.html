@@ -4,6 +4,7 @@
             <p-tab value="0">{{ 'PORTAL_CONFIGURATION.TITLE' | translate }}</p-tab>
             <p-tab value="1">Bulk settings</p-tab>
             <p-tab value="2">{{ 'CLUSTERS.TITLE' | translate }}</p-tab>
+            <p-tab value="3">{{ 'PORTAL_CONFIGURATION.PAGE_CONTENT_TAB' | translate }}</p-tab>
         </p-tablist>
         <p-tabpanels>
             <p-tabpanel value="0">
@@ -73,6 +74,35 @@
                                     <input type="checkbox" id="testInstance" name="testInstance"
                                            [(ngModel)]="this.configuration.testInstance"
                                            [checked]="this.configuration.testInstance === true">
+                                </div>
+                            </div>
+                            <div class=" grid col-12">
+                                <label for="chatEnabled"
+                                       class="col-3 control-label">{{ 'PORTAL_CONFIGURATION.CHAT_ENABLED' | translate }}</label>
+                                <div class="col-9 pd-top-7">
+                                    <input type="checkbox" id="chatEnabled" name="chatEnabled"
+                                           [(ngModel)]="this.configuration.chatEnabled"
+                                           [checked]="this.configuration.chatEnabled === true">
+                                </div>
+                            </div>
+                            <div class=" grid col-12">
+                                <label for="chatUserMcpEnabled"
+                                       class="col-3 control-label">{{ 'PORTAL_CONFIGURATION.CHAT_USER_MCP_ENABLED' | translate }}</label>
+                                <div class="col-9 pd-top-7">
+                                    <input type="checkbox" id="chatUserMcpEnabled" name="chatUserMcpEnabled"
+                                           [(ngModel)]="this.configuration.chatUserMcpEnabled"
+                                           [checked]="this.configuration.chatUserMcpEnabled === true">
+                                </div>
+                            </div>
+                            <div class=" grid col-12">
+                                <label for="chatUserMcpServersLimit"
+                                       class="col-3 control-label">{{ 'PORTAL_CONFIGURATION.CHAT_USER_MCP_SERVERS_LIMIT' | translate }}</label>
+                                <div class="col-9 pd-top-7">
+                                    <div class="input-width">
+                                        <input pInputText class="form-control" type="number" id="chatUserMcpServersLimit"
+                                               name="chatUserMcpServersLimit"
+                                               [(ngModel)]="this.configuration.chatUserMcpServersLimit">
+                                    </div>
                                 </div>
                             </div>
                             <div class=" grid col-12">
@@ -243,6 +273,76 @@
             </p-tabpanel>
             <p-tabpanel value="2">
                 <app-clusterdetails></app-clusterdetails>
+            </p-tabpanel>
+            <p-tabpanel value="3">
+                <div class="panel-body">
+                    @if (this.configuration) {
+                        <form (submit)="save()" class="form-horizontal" #configurationForm="ngForm">
+                            <div class="grid col-12" style="align-items:center">
+                                <label for="enableCustomLandingPage"
+                                       class="col-3 control-label">{{ 'PORTAL_CONFIGURATION.ENABLE_CUSTOM_LANDING_PAGE' | translate }}</label>
+                                <div class="col-9 pd-top-7">
+                                    <p-toggleswitch [(ngModel)]="this.configuration.enableCustomLandingPage"
+                                                    (onChange)="onEnableCustomLandingPageChange()"
+                                                    id="enableCustomLandingPage" name="enableCustomLandingPage"></p-toggleswitch>
+                                </div>
+                            </div>
+                            @if (this.configuration.enableCustomLandingPage) {
+                                <div class="grid col-12 flex flex align-items-start" style="align-items:baseline">
+                                    <label for="landingPageContent"
+                                           class="col-3 control-label">{{ 'PORTAL_CONFIGURATION.LANDING_PAGE_CONTENT' | translate }}</label>
+                                    <div class="col-9">
+                                    <textarea style="width:100%;" pTextarea
+                                              rows="15"
+                                              [autoResize]="false"
+                                              class="" id="landingPageContent" name="landingPageContent"
+                                              [(ngModel)]="this.configuration.landingPageContent"></textarea>
+                                    </div>
+                                </div>
+                            }
+                            <div class="grid col-12" style="align-items:center">
+                                <label for="enableCustomAboutPage"
+                                       class="col-3 control-label">{{ 'PORTAL_CONFIGURATION.ENABLE_CUSTOM_ABOUT_PAGE' | translate }}</label>
+                                <div class="col-9 pd-top-7">
+                                    <p-toggleswitch [(ngModel)]="this.configuration.enableCustomAboutPage"
+                                                    (onChange)="onEnableCustomAboutPageChange()"
+                                                    id="enableCustomAboutPage" name="enableCustomAboutPage"></p-toggleswitch>
+                                </div>
+                            </div>
+                            @if (this.configuration.enableCustomAboutPage) {
+                                <div class="grid col-12 flex flex align-items-start" style="align-items:baseline">
+                                    <label for="aboutPageContent"
+                                           class="col-3 control-label">{{ 'PORTAL_CONFIGURATION.ABOUT_PAGE_CONTENT' | translate }}</label>
+                                    <div class="col-9">
+                                    <textarea style="width:100%;" pTextarea
+                                              rows="15"
+                                              [autoResize]="false"
+                                              class="" id="aboutPageContent" name="aboutPageContent"
+                                              [(ngModel)]="this.configuration.aboutPageContent"></textarea>
+                                    </div>
+                                </div>
+                            }
+                            <div class="grid col-12" style="align-items:center">
+                                <label for="showChangelog"
+                                       class="col-3 control-label">{{ 'PORTAL_CONFIGURATION.SHOW_CHANGELOG' | translate }}</label>
+                                <div class="col-9 pd-top-7">
+                                    <p-toggleswitch [(ngModel)]="this.configuration.showChangelog"
+                                                    id="showChangelog" name="showChangelog"></p-toggleswitch>
+                                </div>
+                            </div>
+                            <div class="flex justify-content-end">
+                                <button class="btn btn-primary"
+                                        type="submit">{{ 'PORTAL_CONFIGURATION.SUBMIT_BUTTON' | translate }}
+                                </button>
+                            </div>
+                            @if (errorMsg) {
+                                <div class="alert alert-danger" style="margin-top: 5px">
+                                    {{ errorMsg }}
+                                </div>
+                            }
+                        </form>
+                    }
+                </div>
             </p-tabpanel>
         </p-tabpanels>
     </p-tabs>

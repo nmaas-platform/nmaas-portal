@@ -1,4 +1,5 @@
 <div class=" row position" style="margin:40px; color: var(--p-text-0)">
+  @if (showChangelog) {
   <div class=" lg:col-6">
     <div class="" style="padding-bottom: 15px;">
       <h2 class="">{{ 'ABOUT.CHANGELOG_TITLE' | translate }}</h2>
@@ -34,7 +35,11 @@
 }
 <app-changelog></app-changelog>
 </div>
+}
 <div class=" lg:col-6 ">
+  @if (enableCustomAboutPage && aboutPageContent) {
+  <div class="custom-about-content" [innerHTML]="aboutPageContent"></div>
+  } @else {
   <div class="" style="padding-bottom: 15px;">
     <h2>{{ 'ABOUT.CONTACT_TITLE' | translate }}</h2>
     <p>{{ 'ABOUT.CONTACT_P' | translate }}</p>
@@ -48,6 +53,7 @@
     </ul>
     <span>{{ 'ABOUT.CONTACT_DESC' | translate}}</span>
   </div>
+  }
   <div class="background-section">
     <div class="panel-body">
       <app-contact></app-contact>

@@ -8,6 +8,7 @@ import {ProfileService} from '../../service/profile.service';
 import {DomainService} from '../../service';
 import {UserDataService} from '../../service/userdata.service';
 import {AuthService} from '../../auth/auth.service';
+import {ConfigurationService} from '../../service/configuration.service';
 import {  TranslateLoader, TranslateModule} from '@ngx-translate/core';
 
 class TranslateFakeLoader implements TranslateLoader {
@@ -48,6 +49,9 @@ describe('LeftMenuComponent', () => {
 
     const userDataServiceSpy = jasmine.createSpyObj('UserDataService', ['selectDomainId'], {selectedDomainId: of(1)});
 
+    const configurationServiceSpy = jasmine.createSpyObj('ConfigurationService', ['getConfiguration']);
+    configurationServiceSpy.getConfiguration.and.returnValue(of({chatEnabled: false, ssoLoginAllowed: false}));
+
     await TestBed.configureTestingModule({
     imports: [
         TranslateModule.forRoot({
@@ -65,7 +69,8 @@ describe('LeftMenuComponent', () => {
         { provide: ProfileService, useValue: profileServiceSpy },
         { provide: AuthService, useValue: authServiceSpy },
         { provide: DomainService, useValue: domainServiceSpy },
-        { provide: UserDataService, useValue: userDataServiceSpy }
+        { provide: UserDataService, useValue: userDataServiceSpy },
+        { provide: ConfigurationService, useValue: configurationServiceSpy }
     ],
     schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA]
 }).compileComponents();
@@ -77,6 +82,14 @@ describe('LeftMenuComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should set chatEnabled from portal configuration', () => {
+    expect(component.chatEnabled).toBeFalse();
+  });
+
+  it('should set ssoLoginAllowed from portal configuration', () => {
+    expect(component.ssoLoginAllowed).toBeFalse();
   });
 
   it('should initialize menu items and collapsed state', () => {
